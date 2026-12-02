@@ -2104,12 +2104,12 @@
         text-shadow: 0 0 15px var(--accent-glow-strong);
     }
     details[open] summary::after {
-        transform: rotate(360deg) scale(1.12);
+        transform: rotate(180deg) scale(1.1);
         color: var(--green);
         -webkit-text-fill-color: var(--green);
         text-shadow: 0 0 12px var(--accent-glow);
     }
-    details[open]:hover summary::after { transform: rotate(360deg) scale(1.25); }
+    details[open]:hover summary::after { transform: rotate(180deg) scale(1.2); }
     details p {
         color: var(--text-dim);
         font-size: 0.9rem;
@@ -4011,6 +4011,9 @@
     ['pointerenter', 'click', 'focus'].forEach(evt => {
         themeBtn.addEventListener(evt, () => Object.keys(bannerMap).forEach(preloadBanner), { passive: true });
     });
+    window.addEventListener('load', () => {
+        setTimeout(() => Object.keys(bannerMap).forEach(preloadBanner), 2000);
+    });
 
     function applyTheme(theme) {
         if (!validThemes.includes(theme)) theme = 'cyn';
@@ -4023,16 +4026,12 @@
         const banner = document.getElementById('heroBanner');
         if (banner && bannerMap[theme]) {
             const newSrc = bannerMap[theme];
-            const currentSrc = banner.getAttribute('src') || '';
-            if (!currentSrc.includes(newSrc.replace('./', ''))) {
-                banner.style.opacity = '0';
+            if (banner.getAttribute('src') !== newSrc) {
                 banner.onload = () => { banner.style.opacity = '1'; };
                 banner.onerror = () => { banner.style.opacity = '1'; };
-                setTimeout(() => {
-                    banner.src = newSrc;
-                    if (banner.complete && banner.naturalWidth > 0) { banner.style.opacity = '1'; }
-                    setTimeout(() => { if (banner.style.opacity === '0') { banner.style.opacity = '1'; } }, 1500);
-                }, 180);
+                banner.style.opacity = '0';
+                banner.src = newSrc;
+                if (banner.complete && banner.naturalWidth > 0) { banner.style.opacity = '1'; }
             } else { banner.style.opacity = '1'; }
         }
 
