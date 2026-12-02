@@ -103,7 +103,7 @@
     {
       "@type": "Question",
       "name": "¿Qué cambió de la V4.4.4 a la V5.1.0?",
-      "acceptedAnswer": { "@type": "Answer", "text": "La V5 es una reescritura nativa en C# (.NET 10 + WPF): un único OmegaSolver.exe autocontenido en lugar de 170 scripts de PowerShell. Conserva la misma interfaz y funciones, arranca 2,1× más rápido y añade instalador dual (completo o portátil)." }
+      "acceptedAnswer": { "@type": "Answer", "text": "La V5 es una reescritura nativa en C# (.NET 10 + WPF): un único OmegaSolver.exe autocontenido en lugar de 170 scripts de PowerShell. Renueva por completo la interfaz y añade tienda de apps, centro de descargas y catálogo de SO; arranca 2,5× más rápido y añade instalador dual (completo o portátil)." }
     },
     {
       "@type": "Question",
@@ -1277,18 +1277,24 @@
     .bento-card.new::after {
         content: 'NEW';
         position: absolute;
-        top: 12px; right: 12px;
+        top: 14px; right: 14px;
+        left: auto; width: auto; height: auto;
+        opacity: 1;
         font-size: 0.58rem;
         font-weight: 900;
-        letter-spacing: 1px;
-        padding: 3px 8px;
+        letter-spacing: 1.5px;
+        line-height: 1;
+        white-space: nowrap;
+        padding: 4px 9px;
         background: var(--accent-gradient);
         color: #000;
+        text-shadow: none;
         border-radius: 999px;
         box-shadow: 0 0 15px var(--accent-glow);
-        text-shadow: 0 0 6px rgba(255,255,255,0.7);
-        z-index: 4;
-        animation: newPulse 2s ease-in-out infinite;
+        z-index: 6;
+        pointer-events: none;
+        transform-origin: center;
+        animation: newPulse 2.4s ease-in-out infinite;
     }
     @keyframes newPulse {
         0%, 100% { transform: scale(1); box-shadow: 0 0 15px var(--accent-glow); }
@@ -2082,25 +2088,28 @@
     details:hover summary { filter: brightness(1.2) drop-shadow(0 0 8px var(--accent-glow)); }
     details summary::-webkit-details-marker { display: none; }
     details summary::after {
-        content: '+';
-        font-size: 1.5rem;
+        content: 'Ω';
+        font-size: 1.35rem;
+        font-weight: 700;
+        font-family: 'Segoe UI', system-ui, sans-serif;
         color: var(--accent);
         -webkit-text-fill-color: var(--accent);
-        transition: transform 0.35s cubic-bezier(0.23,1,0.32,1), color 0.3s;
+        transition: transform 0.5s cubic-bezier(0.23,1,0.32,1), color 0.3s, text-shadow 0.3s;
         flex-shrink: 0;
         line-height: 1;
         display: inline-block;
     }
     details:hover summary::after {
-        transform: rotate(90deg) scale(1.2);
+        transform: scale(1.22);
         text-shadow: 0 0 15px var(--accent-glow-strong);
     }
     details[open] summary::after {
-        transform: rotate(45deg);
+        transform: rotate(360deg) scale(1.12);
         color: var(--green);
         -webkit-text-fill-color: var(--green);
+        text-shadow: 0 0 12px var(--accent-glow);
     }
-    details[open]:hover summary::after { transform: rotate(45deg) scale(1.2); }
+    details[open]:hover summary::after { transform: rotate(360deg) scale(1.25); }
     details p {
         color: var(--text-dim);
         font-size: 0.9rem;
@@ -2941,7 +2950,7 @@
         </h1>
 
         <p class="hero-sub" data-i18n="hero_desc">
-            OmegaSolver es un limpiador y optimizador para Windows. La V5 es una reescritura nativa en C# (.NET 10 + WPF): un solo .exe autocontenido, instalador completo o portátil y la misma interfaz de siempre. Libre, auditable y gratuito.
+            OmegaSolver es un limpiador y optimizador para Windows. La V5 es una reescritura nativa en C# (.NET 10 + WPF): un solo .exe autocontenido, instalador completo o portátil y una interfaz renovada con tienda de apps y centro de descargas. Libre, auditable y gratuito.
         </p>
 
         <div class="hero-cta">
@@ -2995,7 +3004,7 @@
             <div class="spec-row"><span class="k">i18n</span><span class="v">es / en / pt · 738 claves</span></div>
             <div class="spec-row"><span class="k">net.transfer</span><span class="v">robocopy + ftp</span></div>
             <div class="spec-row"><span class="k">async.engine</span><span class="v">async / await</span></div>
-            <div class="spec-row"><span class="k">cold.start</span><span class="v">12,9 s (vs 27,4 s V4.4.4)</span></div>
+            <div class="spec-row"><span class="k">cold.start</span><span class="v">11,0 s (vs 27,4 s V4.4.4)</span></div>
             <div class="spec-row"><span class="k">pkg</span><span class="v">OmegaAlpha10.OmegaSolver — en revisión</span></div>
             <div class="spec-row"><span class="k">stats.live</span><span class="v">GET api.github.com</span></div>
         </div>
@@ -3024,7 +3033,7 @@
     <div class="story fade-in holo">
         <p data-i18n="story_p1">OmegaSolver nació de una frustración concreta: las herramientas de optimización para Windows que existen hoy son o demasiado simples para ser útiles, o tan técnicas que espantan al usuario común. Yo quería algo intermedio. Algo que un usuario sin conocimientos pudiera abrir sin miedo, pero que también tuviera la profundidad que un técnico necesita.</p>
         <p data-i18n="story_p2">Así nació la idea de los <strong>dos modos</strong>: un Modo Básico con acciones seguras y claras, y un Modo Avanzado con acceso a herramientas como SFC, DISM o CHKDSK. Todo con <strong>confirmaciones claras</strong>, protección automática contra desfragmentar SSD, y un sistema de <strong>cambios reversibles</strong> por si algo sale mal.</p>
-        <p data-i18n="story_p3">El proyecto está desarrollado por una sola persona, desde Venezuela, en ratos libres. La V5 es una <strong>reescritura nativa en C#</strong> sobre .NET 10 + WPF: un único <strong>OmegaSolver.exe autocontenido</strong> de 59,8 MB, sin PowerShell ni runtime que instalar, con la <strong>misma interfaz</strong> de la V4.4.4. Es open source bajo GPLv3 y el paquete de winget está en revisión oficial. No pretende ser perfecto, pero sí útil. Y mientras haya gente que lo use, seguirá creciendo.</p>
+        <p data-i18n="story_p3">El proyecto está desarrollado por una sola persona, desde Venezuela, en ratos libres. La V5 es una <strong>reescritura nativa en C#</strong> sobre .NET 10 + WPF: un único <strong>OmegaSolver.exe autocontenido</strong> de 59,9 MB, sin PowerShell ni runtime que instalar, y una <span class="highlight">interfaz completamente renovada</span> con tienda de apps, centro de descargas y catálogo de SO. Es open source bajo GPLv3 y el paquete de winget está en revisión oficial. No pretende ser perfecto, pero sí útil. Y mientras haya gente que lo use, seguirá creciendo.</p>
         <p class="signature">
             <img src="./screenshots/logo.png" alt="Logo de OmegaSolver" width="34" height="34" loading="lazy" decoding="async" onerror="this.style.display='none'">
             <span data-i18n="story_sig">— Fabian (OMEGA_ALPHA), desarrollador independiente</span>
@@ -3035,7 +3044,7 @@
 <section id="performance">
     <div class="section-header fade-in">
         <span class="section-eyebrow" data-i18n="perf_eyebrow">Rendimiento verificado</span>
-        <h2 class="section-title"><span data-i18n="perf_title">2,1× más rápida</span> <span class="highlight" data-i18n="perf_title_b">en un solo .exe</span></h2>
+        <h2 class="section-title"><span data-i18n="perf_title">2,5× más rápida</span> <span class="highlight" data-i18n="perf_title_b">en un solo .exe</span></h2>
         <p class="section-sub" data-i18n="perf_sub">Benchmark con el .exe oficial de cada versión en la misma PC, con permisos de administrador y la mediana de las ejecuciones válidas.</p>
     </div>
 
@@ -3059,10 +3068,10 @@
                 <div class="bench-bar"><span style="width:100%"></span></div>
             </div>
             <div class="bench-row">
-                <div class="bench-name"><span>V5.0.0</span><span class="val win">12,9 s</span></div>
-                <div class="bench-bar"><span class="win" style="width:47%"></span></div>
+                <div class="bench-name"><span>V5.1.0</span><span class="val win">11,0 s</span></div>
+                <div class="bench-bar"><span class="win" style="width:40%"></span></div>
             </div>
-            <div class="bench-delta pos" data-i18n="perf_delta_cold">▼ 53 % · 14,5 s menos · 2,1× más rápido</div>
+            <div class="bench-delta pos" data-i18n="perf_delta_cold">▼ 60 % · 16,4 s menos · 2,5× más rápido</div>
         </div>
 
         <div class="bench-card holo fade-in">
@@ -3072,23 +3081,23 @@
                 <div class="bench-bar"><span style="width:100%"></span></div>
             </div>
             <div class="bench-row">
-                <div class="bench-name"><span>V5.0.0</span><span class="val win">3,6 s</span></div>
-                <div class="bench-bar"><span class="win" style="width:37%"></span></div>
+                <div class="bench-name"><span>V5.1.0</span><span class="val win">5,7 s</span></div>
+                <div class="bench-bar"><span class="win" style="width:58%"></span></div>
             </div>
-            <div class="bench-delta pos" data-i18n="perf_delta_cpu">▼ 63 % · ≈2,6× menos CPU</div>
+            <div class="bench-delta pos" data-i18n="perf_delta_cpu">▼ 42 % · ≈1,7× menos CPU</div>
         </div>
 
         <div class="bench-card holo fade-in">
             <div class="bench-label" data-i18n="perf_card_ram">🧠 RAM en reposo</div>
             <div class="bench-row">
                 <div class="bench-name"><span>V4.4.4</span><span class="val">216 MB</span></div>
-                <div class="bench-bar"><span style="width:80%"></span></div>
+                <div class="bench-bar"><span style="width:88%"></span></div>
             </div>
             <div class="bench-row">
-                <div class="bench-name"><span>V5.0.0</span><span class="val">271 MB</span></div>
+                <div class="bench-name"><span>V5.1.0</span><span class="val">245 MB</span></div>
                 <div class="bench-bar"><span class="win" style="width:100%"></span></div>
             </div>
-            <div class="bench-delta neg" data-i18n="perf_delta_ram">▲ 25 % · +55 MB (runtime WPF)</div>
+            <div class="bench-delta neg" data-i18n="perf_delta_ram">▲ 13 % · +29 MB (runtime WPF)</div>
         </div>
 
         <div class="bench-card holo fade-in">
@@ -3098,7 +3107,7 @@
                 <div class="bench-bar"><span style="width:100%"></span></div>
             </div>
             <div class="bench-row">
-                <div class="bench-name"><span>V5.0.0</span><span class="val win">1 .exe · 59,8 MB</span></div>
+                <div class="bench-name"><span>V5.1.0</span><span class="val win">1 .exe · 59,9 MB</span></div>
                 <div class="bench-bar"><span class="win" style="width:6%"></span></div>
             </div>
             <div class="bench-delta pos" data-i18n="perf_delta_dist">Un binario firmado · menos fricción con antivirus</div>
@@ -3106,7 +3115,7 @@
     </div>
 
     <div class="bench-note fade-in" data-i18n="perf_note">
-        <strong>Veredicto:</strong> en la misma PC y con el .exe oficial de cada versión, la V5.1.0 abrió en <strong>12,9 s</strong> frente a los <strong>27,4 s</strong> de la V4.4.4 (<strong>2,1× más rápida</strong>) y consumió <strong>≈2,6× menos CPU</strong> hasta mostrar la ventana. El precio es <strong>+55 MB de RAM</strong> en reposo por el runtime nativo de WPF: un coste fijo que no afecta el uso diario. Todo cabe en <strong>un solo .exe de 59,9 MB</strong>.
+        <strong>Veredicto:</strong> en la misma PC y con el .exe oficial de cada versión, la V5.1.0 abrió en <strong>11,0 s</strong> frente a los <strong>27,4 s</strong> de la V4.4.4 (<strong>2,5× más rápida</strong>) y consumió <strong>≈1,7× menos CPU</strong> hasta mostrar la ventana. El precio es <strong>+29 MB de RAM</strong> en reposo por el runtime nativo de WPF: un coste fijo que no afecta el uso diario. Todo cabe en <strong>un solo .exe de 59,9 MB</strong>. Medición propia: mediana de 3 arranques por versión (diciembre de 2026).
     </div>
 </section>
 
@@ -3433,7 +3442,7 @@
         </div>
         <div class="issue-item holo fade-in">
             <h4>⚠️ <span data-i18n="issue_v5_2_title">Ajustes de la V4 — sin migración automática</span></h4>
-            <p data-i18n="issue_v5_2_desc">La V5 conserva la interfaz y las funciones de la V4.4.4, pero tu configuración anterior no se importa automáticamente.</p>
+            <p data-i18n="issue_v5_2_desc">La V5 renueva la interfaz y añade funciones nuevas, pero tu configuración anterior no se importa automáticamente.</p>
             <div class="workaround">
                 <strong data-i18n="what_to_do">Qué hacer:</strong>
                 <span data-i18n="issue_v5_2_fix">configura de nuevo perfil, autolimpieza y botones personalizados. Puedes desinstalar o borrar la carpeta antigua: los datos nuevos viven en %ProgramData%\OmegaSolver o en OmegaSolver-data.</span>
@@ -3488,7 +3497,7 @@
         </details>
         <details class="fade-in">
             <summary data-i18n="faq_async_q">¿Qué cambió de la V4.4.4 a la V5.1.0?</summary>
-            <p data-i18n="faq_async_a">La V5 es una reescritura nativa en C# (.NET 10 + WPF). Donde la V4 cargaba 170 archivos de PowerShell, la V5 es un único OmegaSolver.exe autocontenido de 59,8 MB: no requiere PowerShell ni .NET instalado. Conserva la misma interfaz y funciones, arranca 2,1× más rápido, consume ≈2,6× menos CPU y añade instalador dual (completo o portátil).</p>
+            <p data-i18n="faq_async_a">La V5 es una reescritura nativa en C# (.NET 10 + WPF). Donde la V4 cargaba 170 archivos de PowerShell, la V5 es un único OmegaSolver.exe autocontenido de 59,8 MB: no requiere PowerShell ni .NET instalado. Renueva la interfaz y añade tienda de apps, centro de descargas y catálogo de SO; arranca 2,5× más rápido, consume ≈1,7× menos CPU y añade instalador dual (completo o portátil).</p>
         </details>
         <details class="fade-in">
             <summary data-i18n="faq_zip_q">¿Necesito instalar .NET o PowerShell?</summary>
@@ -3555,14 +3564,14 @@
             nav_story:"Historia", nav_performance:"Rendimiento", nav_features:"Features", nav_install:"Instalar", nav_faq:"FAQ",
             hero_badge:"Nativo en C# · .NET 10", hero_venezuela:"Hecho en Venezuela", hero_badge_license:"Código abierto · GPLv3",
             hero_h1_a:"El trabajo de limpieza", hero_h1_b:"nunca termina.",
-            hero_desc:"OmegaSolver es un limpiador y optimizador para Windows. La V5 es una reescritura nativa en C# (.NET 10 + WPF): un solo .exe autocontenido, instalador completo o portátil y la misma interfaz de siempre. Libre, auditable y gratuito.",
+            hero_desc:"OmegaSolver es un limpiador y optimizador para Windows. La V5 es una reescritura nativa en C# (.NET 10 + WPF): un solo .exe autocontenido, instalador completo o portátil y una interfaz renovada con tienda de apps y centro de descargas. Libre, auditable y gratuito.",
             hero_cta_install:"📥 Instalar ahora", hero_cta_perf:"⚡ Ver benchmarks", hero_cta_github:"Ver en GitHub",
             stat_version:"Versión", stat_stars:"Stars", stat_forks:"Forks", stat_langs:"Idiomas", stat_updated:"Actualizado",
             tech_label:"Construido con", theme_btn:"Tema",
             story_eyebrow:"El proyecto", story_title:"Sobre el proyecto", story_sub:"La historia detrás de OmegaSolver.",
             story_p1:"OmegaSolver nació de una frustración concreta: las herramientas de optimización para Windows que existen hoy son o demasiado simples para ser útiles, o tan técnicas que espantan al usuario común. Yo quería algo intermedio. Algo que un usuario sin conocimientos pudiera abrir sin miedo, pero que también tuviera la profundidad que un técnico necesita.",
             story_p2:"Así nació la idea de los dos modos: un Modo Básico con acciones seguras y claras, y un Modo Avanzado con acceso a herramientas como SFC, DISM o CHKDSK. Todo con confirmaciones claras, protección automática contra desfragmentar SSD, y un sistema de cambios reversibles por si algo sale mal.",
-            story_p3:"El proyecto está desarrollado por una sola persona, desde Venezuela, en ratos libres. La V5 es una <strong>reescritura nativa en C#</strong> sobre .NET 10 + WPF: un único <strong>OmegaSolver.exe autocontenido</strong> de 59,8 MB, sin PowerShell ni runtime que instalar, con la <strong>misma interfaz</strong> de la V4.4.4. Es open source bajo GPLv3 y el paquete de winget está en revisión oficial.",
+            story_p3:"El proyecto está desarrollado por una sola persona, desde Venezuela, en ratos libres. La V5 es una <strong>reescritura nativa en C#</strong> sobre .NET 10 + WPF: un único <strong>OmegaSolver.exe autocontenido</strong> de 59,9 MB, sin PowerShell ni runtime que instalar, y una <span class="highlight">interfaz completamente renovada</span> con tienda de apps, centro de descargas y catálogo de SO. Es open source bajo GPLv3 y el paquete de winget está en revisión oficial.",
             story_sig:"— Fabian (OMEGA_ALPHA), desarrollador independiente",
             perf_eyebrow:"Rendimiento verificado", perf_title:"2,1× más rápida", perf_title_b:"en un solo .exe",
             perf_sub:"Benchmark con el .exe oficial de cada versión en la misma PC, con permisos de administrador y la mediana de las ejecuciones válidas.",
@@ -3570,7 +3579,7 @@
             perf_hw_runtime:"Runtime", perf_hw_av:"Antivirus", perf_hw_method:"Método", perf_hw_method_val:"Mediana de ejecuciones",
             perf_card_cold:"🚀 Arranque hasta la ventana", perf_card_cpu:"🧮 CPU hasta la ventana", perf_card_ram:"🧠 RAM en reposo", perf_card_dist:"📦 Distribución",
             perf_delta_cold:"▼ 53 % · 14,5 s menos · 2,1× más rápido", perf_delta_cpu:"▼ 63 % · ≈2,6× menos CPU", perf_delta_ram:"▲ 25 % · +55 MB (runtime WPF)", perf_delta_dist:"Un binario firmado · menos fricción con antivirus",
-            perf_note:"<strong>Veredicto:</strong> en la misma PC y con el .exe oficial de cada versión, la V5.1.0 abrió en <strong>12,9 s</strong> frente a los <strong>27,4 s</strong> de la V4.4.4 (<strong>2,1× más rápida</strong>) y consumió <strong>≈2,6× menos CPU</strong> hasta mostrar la ventana. El precio es <strong>+55 MB de RAM</strong> en reposo por el runtime nativo de WPF: un coste fijo que no afecta el uso diario. Todo cabe en <strong>un solo .exe de 59,9 MB</strong>.",
+            perf_note:"<strong>Veredicto:</strong> en la misma PC y con el .exe oficial de cada versión, la V5.1.0 abrió en <strong>11,0 s</strong> frente a los <strong>27,4 s</strong> de la V4.4.4 (<strong>2,5× más rápida</strong>) y consumió <strong>≈1,7× menos CPU</strong> hasta mostrar la ventana. El precio es <strong>+29 MB de RAM</strong> en reposo por el runtime nativo de WPF: un coste fijo que no afecta el uso diario. Todo cabe en <strong>un solo .exe de 59,9 MB</strong>. Medición propia: mediana de 3 arranques por versión (diciembre de 2026).",
             os_eyebrow:"Libertad", os_title:"Código abierto", os_title_b:"bajo GPLv3",
             os_sub:"OmegaSolver es software libre. Léelo, audítalo, modifícalo y redistribúyelo con las cuatro libertades garantizadas por la GNU GPLv3.",
             os_guarantee:"Garantías del usuario", os_contribute:"Contribuye",
@@ -3653,7 +3662,7 @@
             issue_v5_1_desc:"El instalador y el .exe están firmados con un certificado autofirmado (CN=OMEGA_ALPHA). Windows no lo reconoce como una CA pública y puede mostrar el aviso de \"editor desconocido\".",
             issue_v5_1_fix:"compara el SHA-256 con Get-FileHash antes de ejecutar. La firma es válida y verificable; el aviso desaparecería con un certificado de una CA pública (idealmente EV).",
             issue_v5_2_title:"Ajustes de la V4 — sin migración automática",
-            issue_v5_2_desc:"La V5 conserva la interfaz y las funciones de la V4.4.4, pero tu configuración anterior no se importa automáticamente.",
+            issue_v5_2_desc:"La V5 renueva la interfaz y añade funciones nuevas, pero tu configuración anterior no se importa automáticamente.",
             issue_v5_2_fix:"configura de nuevo perfil, autolimpieza y botones personalizados. Puedes desinstalar o borrar la carpeta antigua: los datos nuevos viven en %ProgramData%\\OmegaSolver o en OmegaSolver-data.",
             what_to_do:"Qué hacer:",
             rm_eyebrow:"Futuro", rm_title:"Roadmap", rm_sub:"Hacia dónde va OmegaSolver.",
@@ -3666,7 +3675,7 @@
             faq2_q:"¿Es seguro usarlo?", faq2_a:"Sí. Las acciones críticas requieren confirmación, y los cambios reversibles se guardan y pueden restaurarse con un clic.",
             faq3_q:"¿Funciona en SSD?", faq3_a:"Sí. Detecta automáticamente el tipo de disco y bloquea la desfragmentación en SSD.",
             faq_async_q:"¿Qué cambió de la V4.4.4 a la V5.1.0?",
-            faq_async_a:"La V5 es una reescritura nativa en C# (.NET 10 + WPF). Donde la V4 cargaba 170 archivos de PowerShell, la V5 es un único OmegaSolver.exe autocontenido de 59,8 MB: no requiere PowerShell ni .NET instalado. Conserva la misma interfaz y funciones, arranca 2,1× más rápido, consume ≈2,6× menos CPU y añade instalador dual (completo o portátil).",
+            faq_async_a:"La V5 es una reescritura nativa en C# (.NET 10 + WPF). Donde la V4 cargaba 170 archivos de PowerShell, la V5 es un único OmegaSolver.exe autocontenido de 59,8 MB: no requiere PowerShell ni .NET instalado. Renueva la interfaz y añade tienda de apps, centro de descargas y catálogo de SO; arranca 2,5× más rápido, consume ≈1,7× menos CPU y añade instalador dual (completo o portátil).",
             faq_zip_q:"¿Necesito instalar .NET o PowerShell?",
             faq_zip_a:"No. El runtime de .NET 10 viaja dentro del ejecutable: es autocontenido. Solo necesitas Windows 10 build 1809+ o Windows 11 de 64 bits y permisos de administrador para las tareas del sistema.",
             faq_office_q:"¿El instalador de Office incluye licencia?",
@@ -3685,22 +3694,22 @@
             nav_story:"Story", nav_performance:"Performance", nav_features:"Features", nav_install:"Install", nav_faq:"FAQ",
             hero_badge:"Native C# · .NET 10", hero_venezuela:"Made in Venezuela", hero_badge_license:"Open source · GPLv3",
             hero_h1_a:"The cleanup work", hero_h1_b:"never ends.",
-            hero_desc:"OmegaSolver is a Windows cleaner and optimizer. V5 is a native rewrite in C# (.NET 10 + WPF): a single self-contained .exe, a full or portable installer, and the same interface as always. Free, auditable and libre.",
+            hero_desc:"OmegaSolver is a Windows cleaner and optimizer. V5 is a native rewrite in C# (.NET 10 + WPF): a single self-contained .exe, a full or portable installer, and a renewed interface with app store and download center. Free, auditable and libre.",
             hero_cta_install:"📥 Install now", hero_cta_perf:"⚡ View benchmarks", hero_cta_github:"View on GitHub",
             stat_version:"Version", stat_stars:"Stars", stat_forks:"Forks", stat_langs:"Languages", stat_updated:"Updated",
             tech_label:"Built with", theme_btn:"Theme",
             story_eyebrow:"The project", story_title:"About the project", story_sub:"The story behind OmegaSolver.",
             story_p1:"OmegaSolver was born from a specific frustration: today's Windows optimization tools are either too simple to be useful, or so technical they scare off the average user. I wanted something in between.",
             story_p2:"That's how the two modes were born: a Basic Mode with safe and clear actions, and an Advanced Mode with access to tools like SFC, DISM or CHKDSK.",
-            story_p3:"The project is developed by a single person, from Venezuela, in spare time. V5 is a <strong>native rewrite in C#</strong> on .NET 10 + WPF: a single <strong>self-contained OmegaSolver.exe</strong> of 59.8 MB, with no PowerShell or runtime to install, keeping the <strong>same interface</strong> as V4.4.4. It is open source under GPLv3 and the winget package is under official review.",
+            story_p3:"The project is developed by a single person, from Venezuela, in spare time. V5 is a <strong>native rewrite in C#</strong> on .NET 10 + WPF: a single <strong>self-contained OmegaSolver.exe</strong> of 59.9 MB, with no PowerShell or runtime to install, and a <span class="highlight">completely renewed interface</span> with an app store, download center and OS catalog. It is open source under GPLv3 and the winget package is under official review.",
             story_sig:"— Fabian (OMEGA_ALPHA), independent developer",
             perf_eyebrow:"Verified performance", perf_title:"2.1× faster", perf_title_b:"in a single .exe",
             perf_sub:"Benchmark using each version's official .exe on the same PC, with admin rights and the median of valid runs.",
             perf_hw_cpu:"CPU", perf_hw_cores:"Cores", perf_hw_ram:"RAM", perf_hw_gpu:"Graphics", perf_hw_disk:"Storage", perf_hw_os:"OS",
             perf_hw_runtime:"Runtime", perf_hw_av:"Antivirus", perf_hw_method:"Method", perf_hw_method_val:"Median of runs",
             perf_card_cold:"🚀 Startup to window", perf_card_cpu:"🧮 CPU to window", perf_card_ram:"🧠 Idle RAM", perf_card_dist:"📦 Distribution",
-            perf_delta_cold:"▼ 53% · 14.5 s less · 2.1× faster", perf_delta_cpu:"▼ 63% · ≈2.6× less CPU", perf_delta_ram:"▲ 25% · +55 MB (WPF runtime)", perf_delta_dist:"One signed binary · less antivirus friction",
-            perf_note:"<strong>Verdict:</strong> on the same PC and with each version's official .exe, V5.1.0 opened in <strong>12.9 s</strong> versus <strong>27.4 s</strong> for V4.4.4 (<strong>2.1× faster</strong>) and used <strong>≈2.6× less CPU</strong> to show the window. The price is <strong>+55 MB of idle RAM</strong> for the native WPF runtime: a fixed cost that does not affect daily use. Everything fits in <strong>a single 59.9 MB .exe</strong>.",
+            perf_delta_cold:"▼ 60% · 16.4 s less · 2.5× faster", perf_delta_cpu:"▼ 42% · ≈1.7× less CPU", perf_delta_ram:"▲ 13% · +29 MB (WPF runtime)", perf_delta_dist:"One signed binary · less antivirus friction",
+            perf_note:"<strong>Verdict:</strong> on the same PC and with each version's official .exe, V5.1.0 opened in <strong>11.0 s</strong> versus <strong>27.4 s</strong> for V4.4.4 (<strong>2.5× faster</strong>) and used <strong>≈1.7× less CPU</strong> to show the window. The price is <strong>+29 MB of idle RAM</strong> for the native WPF runtime: a fixed cost that does not affect daily use. Everything fits in <strong>a single 59.9 MB .exe</strong>. Own measurement: median of 3 starts per version (December 2026).",
             os_eyebrow:"Freedom", os_title:"Open source", os_title_b:"under GPLv3",
             os_sub:"OmegaSolver is free software. Read it, audit it, modify it, and redistribute it under the four freedoms guaranteed by the GNU GPLv3.",
             os_guarantee:"User guarantees", os_contribute:"Contribute",
@@ -3783,7 +3792,7 @@
             issue_v5_1_desc:"The installer and the .exe are signed with a self-signed certificate (CN=OMEGA_ALPHA). Windows does not recognize it as a public CA and may show the \"unknown publisher\" warning.",
             issue_v5_1_fix:"compare the SHA-256 with Get-FileHash before running. The signature is valid and verifiable; the warning would disappear with a certificate from a public CA (ideally EV).",
             issue_v5_2_title:"V4 settings — no automatic migration",
-            issue_v5_2_desc:"V5 keeps the same interface and features as V4.4.4, but your previous configuration is not imported automatically.",
+            issue_v5_2_desc:"V5 renews the interface and adds new features, but your previous configuration is not imported automatically.",
             issue_v5_2_fix:"set up profile, auto-clean and custom buttons again. You can uninstall or delete the old folder: new data lives in %ProgramData%\\OmegaSolver or in OmegaSolver-data.",
             what_to_do:"What to do:",
             rm_eyebrow:"Future", rm_title:"Roadmap", rm_sub:"Where OmegaSolver is heading.",
@@ -3796,7 +3805,7 @@
             faq2_q:"Is it safe?", faq2_a:"Yes. Critical actions require confirmation, and reversible changes are saved and can be restored with one click.",
             faq3_q:"Does it work on SSD?", faq3_a:"Yes. It auto-detects the disk type and blocks defragmentation on SSDs.",
             faq_async_q:"What changed from V4.4.4 to V5.1.0?",
-            faq_async_a:"V5 is a native rewrite in C# (.NET 10 + WPF). Where V4 loaded 170 PowerShell files, V5 is a single self-contained OmegaSolver.exe of 59.8 MB: it does not require PowerShell or .NET installed. It keeps the same interface and features, starts 2.1× faster, uses ≈2.6× less CPU and adds a dual installer (full or portable).",
+            faq_async_a:"V5 is a native rewrite in C# (.NET 10 + WPF). Where V4 loaded 170 PowerShell files, V5 is a single self-contained OmegaSolver.exe of 59.8 MB: it does not require PowerShell or .NET installed. It renews the interface and adds an app store, download center and OS catalog; starts 2.5× faster, uses ≈1.7× less CPU and adds a dual installer (full or portable).",
             faq_zip_q:"Do I need to install .NET or PowerShell?",
             faq_zip_a:"No. The .NET 10 runtime travels inside the executable: it is self-contained. You only need Windows 10 build 1809+ or 64-bit Windows 11 and administrator permissions for system tasks.",
             faq_office_q:"Does the Office installer include a license?",
@@ -3815,22 +3824,22 @@
             nav_story:"História", nav_performance:"Desempenho", nav_features:"Recursos", nav_install:"Instalar", nav_faq:"FAQ",
             hero_badge:"Nativo em C# · .NET 10", hero_venezuela:"Feito na Venezuela", hero_badge_license:"Código aberto · GPLv3",
             hero_h1_a:"O trabalho de limpeza", hero_h1_b:"nunca termina.",
-            hero_desc:"O OmegaSolver é um limpador e otimizador para Windows. A V5 é uma reescrita nativa em C# (.NET 10 + WPF): um único .exe autocontido, instalador completo ou portátil e a mesma interface de sempre. Livre, auditável e gratuito.",
+            hero_desc:"O OmegaSolver é um limpador e otimizador para Windows. A V5 é uma reescrita nativa em C# (.NET 10 + WPF): um único .exe autocontido, instalador completo ou portátil e uma interface renovada com loja de apps e central de downloads. Livre, auditável e gratuito.",
             hero_cta_install:"📥 Instalar agora", hero_cta_perf:"⚡ Ver benchmarks", hero_cta_github:"Ver no GitHub",
             stat_version:"Versão", stat_stars:"Stars", stat_forks:"Forks", stat_langs:"Idiomas", stat_updated:"Atualizado",
             tech_label:"Construído com", theme_btn:"Tema",
             story_eyebrow:"O projeto", story_title:"Sobre o projeto", story_sub:"A história por trás do OmegaSolver.",
             story_p1:"O OmegaSolver nasceu de uma frustração concreta: as ferramentas de otimização para Windows que existem hoje são ou simples demais para serem úteis, ou tão técnicas que assustam o usuário comum.",
             story_p2:"Assim nasceu a ideia dos dois modos: um Modo Básico com ações seguras, e um Modo Avançado com acesso a ferramentas como SFC, DISM ou CHKDSK.",
-            story_p3:"O projeto é desenvolvido por uma única pessoa, da Venezuela, em tempo livre. A V5 é uma <strong>reescrita nativa em C#</strong> sobre .NET 10 + WPF: um único <strong>OmegaSolver.exe autocontido</strong> de 59,8 MB, sem PowerShell nem runtime para instalar, com a <strong>mesma interface</strong> da V4.4.4. É open source sob GPLv3 e o pacote do winget está em revisão oficial.",
+            story_p3:"O projeto é desenvolvido por uma única pessoa, da Venezuela, em tempo livre. A V5 é uma <strong>reescrita nativa em C#</strong> sobre .NET 10 + WPF: um único <strong>OmegaSolver.exe autocontido</strong> de 59,9 MB, sem PowerShell nem runtime para instalar, e uma <span class="highlight">interface totalmente renovada</span> com loja de apps, central de downloads e catálogo de SO. É open source sob GPLv3 e o pacote do winget está em revisão oficial.",
             story_sig:"— Fabian (OMEGA_ALPHA), desenvolvedor independente",
             perf_eyebrow:"Desempenho verificado", perf_title:"2,1× mais rápida", perf_title_b:"em um único .exe",
             perf_sub:"Benchmark com o .exe oficial de cada versão na mesma PC, com permissões de administrador e a mediana das execuções válidas.",
             perf_hw_cpu:"Processador", perf_hw_cores:"Núcleos", perf_hw_ram:"RAM", perf_hw_gpu:"Gráficos", perf_hw_disk:"Armazenamento", perf_hw_os:"Sistema",
             perf_hw_runtime:"Runtime", perf_hw_av:"Antivírus", perf_hw_method:"Método", perf_hw_method_val:"Mediana de execuções",
             perf_card_cold:"🚀 Abertura até a janela", perf_card_cpu:"🧮 CPU até a janela", perf_card_ram:"🧠 RAM em repouso", perf_card_dist:"📦 Distribuição",
-            perf_delta_cold:"▼ 53 % · 14,5 s a menos · 2,1× mais rápido", perf_delta_cpu:"▼ 63 % · ≈2,6× menos CPU", perf_delta_ram:"▲ 25 % · +55 MB (runtime WPF)", perf_delta_dist:"Um binário assinado · menos atrito com antivírus",
-            perf_note:"<strong>Veredicto:</strong> na mesma PC e com o .exe oficial de cada versão, a V5.1.0 abriu em <strong>12,9 s</strong> contra os <strong>27,4 s</strong> da V4.4.4 (<strong>2,1× mais rápida</strong>) e consumiu <strong>≈2,6× menos CPU</strong> até mostrar a janela. O preço é <strong>+55 MB de RAM</strong> em repouso pelo runtime nativo do WPF: um custo fixo que não afeta o uso diário. Tudo cabe em <strong>um único .exe de 59,9 MB</strong>.",
+            perf_delta_cold:"▼ 60 % · 16,4 s a menos · 2,5× mais rápido", perf_delta_cpu:"▼ 42 % · ≈1,7× menos CPU", perf_delta_ram:"▲ 13 % · +29 MB (runtime WPF)", perf_delta_dist:"Um binário assinado · menos atrito com antivírus",
+            perf_note:"<strong>Veredicto:</strong> na mesma PC e com o .exe oficial de cada versão, a V5.1.0 abriu em <strong>11,0 s</strong> contra os <strong>27,4 s</strong> da V4.4.4 (<strong>2,5× mais rápida</strong>) e consumiu <strong>≈1,7× menos CPU</strong> até mostrar a janela. O preço é <strong>+29 MB de RAM</strong> em repouso pelo runtime nativo do WPF: um custo fixo que não afeta o uso diário. Tudo cabe em <strong>um único .exe de 59,9 MB</strong>. Medição própria: mediana de 3 arranques por versão (dezembro de 2026).",
             os_eyebrow:"Liberdade", os_title:"Código aberto", os_title_b:"sob GPLv3",
             os_sub:"O OmegaSolver é software livre. Leia, audite, modifique e redistribua sob as quatro liberdades garantidas pela GNU GPLv3.",
             os_guarantee:"Garantias do usuário", os_contribute:"Contribua",
@@ -3913,7 +3922,7 @@
             issue_v5_1_desc:"O instalador e o .exe são assinados com um certificado autoassinado (CN=OMEGA_ALPHA). O Windows não o reconhece como uma CA pública e pode mostrar o aviso de \"editor desconhecido\".",
             issue_v5_1_fix:"compare o SHA-256 com Get-FileHash antes de executar. A assinatura é válida e verificável; o aviso desapareceria com um certificado de uma CA pública (idealmente EV).",
             issue_v5_2_title:"Ajustes da V4 — sem migração automática",
-            issue_v5_2_desc:"A V5 mantém a mesma interface e funções da V4.4.4, mas sua configuração anterior não é importada automaticamente.",
+            issue_v5_2_desc:"A V5 renova a interface e adiciona novas funções, mas sua configuração anterior não é importada automaticamente.",
             issue_v5_2_fix:"configure de novo perfil, autolimpeza e botões personalizados. Você pode desinstalar ou apagar a pasta antiga: os dados novos ficam em %ProgramData%\\OmegaSolver ou em OmegaSolver-data.",
             what_to_do:"O que fazer:",
             rm_eyebrow:"Futuro", rm_title:"Roadmap", rm_sub:"Para onde o OmegaSolver está indo.",
@@ -3926,7 +3935,7 @@
             faq2_q:"É seguro usá-lo?", faq2_a:"Sim. Ações críticas exigem confirmação, e mudanças reversíveis são salvas e restauráveis com um clique.",
             faq3_q:"Funciona em SSD?", faq3_a:"Sim. Detecta o tipo de disco e bloqueia desfragmentação em SSDs.",
             faq_async_q:"O que mudou da V4.4.4 para a V5.1.0?",
-            faq_async_a:"A V5 é uma reescrita nativa em C# (.NET 10 + WPF). Onde a V4 carregava 170 arquivos PowerShell, a V5 é um único OmegaSolver.exe autocontido de 59,8 MB: não exige PowerShell nem .NET instalado. Mantém a mesma interface e funções, abre 2,1× mais rápido, consome ≈2,6× menos CPU e adiciona instalador dual (completo ou portátil).",
+            faq_async_a:"A V5 é uma reescrita nativa em C# (.NET 10 + WPF). Onde a V4 carregava 170 arquivos PowerShell, a V5 é um único OmegaSolver.exe autocontido de 59,8 MB: não exige PowerShell nem .NET instalado. Renova a interface e adiciona loja de apps, central de downloads e catálogo de SO; abre 2,5× mais rápido, consome ≈1,7× menos CPU e adiciona instalador dual (completo ou portátil).",
             faq_zip_q:"Preciso instalar .NET ou PowerShell?",
             faq_zip_a:"Não. O runtime do .NET 10 viaja dentro do executável: é autocontido. Você só precisa de Windows 10 build 1809+ ou Windows 11 de 64 bits e permissões de administrador para as tarefas do sistema.",
             faq_office_q:"O instalador do Office inclui licença?",

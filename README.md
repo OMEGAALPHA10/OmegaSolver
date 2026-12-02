@@ -2,11 +2,11 @@
 
 <img src="docs/screenshots/logo.png" alt="OmegaSolver" width="120">
 
-# ⚡ OmegaSolver V5.0.0
+# ⚡ OmegaSolver V5.1.0
 
 **Suite gráfica nativa de diagnóstico, mantenimiento y optimización para Windows**
 
-[![Versión](https://img.shields.io/badge/version-5.0.0-FFD400?style=for-the-badge&logo=windowsterminal&logoColor=black)](https://github.com/OMEGAALPHA10/OmegaSolver/releases)
+[![Versión](https://img.shields.io/badge/version-5.1.0-FFD400?style=for-the-badge&logo=windowsterminal&logoColor=black)](https://github.com/OMEGAALPHA10/OmegaSolver/releases)
 [![Licencia](https://img.shields.io/badge/license-GPLv3-22C55E?style=for-the-badge&logo=gnu&logoColor=white)](https://www.gnu.org/licenses/gpl-3.0)
 [![Plataforma](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/OMEGAALPHA10/OmegaSolver)
 [![.NET](https://img.shields.io/badge/.NET-10%20%7C%20C%23-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
@@ -18,13 +18,13 @@
 
 **🇻🇪 Proyecto personal de código abierto desarrollado desde Venezuela**
 
-[📥 Instalar](#-instalación) · [⚡ Rendimiento](#-rendimiento-verificado) · [🔁 Arquitectura](#-de-powershell-a-c-qué-cambió-en-la-v5) · [✨ Características](#-última-versión-v500) · [🔐 Firma](#-verificación-de-firma) · [🛠️ Compilar](#-código-abierto-y-compilación) · [🤝 Contribuir](#-contribuciones)
+[📥 Instalar](#-instalación) · [⚡ Rendimiento](#-rendimiento-verificado) · [🔁 Arquitectura](#-de-powershell-a-c-qué-cambió-en-la-v5) · [✨ Características](#-última-versión-v510) · [🔐 Firma](#-verificación-de-firma) · [🛠️ Compilar](#-código-abierto-y-compilación) · [🤝 Contribuir](#-contribuciones)
 
 </div>
 
 ---
 
-**OmegaSolver** es una suite gráfica (GUI) de diagnóstico, mantenimiento y optimización para Windows. La **V5 es una reescritura nativa en C# (.NET 10 + WPF)**: un único `OmegaSolver.exe` autocontenido, **sin PowerShell ni .NET que instalar**, con la **misma interfaz, módulos y flujo** que la V4.4.4, pero con un arranque **2,1× más rápido** y aproximadamente **2,6× menos CPU** en el mismo equipo.
+**OmegaSolver** es una suite gráfica (GUI) de diagnóstico, mantenimiento y optimización para Windows. La **V5 es una reescritura nativa en C# (.NET 10 + WPF)**: un único `OmegaSolver.exe` autocontenido, **sin PowerShell ni .NET que instalar**, La **V5.1.0** añade un **centro de descargas global** (archivos HTTP e instalaciones de winget en segundo plano), una **tienda que detecta de verdad las apps instaladas** y un **catálogo ampliado de sistemas operativos con guías de grabación USB**, con un arranque **2,5× más rápido** y aproximadamente **1,7× menos CPU** que la V4.4.4 en el mismo equipo.
 
 > [!IMPORTANT]
 > **La V5 ya no necesita el ZIP modular.**
@@ -44,7 +44,7 @@ Toda la información del proyecto está disponible en el sitio web oficial: capt
 
 ## ⚡ Rendimiento Verificado
 
-> **Misma PC, misma carga y la misma tarea: la V4.4.4 (PowerShell) tardó ~27,4 s en abrir y la V5.0.0 ~12,9 s (−53 %, 2,1× más rápida). El tiempo de CPU hasta tener la ventana bajó de ~9,8 s a ~3,6 s (≈2,6× menos).**
+> **Misma PC, misma carga y la misma tarea: la V4.4.4 (PowerShell) tardó ~27,4 s en abrir y la V5.1.0 ~11,0 s (−60 %, 2,5× más rápida). El tiempo de CPU hasta tener la ventana bajó de ~9,8 s a ~5,7 s (≈1,7× menos).**
 >
 > No es una estimación: se ejecutó el **`.exe` real de cada versión**, con permisos de administrador, cronometrando hasta que la ventana principal respondió. La V4.4.4 se copió a `%TEMP%` para no escribir nada dentro de su carpeta original.
 
@@ -65,18 +65,18 @@ Toda la información del proyecto está disponible en el sitio web oficial: capt
 1. Se ejecuta el **`.exe` oficial de cada versión**, no un script de prueba.
 2. Sesión **elevada** (administrador).
 3. Antes de cada corrida se cierran las instancias previas: el **mutex de instancia única** impediría abrir una segunda ventana.
-4. El cronómetro va desde `Start-Process` hasta que existe una ventana `OmegaSolver V5.0.0` **que responde**.
-5. RAM: *working set* tras 4 s de inactividad.
-6. Se usa la **mediana de las ejecuciones válidas** para reducir el ruido del disco y del antivirus.
+4. El cronómetro va desde `Start-Process` hasta que existe una ventana `OmegaSolver V5.1.0` **que responde**.
+5. RAM: *working set* tras 3 s de inactividad.
+6. Se usa la **mediana de 3 arranques por versión** para reducir el ruido del disco y del antivirus (medición de diciembre de 2026).
 
 ### 📊 Resultados
 
-| Métrica | V4.4.4 (PowerShell) | **V5.0.0 (C#)** | Cambio |
+| Métrica | V4.4.4 (PowerShell) | **V5.1.0 (C#)** | Cambio |
 |---|---:|---:|---:|
-| **Arranque hasta la ventana** | ~27,4 s | **~12,9 s** | 🟢 **−53 % · 2,1× más rápido** |
-| **CPU hasta la ventana** | ~9,8 s | **~3,6 s** | 🟢 **≈2,6× menos** |
-| **RAM en reposo (4 s)** | ~216 MB | ~271 MB | 🟡 +25 % (+55 MB) |
-| **Distribución** | 170 archivos (~1,5 MB) | **1 `.exe` (59,8 MB)** | ✅ Un solo archivo |
+| **Arranque hasta la ventana** | ~27,4 s | **~11,0 s** | 🟢 **−60 % · 2,5× más rápido** |
+| **CPU hasta la ventana** | ~9,8 s | **~5,7 s** | 🟢 **≈1,7× menos** |
+| **RAM en reposo (3 s)** | ~216 MB | ~245 MB | 🟡 +13 % (+29 MB) |
+| **Distribución** | 170 archivos (~1,5 MB) | **1 `.exe` (59,9 MB)** | ✅ Un solo archivo |
 | **Dependencias** | PowerShell 5.1 + .NET Framework | **Ninguna** (runtime incluido) | ✅ Autocontenido |
 
 ```text
@@ -84,10 +84,10 @@ ARRANQUE HASTA LA VENTANA — misma PC (menor = mejor)
 ══════════════════════════════════════════════════════════════
 
   V4.4.4  ███████████████████████████████████████  27,4 s
-  V5.0.0  ███████████████████                        12,9 s
+  V5.1.0  ███████████████                            11,0 s
           ╰───────────────────┬──────────────────╯
                               │
-                      −53 % · 2,1× más rápida  ✅
+                      −60 % · 2,5× más rápida  ✅
 ```
 
 ### 🧠 ¿Por qué arranca más rápido?
@@ -97,19 +97,21 @@ ARRANQUE HASTA LA VENTANA — misma PC (menor = mejor)
 - **Menos fricción con el antivirus**: Defender ya no escanea 170 scripts en cada arranque; escanea un único binario firmado.
 
 > [!NOTE]
-> La RAM sube ~55 MB porque el proceso incluye el runtime nativo de WPF. Es un coste fijo y estable, no acumulativo; el arranque y la CPU son las métricas que más se notan en el uso diario. En un equipo con SSD la diferencia de tiempo se reduce, pero la ventaja de CPU y de distribución se mantiene.
+> La RAM sube ~29 MB porque el proceso incluye el runtime nativo de WPF. Es un coste fijo y estable, no acumulativo; el arranque y la CPU son las métricas que más se notan en el uso diario. En un equipo con SSD la diferencia de tiempo se reduce, pero la ventaja de CPU y de distribución se mantiene.
 
 ---
 
 ## 🔁 De PowerShell a C#: qué cambió en la V5
 
-La V5 **no es un rediseño**: es la misma aplicación, portada pieza por pieza a C#. La interfaz se conservó **píxel a píxel** (mismos paneles, botones, textos, temas y animaciones) porque el XAML se reutilizó como recurso incrustado, con los mismos marcadores `@@clave@@` que usaba la versión scripted.
+La V5 **sí reescribe y renueva**: la lógica pasó de 170 scripts de PowerShell a C# nativo y la interfaz se **rediseñó en WPF** (barra lateral nueva, tienda renovada, centro de descargas y temas), conservando el flujo que los usuarios de la V4 ya conocían. Los XAML viajan como recursos incrustados dentro del `.exe`. En la **V5.1.0** la tienda además detecta las apps ya instaladas y el centro de descargas trabaja en segundo plano.
 
-| | **V4.4.4** | **V5.0.0** |
+| | **V4.4.4** | **V5.1.0** |
 |---|---|---|
 | **Lenguaje** | PowerShell 5.1 + C# incrustado | **C# nativo** |
 | **Interfaz** | XAML en archivos del árbol | **XAML incrustado** en el `.exe` |
 | **Entrega** | ZIP: lanzador + 170 archivos | **1 `.exe` autocontenido** |
+| **Descargas** | Sin centro de descargas | **Centro global: HTTP + winget con cola en segundo plano** |
+| **Tienda** | Catálogo simple | **Detección real de apps instaladas · Abrir / Desinstalar** |
 | **Runtime** | PowerShell del sistema + .NET Framework | **.NET 10 incluido** |
 | **Traducciones** | `strings.json` + parches | **738 claves × ES/EN/PT** |
 | **Temas** | `themes.json` | **18 temas + 6 subpaletas** |
@@ -158,7 +160,7 @@ OmegaSolverV5/
 
 | Se mantiene igual | Mejora en la V5 |
 |---|---|
-| Interfaz, paneles y flujo de trabajo | Arranque 2,1× más rápido y ~2,6× menos CPU |
+| Flujo general de trabajo | Arranque 2,5× más rápido y ~1,7× menos CPU |
 | Modo básico y modo avanzado | Un único `.exe`; sin ZIP ni árbol de scripts |
 | Limpieza, reparación, red, tienda, Office, manual | Instalador con elección **completa / portátil** |
 | Temas (18) y subpaletas (6) | Datos y ajustes más ordenados por modo |
@@ -170,12 +172,18 @@ OmegaSolverV5/
 
 ---
 
-## ✨ Última versión: V5.0.0
+## ✨ Última versión: V5.1.0
 
-### ⚡ Reescritura nativa en C#
-- **Un único `OmegaSolver.exe` autocontenido** (59,8 MB): no requiere instalar PowerShell ni .NET.
-- Misma interfaz WPF que la V4.4.4: mismos módulos, mismos botones, mismo flujo.
-- Arranque ~2,1× más rápido y ~2,6× menos CPU en el mismo equipo.
+### 🆕 Novedades de la V5.1.0
+- **Centro de descargas global:** cola en segundo plano para archivos HTTP e instalaciones de winget, con progreso, velocidad y cancelación; la ventana principal nunca se bloquea.
+- **Tienda inteligente:** detección real de apps instaladas (registro de Windows + shims de winget + caché); el botón «Obtener» pasa a «Abrir / Desinstalar» y las instalaciones ya no se quedan colgadas.
+- **Catálogo ampliado:** Windows Server 2025, Tails 7, Rocky Linux 10.1, AlmaLinux 10.1, Win32 Disk Imager y UNetbootin, con guías de uso paso a paso para Rufus, Ventoy y Etcher.
+- **Pulido visual:** fuera la línea blanca superior de la ventana; los diálogos respetan el tema oscuro.
+
+### ⚡ Reescritura nativa en C# (base V5.0.0)
+- **Un único `OmegaSolver.exe` autocontenido** (59,9 MB): no requiere instalar PowerShell ni .NET.
+- Interfaz WPF renovada: barra lateral nueva, tienda, centro de descargas y 18 temas.
+- Arranque ~2,5× más rápido y ~1,7× menos CPU que la V4.4.4 en el mismo equipo.
 
 ### 📦 Instalador con dos modos
 - **Instalación completa:** accesos directos, desinstalador, tareas de Windows y datos en `%ProgramData%\OmegaSolver`.
@@ -202,7 +210,7 @@ OmegaSolverV5/
 - Puntos de restauración, gestor de programas de inicio y gestor de archivos bloqueados.
 
 ### 🛒 Tienda y extras
-- Tienda de apps sobre **winget** con catálogo y categorías.
+- Tienda de apps sobre **winget** con catálogo, categorías y **detección real de apps instaladas** (Abrir / Desinstalar).
 - Instalador de **Office** con descarga oficial (365, LTSC 2024, 2021, 2019, 2016 y apps individuales).
 - Compartir archivos entre PC y móvil por red local (Robocopy / FTP).
 - Limpieza de controladores obsoletos y herramientas de red (DNS, Winsock, QoS).
@@ -217,20 +225,20 @@ OmegaSolverV5/
 
 ### Opción 1 — Instalador (recomendada)
 
-1. Descarga **`OmegaSolver-Setup-5.0.0.exe`** desde [Releases](https://github.com/OMEGAALPHA10/OmegaSolver/releases/tag/v5.0.0).
+1. Descarga **`OmegaSolver-Setup-5.1.0.exe`** desde [Releases](https://github.com/OMEGAALPHA10/OmegaSolver/releases/tag/v5.1.0).
 2. Ejecútalo y acepta el UAC (la app requiere administrador).
 3. Elige **Instalación completa** o **Versión portátil** y sigue el asistente.
 
 Instalación silenciosa (para despliegues):
 
 ```bat
-OmegaSolver-Setup-5.0.0.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP-
+OmegaSolver-Setup-5.1.0.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP-
 ```
 
 Modo portátil directo desde el instalador:
 
 ```bat
-OmegaSolver-Setup-5.0.0.exe /PORTABLE=1
+OmegaSolver-Setup-5.1.0.exe /PORTABLE=1
 ```
 
 ### Opción 2 — Portátil (un solo archivo)
@@ -243,7 +251,7 @@ No necesita instalación, ni permisos de escritura en `Program Files`, ni el ZIP
 
 ### Opción 3 — winget (pendiente de aprobación)
 
-El manifiesto ya está preparado y validado (`OmegaAlpha10.OmegaSolver`, versión 5.0.0). Cuando sea aprobado en `microsoft/winget-pkgs`:
+El manifiesto ya está preparado y validado (`OmegaAlpha10.OmegaSolver`, versión 5.1.0). Cuando sea aprobado en `microsoft/winget-pkgs`:
 
 ```powershell
 winget install OmegaAlpha10.OmegaSolver
@@ -257,16 +265,17 @@ winget install OmegaAlpha10.OmegaSolver
 Descarga también **`SHA256SUMS.txt`** desde la release y compara:
 
 ```powershell
-Get-FileHash .\OmegaSolver-Setup-5.0.0.exe -Algorithm SHA256
+Get-FileHash .\OmegaSolver-Setup-5.1.0.exe -Algorithm SHA256
 Get-FileHash .\OmegaSolver.exe -Algorithm SHA256
 ```
 
 | Archivo | Tamaño | SHA-256 |
 |---|---:|---|
-| `OmegaSolver-Setup-5.0.0.exe` | 57.778.968 B | `037C6E087D25148B42EA61E71FC5C237D6A5950CF0B4374A78EC4FCE76A07528` |
-| `OmegaSolver.exe` | 62.705.520 B | `321A46DEDEC68AA9820002953EFEB54AA2AE96EF1E136178BE0A6E455819F1A8` |
+| `OmegaSolver-Setup-5.1.0.exe` | 57.841.752 B | `F7D378C73691E72E3201E4AF6B8876ED9BF5B4321C9DD5C8BF4090E327AE4A5A` |
+| `OmegaSolver.exe` | 62.770.792 B | `DE34B8E6D1BAA2C83F5BFB45420AF7CFC0FBAC273C1E3C933F65B12E6BA64264` |
+| `OmegaSolver-5.1.0-source.zip` | 740.989 B | `C880025AB714BCDE66618BC68405355327E4BF6CB9C290B3B2F21D3A54CD03E6` |
 
-> `SHA256SUMS.txt` incluye además el hash de `OmegaSolver-5.0.0-source.zip`. Los hashes corresponden a los binarios **ya firmados**: si firmas o recompilas por tu cuenta, cambian.
+> `SHA256SUMS.txt` incluye el hash del setup y del `.exe` portable; el del ZIP de código fuente está en la tabla de arriba. Los hashes corresponden a los binarios **ya firmados**: si firmas o recompilas por tu cuenta, cambian.
 
 ---
 
@@ -285,7 +294,7 @@ Comprobación rápida:
 
 ```powershell
 Get-AuthenticodeSignature .\OmegaSolver.exe | Format-List Status, SignerCertificate
-Get-AuthenticodeSignature .\OmegaSolver-Setup-5.0.0.exe | Format-List Status, SignerCertificate
+Get-AuthenticodeSignature .\OmegaSolver-Setup-5.1.0.exe | Format-List Status, SignerCertificate
 ```
 
 También puedes verlo desde el Explorador: clic derecho → **Propiedades** → **Firmas digitales**.
@@ -349,7 +358,7 @@ OmegaSolver-data/  (o %ProgramData%\OmegaSolver)
 
 ## 🛠️ Código abierto y compilación
 
-OmegaSolver es **software libre bajo GPL-3.0**. El código fuente completo de esta versión se publica en el repositorio y, para esta release, como **`OmegaSolver-5.0.0-source.zip`** en los assets de [v5.0.0](https://github.com/OMEGAALPHA10/OmegaSolver/releases/tag/v5.0.0).
+OmegaSolver es **software libre bajo GPL-3.0**. El código fuente completo de esta versión se publica en el repositorio y, para esta release, como **`OmegaSolver-5.1.0-source.zip`** en los assets de [v5.1.0](https://github.com/OMEGAALPHA10/OmegaSolver/releases/tag/v5.1.0).
 
 ### Compilar el `.exe`
 
@@ -375,7 +384,7 @@ Resultado: `dist\win-x64\OmegaSolver.exe`.
 powershell -ExecutionPolicy Bypass -File scripts\make-installer.ps1
 ```
 
-Resultado: `dist\OmegaSolver-Setup-5.0.0.exe` (Inno Setup 6, modo completo/portátil, 3 idiomas).
+Resultado: `dist\OmegaSolver-Setup-5.1.0.exe` (Inno Setup 6, modo completo/portátil, 3 idiomas).
 
 ### Firma y winget
 
@@ -435,7 +444,8 @@ Los registros están en `logs\` dentro de la carpeta de estado; `crash.txt` reco
 
 | Versión | Arquitectura | Destacado |
 |---|---|---|
-| **V5.0.0** | **C# · .NET 10 · WPF · 1 `.exe`** | Reescritura nativa, instalador dual, reporte de limpieza, herramientas de uso rápido, winget |
+| **V5.1.0** | **C# · .NET 10 · WPF · 1 `.exe`** | Centro de descargas global, tienda con detección real de apps, más SO y herramientas, guías USB |
+| V5.0.0 | C# · .NET 10 · WPF · 1 `.exe` | Reescritura nativa, instalador dual, reporte de limpieza, herramientas de uso rápido, winget |
 | V4.4.4 | PowerShell + PS12EXE | Modular (170 archivos), Office ODT, Ajustes, perfil, acciones rápidas |
 | V4.4.1 | PowerShell + PS12EXE | Lanzador `.exe` + árbol modular |
 | V4.4 | PowerShell + PS12EXE | Primera modular estable |
@@ -483,7 +493,7 @@ Si distribuyes una versión modificada, **debes publicar también el código fue
 
 **Si OmegaSolver te resulta útil, deja una ⭐ en el repositorio.**
 
-[⬆ Volver arriba](#-omegasolver-v500) · [📥 Releases](https://github.com/OMEGAALPHA10/OmegaSolver/releases) · [🌐 Sitio web](https://omegaalpha10.github.io/OmegaSolver/)
+[⬆ Volver arriba](#-omegasolver-v510) · [📥 Releases](https://github.com/OMEGAALPHA10/OmegaSolver/releases) · [🌐 Sitio web](https://omegaalpha10.github.io/OmegaSolver/)
 
 Hecho con 🇻🇪 por OmegaAlpha10
 
