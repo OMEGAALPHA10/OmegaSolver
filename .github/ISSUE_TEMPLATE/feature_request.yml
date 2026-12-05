@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Describe el **caso de uso**, no solo el botón: qué quieres lograr y por qué. Eso ayuda a decidir si llega al modo básico o solo al técnico.
+        Describe el **caso de uso**, no solo el botón: qué quieres lograr y por qué. Eso ayuda a decidir si llega al modo básico o solo al avanzado.
   - type: textarea
     id: necesidad
     attributes:
@@ -28,7 +28,7 @@ body:
       description: "Marca todas las que apliquen."
       options:
         - label: "Modo básico (visible para todo tipo de usuarios)"
-        - label: "Modo técnico"
+        - label: "Modo avanzado"
         - label: "Ambos modos"
     validations:
       required: true
@@ -45,7 +45,7 @@ body:
       label: "¿Estás dispuesto a ayudar?"
       options:
         - label: "Sí, puedo contribuir con código (PR)"
-        - label: "Puedo ayudar probando (modo básico y técnico)"
+        - label: "Puedo ayudar probando (modo básico y avanzado)"
         - label: "Puedo ayudar con traducciones (ES / EN / PT)"
         - label: "No, solo sugiero la idea"
     validations:

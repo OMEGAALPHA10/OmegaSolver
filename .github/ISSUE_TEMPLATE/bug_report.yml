@@ -19,7 +19,7 @@ body:
     attributes:
       label: "Versión de OmegaSolver"
       description: "Cómprala con `OmegaSolver.exe --version` o en Ajustes › Acerca de."
-      placeholder: "ej. 5.0.0"
+      placeholder: "ej. 5.1.0"
     validations:
       required: true
   - type: dropdown
@@ -38,7 +38,7 @@ body:
       label: "Modo de uso"
       options:
         - "Modo básico"
-        - "Modo técnico"
+        - "Modo avanzado"
     validations:
       required: true
   - type: dropdown
