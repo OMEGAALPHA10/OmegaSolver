@@ -39,7 +39,9 @@ $ProgressPreference = $oldPref
 # 4. Verificar SHA-256 contra el SHA256SUMS.txt del release (el curl seguro)
 $sumsUrl = $release.assets | Where-Object { $_.name -eq 'SHA256SUMS.txt' } | Select-Object -First 1
 if ($sumsUrl) {
-    $sums = (Invoke-WebRequest -Uri $sumsUrl.browser_download_url -UseBasicParsing).Content -split "`n"
+    $sumsRaw = (Invoke-WebRequest -Uri $sumsUrl.browser_download_url -UseBasicParsing).Content
+    if ($sumsRaw -is [byte[]]) { $sumsRaw = [Text.Encoding]::UTF8.GetString($sumsRaw) }
+    $sums = $sumsRaw -split "`r?`n"
     $expected = ($sums | Where-Object { $_ -match [regex]::Escape($asset.name) } |
                  ForEach-Object { ($_ -split '\s+')[0] }) | Select-Object -First 1
     if ($expected) {
