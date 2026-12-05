@@ -42,6 +42,49 @@ Toda la información del proyecto está disponible en el sitio web oficial: capt
 
 ---
 
+## 📥 Instalación por terminal
+
+Elige tu gestor de paquetes favorito (todos instalan la versión estable verificada por SHA-256):
+
+### winget *(en revisión por Microsoft)*
+
+El paquete nativo está en revisión oficial del catálogo de winget:
+
+```powershell
+winget install OmegaAlpha10.OmegaSolver
+```
+
+### Scoop ✅
+
+```powershell
+scoop bucket add omega https://github.com/OMEGAALPHA10/Scoop-Bucket
+scoop install omega/omegasolver
+```
+
+### PowerShell de una línea (el "curl" de Windows) ✅
+
+Descarga el último release estable, **verifica su SHA-256** contra el `SHA256SUMS.txt` oficial, instala en `%LOCALAPPDATA%\Programs\OmegaSolver`, crea el acceso directo y agrega al PATH. Sin administrador:
+
+```powershell
+irm https://raw.githubusercontent.com/OmegaAlpha10/OmegaSolver/main/install.ps1 | iex
+```
+
+### Descarga directa con curl ✅
+
+```powershell
+curl -L -o OmegaSolver-Setup.exe https://github.com/OmegaAlpha10/OmegaSolver/releases/latest/download/OmegaSolver-Setup-5.1.0.exe
+```
+
+*(el enlace `latest/download` siempre apunta al último release estable)*
+
+### Chocolatey *(pendiente de publicación)*
+
+El paquete está preparado en [`packaging/choco/`](packaging/choco/) y se publicará al catálogo comunitario cuando se complete la revisión de Chocolatey.org.
+
+> ⚠️ Verifica siempre los SHA-256 publicados en cada release (`SHA256SUMS.txt`). Las betas (incluida la de macOS) viven en [`betas/`](betas/).
+
+---
+
 ## ⚡ Rendimiento Verificado
 
 > **Misma PC, misma carga y la misma tarea: la V4.4.4 (PowerShell) tardó ~27,4 s en abrir y la V5.1.0 ~11,0 s (−60 %, 2,5× más rápida). El tiempo de CPU hasta tener la ventana bajó de ~9,8 s a ~5,7 s (≈1,7× menos).**

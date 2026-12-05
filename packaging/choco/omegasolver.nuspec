@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>omegasolver</id>
+    <version>5.1.0</version>
+    <title>OmegaSolver</title>
+    <authors>OmegaAlpha10 (Fabian)</authors>
+    <projectUrl>https://github.com/OmegaAlpha10/OmegaSolver</projectUrl>
+    <iconUrl>https://raw.githubusercontent.com/OmegaAlpha10/OmegaSolver/main/docs/screenshots/logo.png</iconUrl>
+    <copyright>Copyright (C) 2026 OmegaAlpha10 - GPLv3</copyright>
+    <licenseUrl>https://www.gnu.org/licenses/gpl-3.0.html</licenseUrl>
+    <projectSourceUrl>https://github.com/OmegaAlpha10/OmegaSolver</projectSourceUrl>
+    <docsUrl>https://omegaalpha10.github.io/OmegaSolver/</docsUrl>
+    <bugTrackerUrl>https://github.com/OmegaAlpha10/OmegaSolver/issues</bugTrackerUrl>
+    <releaseNotes>https://github.com/OmegaAlpha10/OmegaSolver/releases/tag/v5.1.0</releaseNotes>
+    <packageSourceUrl>https://github.com/OmegaAlpha10/OmegaSolver/tree/main/packaging/choco</packageSourceUrl>
+    <tags>omega limpieza mantenimiento optimizador diagnostico sfc dism chkdsk windows</tags>
+    <summary>Limpiador y optimizador para Windows: diagnostico, limpieza con reporte real, tienda de apps y mas.</summary>
+    <description>OmegaSolver es una suite nativa en C# (.NET 10 + WPF) de diagnostico, limpieza y mantenimiento para Windows 10/11: SFC, DISM, CHKDSK con confirmaciones claras, limpieza con reporte real de archivos y MB liberados, proteccion SSD automatica, tienda de apps con deteccion real de programas instalados, centro de descargas globales y modo tecnico para usuarios avanzados. Codigo abierto bajo GPLv3.</description>
+  </metadata>
+  <files>
+    <file src="tools\**" target="tools" />
+  </files>
+</package>
