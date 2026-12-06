@@ -77,9 +77,13 @@ curl -L -o OmegaSolver-Setup.exe https://github.com/OmegaAlpha10/OmegaSolver/rel
 
 *(el enlace `latest/download` siempre apunta al último release estable)*
 
-### Chocolatey *(pendiente de publicación)*
+### Chocolatey *(en revisión por moderación de Chocolatey.org)*
 
-El paquete está preparado en [`packaging/choco/`](packaging/choco/) y se publicará al catálogo comunitario cuando se complete la revisión de Chocolatey.org.
+El paquete `omegasolver 5.1.0` ya fue enviado al catálogo comunitario y está en proceso de moderación. Cuando se apruebe, la instalación será:
+
+```powershell
+choco install omegasolver -y
+```
 
 > ⚠️ Verifica siempre los SHA-256 publicados en cada release (`SHA256SUMS.txt`). Las betas (incluida la de macOS) viven en [`betas/`](betas/).
 

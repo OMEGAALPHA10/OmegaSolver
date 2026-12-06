@@ -3316,7 +3316,7 @@
             </div>
         </div>
         <div class="install-card holo fade-in">
-            <h3>⚡ Winget <span class="tag" data-i18n="tag_pending">En revisión</span></h3>
+            <h3>⚡ Winget & Chocolatey <span class="tag" data-i18n="tag_pending">En revisión</span></h3>
             <p data-i18n="install_winget_desc">Instala OmegaSolver con un solo comando desde la terminal.</p>
             <p class="winget-note" data-i18n="winget_pending">⏳ El paquete nativo en C# está en revisión oficial en winget-pkgs. Si el comando aún no funciona, usa el instalador de GitHub Releases.</p>
             <span class="code-label" data-i18n="install_new">Instalación limpia</span>
@@ -3329,11 +3329,37 @@
                 <code>winget upgrade OmegaAlpha10.OmegaSolver</code>
                 <button class="copy-btn" data-copy="winget upgrade OmegaAlpha10.OmegaSolver" data-i18n="copy">Copiar</button>
             </div>
+            <span class="code-label" data-i18n="install_choco_label">Chocolatey (en moderación)</span>
+            <div class="code-block">
+                <code>choco install omegasolver -y</code>
+                <button class="copy-btn" data-copy="choco install omegasolver -y" data-i18n="copy">Copiar</button>
+            </div>
         </div>
         <div class="install-card holo fade-in">
-            <h3>🛒 Microsoft Store</h3>
-            <p data-i18n="install_store_desc">Próximamente disponible. Instalación y actualizaciones automáticas.</p>
-            <a href="#" class="btn btn-outline" style="width:100%; justify-content:center;" data-i18n="install_store_btn">Próximamente</a>
+            <h3>🥄 Scoop <span class="tag">Activo</span></h3>
+            <p data-i18n="install_scoop_desc">Instala desde mi bucket oficial de Scoop, con verificación de hash y actualizaciones automáticas.</p>
+            <span class="code-label" data-i18n="install_new">Instalación limpia</span>
+            <div class="code-block">
+                <code>scoop bucket add omega https://github.com/OMEGAALPHA10/Scoop-Bucket</code>
+                <button class="copy-btn" data-copy="scoop bucket add omega https://github.com/OMEGAALPHA10/Scoop-Bucket" data-i18n="copy">Copiar</button>
+            </div>
+            <div class="code-block">
+                <code>scoop install omega/omegasolver</code>
+                <button class="copy-btn" data-copy="scoop install omega/omegasolver" data-i18n="copy">Copiar</button>
+            </div>
+        </div>
+        <div class="install-card holo fade-in">
+            <h3>⌨️ PowerShell de una línea <span class="tag">Activo</span></h3>
+            <p data-i18n="install_psh_desc">Descarga el último release estable, verifica su SHA-256 contra SHA256SUMS.txt e instala sin administrador. También disponible con curl.</p>
+            <div class="code-block">
+                <code>irm https://raw.githubusercontent.com/OmegaAlpha10/OmegaSolver/main/install.ps1 | iex</code>
+                <button class="copy-btn" data-copy="irm https://raw.githubusercontent.com/OmegaAlpha10/OmegaSolver/main/install.ps1 | iex" data-i18n="copy">Copiar</button>
+            </div>
+            <span class="code-label">curl</span>
+            <div class="code-block">
+                <code>curl -L -o OmegaSolver-Setup.exe https://github.com/OmegaAlpha10/OmegaSolver/releases/latest/download/OmegaSolver-Setup-5.1.0.exe</code>
+                <button class="copy-btn" data-copy="curl -L -o OmegaSolver-Setup.exe https://github.com/OmegaAlpha10/OmegaSolver/releases/latest/download/OmegaSolver-Setup-5.1.0.exe" data-i18n="copy">Copiar</button>
+            </div>
         </div>
     </div>
     <div class="bench-note fade-in" data-i18n="install_note">
@@ -3640,8 +3666,9 @@
             tag_pending:"En revisión", tag_recommended:"Recomendado", install_new:"Instalación limpia", install_update:"Actualizar a V5.1.0",
             install_winget_desc:"Instala OmegaSolver con un solo comando desde la terminal.",
             winget_pending:"⏳ El paquete nativo en C# está en revisión oficial en winget-pkgs. Si el comando aún no funciona, usa el instalador de GitHub Releases.",
-            install_store_desc:"Próximamente disponible. Instalación y actualizaciones automáticas.",
-            install_store_btn:"Próximamente",
+            install_scoop_desc:"Instala desde mi bucket oficial de Scoop, con verificación de hash y actualizaciones automáticas.",
+            install_psh_desc:"Descarga el último release estable, verifica su SHA-256 contra SHA256SUMS.txt e instala sin administrador. También disponible con curl.",
+            install_choco_label:"Chocolatey (en moderación)",
             install_github_desc:"Instalador firmado con modo completo o portátil, y el .exe portable. Incluye SHA256SUMS.txt y el ZIP de código fuente (GPLv3).",
             install_setup_btn:"⬇️ Descargar Setup 5.1.0", install_portable_btn:"OmegaSolver.exe portable",
             install_checksum:"SHA-256 del setup",
@@ -3770,8 +3797,9 @@
             tag_pending:"In review", tag_recommended:"Recommended", install_new:"Fresh install", install_update:"Upgrade to V5.1.0",
             install_winget_desc:"Install OmegaSolver with a single command from the terminal.",
             winget_pending:"⏳ The native C# package is under official review in winget-pkgs. If the command doesn't work yet, use the GitHub Releases installer.",
-            install_store_desc:"Coming soon. Automatic install and updates.",
-            install_store_btn:"Coming soon",
+            install_scoop_desc:"Install from my official Scoop bucket, with hash verification and automatic updates.",
+            install_psh_desc:"Downloads the latest stable release, verifies its SHA-256 against SHA256SUMS.txt and installs without admin rights. Also available via curl.",
+            install_choco_label:"Chocolatey (under moderation)",
             install_github_desc:"Signed installer with full or portable mode, plus the portable .exe. Includes SHA256SUMS.txt and the source code ZIP (GPLv3).",
             install_setup_btn:"⬇️ Download Setup 5.1.0", install_portable_btn:"Portable OmegaSolver.exe",
             install_checksum:"Setup SHA-256",
@@ -3900,8 +3928,9 @@
             tag_pending:"Em revisão", tag_recommended:"Recomendado", install_new:"Instalação limpa", install_update:"Atualizar para V5.1.0",
             install_winget_desc:"Instale o OmegaSolver com um único comando no terminal.",
             winget_pending:"⏳ O pacote nativo em C# está em revisão oficial no winget-pkgs. Se o comando ainda não funcionar, use o instalador do GitHub Releases.",
-            install_store_desc:"Em breve. Instalação e atualizações automáticas.",
-            install_store_btn:"Em breve",
+            install_scoop_desc:"Instale pelo meu bucket oficial do Scoop, com verificação de hash e atualizações automáticas.",
+            install_psh_desc:"Baixa o lançamento estável mais recente, verifica o SHA-256 contra o SHA256SUMS.txt e instala sem administrador. Também disponível via curl.",
+            install_choco_label:"Chocolatey (em moderação)",
             install_github_desc:"Instalador assinado com modo completo ou portátil, e o .exe portátil. Inclui SHA256SUMS.txt e o ZIP do código-fonte (GPLv3).",
             install_setup_btn:"⬇️ Baixar Setup 5.1.0", install_portable_btn:"OmegaSolver.exe portátil",
             install_checksum:"SHA-256 do setup",
