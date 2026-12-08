@@ -6,7 +6,7 @@
     <title>OmegaSolver</title>
     <authors>OmegaAlpha10 (Fabian)</authors>
     <projectUrl>https://github.com/OmegaAlpha10/OmegaSolver</projectUrl>
-    <iconUrl>https://raw.githubusercontent.com/OmegaAlpha10/OmegaSolver/main/docs/screenshots/logo.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/OmegaAlpha10/OmegaSolver@v5.1.0/docs/screenshots/logo.png</iconUrl>
     <copyright>Copyright (C) 2026 OmegaAlpha10 - GPLv3</copyright>
     <licenseUrl>https://www.gnu.org/licenses/gpl-3.0.html</licenseUrl>
     <projectSourceUrl>https://github.com/OmegaAlpha10/OmegaSolver</projectSourceUrl>
@@ -14,9 +14,9 @@
     <bugTrackerUrl>https://github.com/OmegaAlpha10/OmegaSolver/issues</bugTrackerUrl>
     <releaseNotes>https://github.com/OmegaAlpha10/OmegaSolver/releases/tag/v5.1.0</releaseNotes>
     <packageSourceUrl>https://github.com/OmegaAlpha10/OmegaSolver/tree/main/packaging/choco</packageSourceUrl>
-    <tags>omega limpieza mantenimiento optimizador diagnostico sfc dism chkdsk windows</tags>
-    <summary>Limpiador y optimizador para Windows: diagnostico, limpieza con reporte real, tienda de apps y mas.</summary>
-    <description>OmegaSolver es una suite nativa en C# (.NET 10 + WPF) de diagnostico, limpieza y mantenimiento para Windows 10/11: SFC, DISM, CHKDSK con confirmaciones claras, limpieza con reporte real de archivos y MB liberados, proteccion SSD automatica, tienda de apps con deteccion real de programas instalados, centro de descargas globales y modo tecnico para usuarios avanzados. Codigo abierto bajo GPLv3.</description>
+    <tags>omega cleaning maintenance optimizer diagnostic sfc dism chkdsk windows limpiador optimizador</tags>
+    <summary>Windows cleaning and optimization suite: SFC/DISM/CHKDSK diagnostics, real-MB cleaning reports, app store and more. / Suite de limpieza y optimizacion para Windows: diagnostico, limpieza con reporte real, tienda de apps y mas.</summary>
+    <description>OmegaSolver is a native C# suite (.NET 10 + WPF) for diagnostic, cleaning and maintenance on Windows 10/11: SFC, DISM and CHKDSK with clear confirmations, cleaning with real files-and-MB-freed reports, automatic SSD protection, an app store with real detection of installed programs, a global download center and an advanced mode for technical users. Open source under GPLv3. / OmegaSolver es una suite nativa en C# (.NET 10 + WPF) de diagnostico, limpieza y mantenimiento para Windows 10/11: SFC, DISM, CHKDSK con confirmaciones claras, limpieza con reporte real de archivos y MB liberados, proteccion SSD automatica, tienda de apps con deteccion real de programas instalados, centro de descargas globales y modo tecnico para usuarios avanzados. Codigo abierto bajo GPLv3.</description>
   </metadata>
   <files>
     <file src="tools\**" target="tools" />
