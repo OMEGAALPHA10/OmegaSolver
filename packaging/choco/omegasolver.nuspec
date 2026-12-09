@@ -5,6 +5,7 @@
     <version>5.1.0</version>
     <title>OmegaSolver</title>
     <authors>OmegaAlpha10 (Fabian)</authors>
+    <owners>OMEGA_ALPHA</owners>
     <projectUrl>https://github.com/OmegaAlpha10/OmegaSolver</projectUrl>
     <iconUrl>https://cdn.jsdelivr.net/gh/OmegaAlpha10/OmegaSolver@v5.1.0/docs/screenshots/logo.png</iconUrl>
     <copyright>Copyright (C) 2026 OmegaAlpha10 - GPLv3</copyright>
