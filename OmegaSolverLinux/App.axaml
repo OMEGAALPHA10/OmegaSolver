@@ -1,0 +1,43 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="OmegaSolver.App"
+             RequestedThemeVariant="Dark">
+    <Application.Styles>
+        <FluentTheme />
+    </Application.Styles>
+    <Application.Resources>
+        <!-- Valores de respaldo; ThemeManager los reemplaza con la paleta guardada. -->
+        <SolidColorBrush x:Key="ThemeWindowBackground">#0E0E12</SolidColorBrush>
+        <SolidColorBrush x:Key="ThemePanelBackground">#16161C</SolidColorBrush>
+        <SolidColorBrush x:Key="ThemeCardBackground">#1B1B23</SolidColorBrush>
+        <SolidColorBrush x:Key="ThemeInputBackground">#101018</SolidColorBrush>
+        <SolidColorBrush x:Key="ThemeMainText">#EFEFEF</SolidColorBrush>
+        <SolidColorBrush x:Key="ThemeSecondaryText">#C9C9D4</SolidColorBrush>
+        <SolidColorBrush x:Key="ThemeMutedText">#8A8A96</SolidColorBrush>
+        <SolidColorBrush x:Key="ThemeLabelText">#A8A8B4</SolidColorBrush>
+        <SolidColorBrush x:Key="ThemeAccent">#1DB954</SolidColorBrush>
+        <SolidColorBrush x:Key="ThemeAccentAlt">#17A34A</SolidColorBrush>
+        <SolidColorBrush x:Key="ThemeBorder">#2A2A34</SolidColorBrush>
+        <SolidColorBrush x:Key="ThemeBorderStrong">#3A3A46</SolidColorBrush>
+        <SolidColorBrush x:Key="ThemeButtonBackground">#22222C</SolidColorBrush>
+        <SolidColorBrush x:Key="ThemeButtonHover">#2C2C38</SolidColorBrush>
+        <SolidColorBrush x:Key="ThemeButtonPressed">#191922</SolidColorBrush>
+        <SolidColorBrush x:Key="ThemeBorderHover">#444454</SolidColorBrush>
+        <SolidColorBrush x:Key="ThemeBorderPressed">#20202A</SolidColorBrush>
+        <SolidColorBrush x:Key="ThemePrimaryBackground">#1DB954</SolidColorBrush>
+        <SolidColorBrush x:Key="ThemePrimaryHover">#22C55E</SolidColorBrush>
+        <SolidColorBrush x:Key="ThemePrimaryPressed">#15803D</SolidColorBrush>
+        <SolidColorBrush x:Key="ThemeRevertBackground">#232330</SolidColorBrush>
+        <SolidColorBrush x:Key="ThemeRevertBorder">#39394A</SolidColorBrush>
+        <SolidColorBrush x:Key="ThemeRevertHover">#2D2D3E</SolidColorBrush>
+        <SolidColorBrush x:Key="ThemeRevertPressed">#1B1B26</SolidColorBrush>
+        <SolidColorBrush x:Key="ThemeManualBackground">#20202A</SolidColorBrush>
+        <SolidColorBrush x:Key="ThemeManualHover">#282834</SolidColorBrush>
+        <SolidColorBrush x:Key="ThemeManualPressed">#1A1A22</SolidColorBrush>
+        <SolidColorBrush x:Key="ThemeLogForeground">#9BE8B0</SolidColorBrush>
+        <SolidColorBrush x:Key="ThemeCleanBackground">#122512</SolidColorBrush>
+        <SolidColorBrush x:Key="ThemeCleanBorder">#1E3A1E</SolidColorBrush>
+        <SolidColorBrush x:Key="ThemeCleanHover">#1A331A</SolidColorBrush>
+        <SolidColorBrush x:Key="ThemeCleanPressed">#0D1D0D</SolidColorBrush>
+    </Application.Resources>
+</Application>

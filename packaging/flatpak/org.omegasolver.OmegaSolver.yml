@@ -1,0 +1,20 @@
+id: org.omegasolver.OmegaSolver
+runtime: org.freedesktop.Platform
+runtime-version: '23.08'
+sdk: org.freedesktop.Sdk
+command: omegasolver
+finish-args:
+  - --share=ipc
+  - --device=all
+  - --filesystem=host
+modules:
+  - name: omegasolver
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 OmegaSolverLinux /app/bin/omegasolver
+      - install -Dm644 packaging/linux/omega-solver.desktop /app/share/applications/org.omegasolver.OmegaSolver.desktop
+      - install -Dm644 packaging/flatpak/org.omegasolver.OmegaSolver.metainfo.xml /app/share/metainfo/org.omegasolver.OmegaSolver.metainfo.xml
+    sources:
+      - type: archive
+        url: https://github.com/OMEGAALPHA10/OmegaSolver-HQ/releases/download/v5.1.0/omega-solver-5.1.0-linux-x64.tar.gz
+        sha256: PONER_SHA256_DEL_RELEASE

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=OmegaSolver
+GenericName=Suite de diagnostico y optimizacion
+Comment=Diagnostico, mantenimiento y optimizacion de sistemas
+Exec=omegasolver
+Icon=omega-solver
+Terminal=true
+Categories=System;Utility;
+Keywords=omega;solver;tweaks;diagnostico;

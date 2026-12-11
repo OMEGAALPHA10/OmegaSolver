@@ -1,0 +1,63 @@
+name: Paquetes Linux
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Publicar binario linux-x64 autocontenido
+        run: |
+          CSPROJ=$(find . -name '*.csproj' | head -1)
+          dotnet publish "$CSPROJ" -c Release -r linux-x64 --self-contained true -p:PublishSingleFile=true -o out
+          tar czf omega-solver-5.1.0-linux-x64.tar.gz -C out .
+          cp packaging/linux/omega-solver.desktop omega-solver.desktop
+      - name: AppImage
+        run: |
+          mkdir -p AppDir/usr/bin AppDir/usr/share/applications AppDir/usr/share/icons/hicolor/256x256/apps
+          cp out/* AppDir/usr/bin/
+          cp packaging/linux/omega-solver.desktop AppDir/usr/share/applications/omega-solver.desktop
+          cp packaging/appimage/AppRun AppDir/AppRun && chmod +x AppDir/AppRun
+          convert -size 256x256 xc:'#0B1E3A' -fill '#FFB000' -font DejaVu-Sans-Bold -pointsize 160 -gravity center -draw 'text 0,0 "O"' AppDir/omega-solver.png
+          cp AppDir/omega-solver.png AppDir/usr/share/icons/hicolor/256x256/apps/omega-solver.png
+          wget -q https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage
+          chmod +x appimagetool-x86_64.AppImage
+          ./appimagetool-x86_64.AppImage --appimage-extract-and-run AppDir OmegaSolver-5.1.0-x86_64.AppImage
+      - name: DEB
+        run: |
+          mkdir -p debpkg/DEBIAN debpkg/usr/bin debpkg/usr/share/applications
+          cp out/* debpkg/usr/bin/
+          cp packaging/debian/control debpkg/DEBIAN/control
+          cp packaging/linux/omega-solver.desktop debpkg/usr/share/applications/
+          dpkg-deb --build debpkg omega-solver_5.1.0_amd64.deb
+      - name: RPM
+        run: |
+          rpmdev-setuptree
+          mkdir -p ~/rpmbuild/SOURCES/pkg/packaging/linux
+          cp out/* ~/rpmbuild/SOURCES/pkg/
+          cp packaging/linux/omega-solver.desktop ~/rpmbuild/SOURCES/pkg/packaging/linux/
+          tar czf ~/rpmbuild/SOURCES/omega-solver-5.1.0-linux-x64.tar.gz -C ~/rpmbuild/SOURCES/pkg .
+          rpmbuild -bb packaging/rpm/omegasolver.spec
+          cp ~/rpmbuild/RPMS/x86_64/*.rpm .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: paquetes-linux
+          path: |
+            *.AppImage
+            *.deb
+            *.rpm
+            omega-solver-5.1.0-linux-x64.tar.gz
+      - name: Publicar en GitHub Releases (solo tags v*)
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            *.AppImage
+            *.deb
+            *.rpm
+            omega-solver-5.1.0-linux-x64.tar.gz

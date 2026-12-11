@@ -1,0 +1,5 @@
+dist_linux/
+*.rar
+bin/
+obj/
+*.user

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.omegasolver.OmegaSolver</id>
+  <name>OmegaSolver</name>
+  <summary>Suite de diagnostico, mantenimiento y optimizacion</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <developer id="org.omegasolver"><name>OMEGA_ALPHA</name></developer>
+  <releases>
+    <release version="5.1.0" date="2026-12-11"><description><p>Version unificada multiplataforma 5.1.0: Windows (PE OmegaUtility), Linux y macOS.</p></description></release>
+  </releases>
+  <content_rating type="oars-1.1"/>
+</component>

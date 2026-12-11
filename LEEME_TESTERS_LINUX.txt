@@ -1,0 +1,107 @@
+=====================================================================
+ OMEGASOLVER v5.1.0-BETA [PRIVATE LINUX BUILD] - LEEME PARA TESTERS
+=====================================================================
+
+Gracias por probar la beta privada de OmegaSolver para LINUX.
+Esta compilacion funciona en TODAS las distribuciones modernas
+(Debian, Ubuntu, Mint, Fedora, Arch, Manjaro, openSUSE, RHEL, Alpine,
+Raspberry Pi OS 64 bits...) SIN instalar nada: el binario lleva todo
+incluido (.NET embebido, sin libicu, sin dependencias externas).
+
+PASO 1 - Descomprimir y abrir (UN SOLO COMANDO):
+
+  Abre una terminal (Ctrl+Alt+T en la mayoria de distros) y escribe:
+
+      cd ~/Downloads   (o la carpeta donde quedo el archivo)
+      sh OmegaSolver_Beta_LINUX_UNIVERSAL_*.run
+
+  El instalador detecta solo tu arquitectura (x64 o arm64) y tu libc
+  (glibc o musl) e instala en:  ~/.local/share/OmegaSolver/bin/
+
+PASO 2 - Ejecutar la app:
+
+      ~/.local/share/OmegaSolver/bin/OmegaSolver
+
+  (o doble clic; si tu escritorio se queja, mira "App no confiable" abajo)
+
+OPCIONES DEL INSTALADOR:
+  --desktop             crea un lanzador en el menu de aplicaciones
+  --dir DIR             instalar en otra carpeta
+  --extract-only [DIR]  solo extrae el binario de tu sistema, sin instalar
+  --all DIR             extrae los 4 binarios (para llevar a otras PCs)
+  --uninstall           desinstala el binario y el lanzador
+  --help                ayuda
+
+PASO 3 - Clave de acceso:
+
+  La beta pide una CLAVE al arrancar (te la dio el desarrollador).
+  Sin clave no entra. La beta EXPIRA sola 30 dias despues de compilada.
+
+"App no confiable" (segun tu escritorio):
+  - GNOME (Ubuntu/Fedora): clic derecho al binario > Propiedades, o al
+    lanzador > "Permitir ejecutar". Por terminal: chmod +x OmegaSolver
+  - KDE (Kubuntu/Manjaro KDE): normalmente abre sin quejas; si pide
+    confirmacion, acepta "Ejecutar".
+  - XFCE/Cinnamon/MATE: igual que GNOME (chmod +x si hace falta).
+  - Alpine/i3/sway (WM puros): ejecuta por terminal, sin doble clic.
+
+QUE PUEDE PEDIRTE LA APP:
+  - Permisos de administrador SOLO para acciones que lo necesitan, con
+    dialogo grafico polkit (pkexec) o sudo si ya diste la contrasena en
+    la terminal. La app JAMAS se ejecuta entera como root: se eleva
+    comando por comando y TODO cambio importante queda respaldado.
+  - Nada se envia a internet: los reportes viven en
+    ~/.local/share/OmegaSolver/beta_logs/
+    y se exportan con el boton "Exportar Reporte Beta".
+
+QUE HACE LA BETA (y su equivalencia real en Linux):
+  - Limpieza Todo en 1-Clic: ~/.cache, /var/cache (apt/dnf/pacman/zypper
+    con su comando nativo), logs antiguos de /var/log, journal (7 dias),
+  - Papelera XDG (~/.local/share/Trash) con conteo real de archivos.
+  - Caches de navegadores por perfil (Chrome/Firefox/Edge/Brave/Vivaldi/
+    Opera): SOLO carpetas Cache, nunca tus marcadores ni contrasenas.
+  - Purga de memoria: sync + drop_caches (reversible, se relee del disco).
+  - Flush DNS: systemd-resolved / nscd / dnsmasq (lo que exista).
+  - Reinicio de red: nmcli (NetworkManager).
+  - Verificar disco: integridad de paquetes (rpm -Va / debsums) + fsck
+    de solo lectura en volumenes desmontados.
+  - Reparar volumen: fsck en volumenes desmontados seguros; la raiz
+    montada NO se toca (se explica el procedimiento seguro de reinicio).
+  - Salud del sistema: distro, kernel, CPU, RAM, S.M.A.R.T. (si tienes
+    smartmontools), snapshots (timeshift/snapper/btrfs), unidades
+    systemd fallidas y espacio en disco.
+  - Monitor de procesos y memoria (ps + /proc/meminfo), kill 15/9.
+  - Gestor de apps: apt / dnf / pacman / zypper / apk + flatpak/snap
+    (buscar, instalar, actualizar, LibreOffice).
+  - Compartir por red: rsync + recursos SMB/NFS montados + servidor FTP
+    embebido (para moviles, modo solo lectura).
+  - Energia: perfil de power-profiles-daemon o TLP, gobernador de CPU y
+    bateria (ajustes reversibles).
+  - Perfil del equipo: detecta dominio/MDM corporativo y bloquea las
+    acciones agresivas si es un PC de empresa.
+  - Cambios reversibles: todo lo que la beta modifica queda en
+    ~/.local/share/OmegaSolver/Backups/ y se revierte con 1 clic.
+  - Proteccion SSD: si hay SSD/NVMe, bloquea cualquier operacion de
+    tipo desfragmentacion (no es necesaria en Linux) y sugiere TRIM.
+
+COMPATIBILIDAD (por que funciona "en todas"):
+  - Binarios self-contained: no se instala .NET ni nada.
+  - InvariantGlobalization: no necesita libicu (el fallo clasico en
+    distros minimas).
+  - glibc: cualquier distro con glibc 2.23+ (Ubuntu 16.04+, Debian 9+,
+    Fedora 24+, openSUSE Leap 42+, Arch/Manjaro actuales, RHEL 8+).
+  - musl: Alpine, Void-musl, postmarketOS (binario linux-musl-*).
+  - ARM64: Raspberry Pi OS 64 bits, Ubuntu ARM, laptops ARM/Chromebooks.
+  - Wayland y X11: ambos soportados (Avalonia).
+  - systemd Y sin systemd: las funciones degradan con un mensaje claro
+    (journal/systemctl solo si existen).
+  - ARM de 32 bits (armv7): NO incluido en esta beta (pide compilacion
+    linux-arm si lo necesitas).
+
+RECOMENDADO: verificacion de integridad (opcional):
+  sha256sum -c SHA256SUMS.txt
+
+Si algo explota: boton "Exportar Reporte Beta" y enviale el .log al
+desarrollador (esta en ~/.local/share/OmegaSolver/beta_logs/). Nada mas.
+
+- Fabian (OMEGA_ALPHA), 2026

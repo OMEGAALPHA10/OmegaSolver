@@ -1,0 +1,9 @@
+#!/bin/sh
+# AppRun de OmegaSolver: localiza el binario autocontenido y lo ejecuta
+HERE="$(dirname "$(readlink -f "$0")")"
+export DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1
+BIN="$(find "$HERE/usr/bin" -maxdepth 1 -type f -executable | head -1)"
+if [ -z "$BIN" ]; then
+  BIN="$HERE/usr/bin/OmegaSolverLinux"
+fi
+exec "$BIN" "$@"
