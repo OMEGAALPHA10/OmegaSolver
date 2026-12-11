@@ -1,0 +1,15 @@
+C:\Users\ARMON\Desktop\proyecto\OmegaSolverV5-HQ\Omega.Extensions.Host\bin\Release\net10.0\Omega.Extensions.Host.deps.json
+C:\Users\ARMON\Desktop\proyecto\OmegaSolverV5-HQ\Omega.Extensions.Host\bin\Release\net10.0\Omega.Extensions.Host.dll
+C:\Users\ARMON\Desktop\proyecto\OmegaSolverV5-HQ\Omega.Extensions.Host\bin\Release\net10.0\Omega.Extensions.Host.pdb
+C:\Users\ARMON\Desktop\proyecto\OmegaSolverV5-HQ\Omega.Extensions.Host\bin\Release\net10.0\Omega.Extensions.API.dll
+C:\Users\ARMON\Desktop\proyecto\OmegaSolverV5-HQ\Omega.Extensions.Host\bin\Release\net10.0\Omega.Extensions.API.pdb
+C:\Users\ARMON\Desktop\proyecto\OmegaSolverV5-HQ\Omega.Extensions.Host\obj\Release\net10.0\Omega.Extensions.Host.csproj.AssemblyReference.cache
+C:\Users\ARMON\Desktop\proyecto\OmegaSolverV5-HQ\Omega.Extensions.Host\obj\Release\net10.0\Omega.Extensions.Host.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\ARMON\Desktop\proyecto\OmegaSolverV5-HQ\Omega.Extensions.Host\obj\Release\net10.0\Omega.Extensions.Host.AssemblyInfoInputs.cache
+C:\Users\ARMON\Desktop\proyecto\OmegaSolverV5-HQ\Omega.Extensions.Host\obj\Release\net10.0\Omega.Extensions.Host.AssemblyInfo.cs
+C:\Users\ARMON\Desktop\proyecto\OmegaSolverV5-HQ\Omega.Extensions.Host\obj\Release\net10.0\Omega.Extensions.Host.csproj.CoreCompileInputs.cache
+C:\Users\ARMON\Desktop\proyecto\OmegaSolverV5-HQ\Omega.Extensions.Host\obj\Release\net10.0\Omega.Ex.F528A152.Up2Date
+C:\Users\ARMON\Desktop\proyecto\OmegaSolverV5-HQ\Omega.Extensions.Host\obj\Release\net10.0\Omega.Extensions.Host.dll
+C:\Users\ARMON\Desktop\proyecto\OmegaSolverV5-HQ\Omega.Extensions.Host\obj\Release\net10.0\refint\Omega.Extensions.Host.dll
+C:\Users\ARMON\Desktop\proyecto\OmegaSolverV5-HQ\Omega.Extensions.Host\obj\Release\net10.0\Omega.Extensions.Host.pdb
+C:\Users\ARMON\Desktop\proyecto\OmegaSolverV5-HQ\Omega.Extensions.Host\obj\Release\net10.0\ref\Omega.Extensions.Host.dll

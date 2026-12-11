@@ -1,0 +1,142 @@
+H|Como o aplicativo é construído
+P|O OmegaSolver V5 é um aplicativo desktop em C# com .NET 10 e WPF, publicado como executável único autocontido. Não precisa instalar o runtime: tudo o que é necessário vai dentro do .exe, que é assinado antes de ser publicado.
+I|Módulos|Cada função fica numa pasta: Core para serviços base, Features para janelas da principal, Modules para loja, downloads, extensões, manual e compartilhamento.
+I|Views embutidas|Os arquivos XAML são embutidos como recursos e carregados em tempo de execução pelo ViewLoader, que substitui marcadores e aplica a paleta ativa.
+I|Idioma|Loc carrega strings.json e strings_v5.json, escolhe a seção do idioma ativo e formata os textos com argumentos.
+I|Persistência|Os ajustes são salvos como JSON na pasta de dados do aplicativo; os diários de ações e os relatórios ficam em subpastas separadas.
+Q|Para auditar o comportamento não extraia o executável: use os modos de console documentados mais abaixo.
+
+H|Sistema e desempenho
+P|Os reparos usam ferramentas nativas do Windows. Entender o que cada botão executa permite interpretar os resultados e decidir o próximo passo.
+I|SFC /Scannow|Verifica cada arquivo protegido contra sua cópia no WinSxS. Se encontrar corrupção, repara a partir do armazenamento de componentes.
+I|DISM /Online /Cleanup-Image /RestoreHealth|Repara a imagem do Windows usando o Windows Update como fonte de arquivos saudáveis. Precisa de conexão se o armazenamento local estiver danificado.
+I|CHKDSK|Verifica a integridade do NTFS: tabela mestre de arquivos, índices e metadados. Com /f corrige erros lógicos; /r procura setores defeituosos e pode demorar horas.
+I|Defrag /O|Otimiza o disco: em HDD reordena clusters e compacta a MFT; em SSD executa TRIM. O app bloqueia a desfragmentação clássica em SSD.
+I|powercfg /setactive|Troca o plano de energia. O GUID de alto desempenho é 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c; em notebooks aumenta o consumo.
+Q|A ordem correta é DISM antes do SFC quando a imagem está danificada: o SFC usa essa imagem como fonte de reparo.
+
+H|Rede, DNS e QoS
+P|Problemas de conexão costumam se resolver na camada de configuração. Estas são as operações e seu efeito real.
+I|ipconfig /flushdns|Esvazia o resolver cache. O cache não distingue registros obsoletos, então é limpo por completo.
+I|netsh winsock reset|Restaura o Winsock e a pilha TCP/IP. Exige reinicialização e pode afetar VPNs ou proxies instalados.
+I|QoS NonBestEffortLimit|Oculta os 20 por cento de largura de banda reservados pelo agendador de pacotes. É gravado em HKLM\SOFTWARE\Policies\Microsoft\Windows\Psched.
+I|Diagnóstico|Verifica adaptador, endereço, gateway e resolução DNS para separar falhas locais de falhas do provedor.
+Q|Um reset de Winsock mantém as regras de firewall de terceiros, mas pode exigir reconfigurar a VPN. Anote antes de executar.
+
+H|Compartilhar arquivos com SMB e Robocopy
+P|O Robocopy é a ferramenta de cópia nativa do Windows. O app a usa para enviar e receber pastas entre máquinas da mesma rede, com novas tentativas, multithread e controle fino do que é copiado.
+I|Caminho UNC|O destino é escrito \\IP\Recurso. Exige SMB habilitado e porta 445 acessível na máquina remota.
+I|/MT:16|Copia com 16 threads. Acelera muitos arquivos pequenos; em HDDs lentos pode reduzir o desempenho.
+I|/XD e /XF|Excluem pastas e tipos de arquivo. Aceitam vírgulas e curingas, por exemplo temp,bin,obj ou *.tmp,*.bak.
+I|/MINAGE e /MAXAGE|Limitam a cópia por idade. /MINAGE:7 inclui arquivos com sete dias ou mais.
+I|/LOG+|Anexa o registro a %TEMP%\OmegaRobo.log sem sobrescrever execuções anteriores.
+I|Códigos de saída|São uma máscara de bits: 1 copiados, 2 extras, 4 diferenças, 8 falhas, 16 erro fatal. O app avisa quando o resultado é 8 ou maior.
+Q|Se o destino pedir credenciais, crie a sessão com net use \\IP\Recurso antes de copiar. O app a remove ao terminar.
+
+H|FTP
+P|FTP cobre destinos que não falam SMB, como apps de Android, TVs ou consoles. A implementação usa WebClient e envia os arquivos um por um.
+I|Formato de destino|ftp://IP:Porta/Caminho. A porta padrão é 21; muitos servidores móveis usam 2121 ou 2221.
+I|Modo anônimo|Se o servidor permitir, usuário anonymous e senha vazia. O app tenta quando não há credenciais.
+I|Envio recursivo|Percorre a pasta local e replica a estrutura no servidor, informando OK ou falha por arquivo.
+I|Limitação|Esta versão só envia. Para receber arquivos use SMB ou o download do próprio servidor.
+Q|FTP viaja sem criptografia. Use só em redes confiáveis; para Internet prefira SFTP ou HTTPS.
+
+H|Manutenção profunda
+P|A limpeza avançada mexe em caches que o Windows usa internamente. Antes de executá-la, o app para os serviços envolvidos e os reativa ao terminar.
+I|SoftwareDistribution|Cache do Windows Update. Apagá-lo força o Windows a baixar atualizações de novo; faça depois de erros de atualização.
+I|DeliveryOptimization|Cache de distribuição entre máquinas. Pode ocupar vários GB em redes grandes.
+I|FontCache|Cache de fontes. Se corromper, algumas letras aparecem erradas; limpar resolve.
+I|EventLogs|Registros de eventos antigos. A limpeza mantém os recentes para não perder diagnóstico.
+I|DISM /StartComponentCleanup /ResetBase|Compacta o WinSxS e remove versões anteriores de componentes. Depois não será possível desinstalar atualizações já aplicadas.
+Q|Não execute ResetBase se pretende reverter uma atualização específica: ele apaga a cópia que seria usada para desinstalá-la.
+
+H|Ferramentas do sistema
+P|Utilitários técnicos para casos fora do reparo automático.
+I|Ponto de restauração|Checkpoint-Computer cria um ponto via VSS. Exige a proteção do sistema ativa no disco do sistema.
+I|Programas de inicialização|Consulta Win32_StartupCommand e as chaves Run de HKCU e HKLM, mais a pasta Startup.
+I|Atualizações instaladas|Lê Win32_QuickFixEngineering e ordena por data de instalação.
+I|Arquivos bloqueados|Combina takeown, icacls e Remove-Item -Force para apagar um arquivo retido. É irreversível: não use em arquivos do sistema.
+I|Drivers obsoletos|Enumera drivers com pnputil e limpa componentes com DISM. Crie um ponto de restauração antes.
+Q|Antes de apagar um arquivo bloqueado, veja qual processo o mantém aberto com handle ou o Monitor de Recursos. Se for do sistema, não mexa.
+
+H|Loja e Winget
+P|A loja usa o Winget como motor. O catálogo selecionado carrega na memória; o modo ao vivo consulta o índice público.
+I|Catálogo|Lista selecionada com identificadores exatos, categoria, editor e comandos de abertura. Filtra sem rede.
+I|Winget Live|Baixa o índice winget-pkgs e o mantém em cache por 24 horas na pasta de dados. Se falhar, recorre a winget search.
+I|Instalação|winget install --id ID --exact --silent. O modo silencioso evita janelas interativas; alguns instaladores ainda pedem clique.
+I|Abertura|Start-Process com o comando registrado para cada app.
+I|Desinstalação|winget uninstall --id ID --exact --silent. Não apaga dados do usuário, a menos que o próprio app faça isso.
+Q|O Winget exige Windows 10 1809 ou superior e App Installer atualizado. Se o comando não existir, atualize-o pela loja da Microsoft.
+
+H|Downloads de sistemas operacionais
+P|A seção Baixar SO é um seletor de downloads, não um alojamento. Cada ficha abre a página do autor; o app nunca baixa nem executa o arquivo por você.
+I|Fontes oficiais|A Microsoft publica imagens do Windows 11 e Windows 10; o Ubuntu publica sua LTS. Os links apontam para domínios oficiais.
+I|Show OS 3.2 PRO|Compilação comunitária da SFDX Show. Inclui ajustes e programas pré-instalados e não é assinada pela Microsoft.
+I|Mídia USB|O Rufus grava a ISO e permite escolher o esquema de partições; o Ventoy mantém vários sistemas no mesmo USB.
+I|Verificação|Compare o tamanho e, se o autor publicar hash, confira com Get-FileHash antes de instalar.
+I|Copiar link|Copia a URL para a área de transferência e transferir a outro PC.
+Q|Uma compilação não oficial pode incluir software indesejado. Se usar, faça em máquina virtual ou em máquina de teste com backup.
+
+H|Extensões
+P|Extensões é o ponto de entrada previsto para conteúdo futuro. A janela já existe e mostra o plano, mas ainda não instala nada.
+I|Modelo previsto|Pacotes que adicionam ferramentas, views ou temas sem modificar o núcleo do aplicativo.
+I|Paletas|Novos temas que entrarão no seletor de Configurações.
+I|Documentação|Guias ampliados e manuais específicos por módulo.
+I|Estado|Cada cartão indica se está em desenho, em testes ou disponível.
+Q|A seção não afeta o desempenho nem o tamanho do executável enquanto não houver pacotes ativos.
+
+H|Motor visual e temas
+P|Os temas são dicionários de 32 chaves aplicadas como recursos dinâmicos. Trocar de tema não reinicia o app: os pincéis são atualizados em todas as janelas abertas.
+I|Chaves|WindowBg, PanelBg, CardBg, InputBg, MainText, SecondaryText, MutedText, Accent, Border, BorderHover, ButtonHover, CleanBg e variantes.
+I|Temas incluídos|Mais de uma dúzia de paletas, entre elas OMEGASOLVER com gradientes e fontes especiais, além de Simples claro e Simples escuro.
+I|Prefixos por janela|Cada janela usa um prefixo de recursos (SF, AS, OS, EX, Manual) para não misturar pincéis.
+I|Modo Low|Desativa DropShadowEffect e reduz bordas para máquinas modestas. Fica salvo nos ajustes.
+Q|Ao criar uma subpaleta ou tema novo, verifique as 32 chaves: uma chave ausente deixa controles sem cor.
+
+H|Localização
+P|Todo texto visível vem de arquivos de strings. O manual também muda de idioma: cada combinação de nível e idioma tem seu próprio arquivo.
+I|strings.json e strings_v5.json|São fundidos ao carregar. As chaves novas ficam no arquivo V5 para não alterar o original.
+I|Idiomas|Español, English e Português, com seções independentes por idioma.
+I|Manual|manual_bas_es, manual_adv_es e equivalentes em en e pt. Embutidos como recursos do executável.
+I|Formato|Cada linha começa com H, P, I ou Q e separa campos com barras verticais.
+Q|Se adicionar uma string, replique a chave nos três idiomas: uma chave ausente mostra o identificador bruto.
+
+H|Reversibilidade e diário
+P|Cada ação com efeito persistente é registrada num diário que permite desfazê-la ou auditá-la.
+I|Diário de ações|Arquivo com data, tipo de tarefa, alterações de registro, arquivos afetados e resultado.
+I|Estado reversível|reversible-state.json guarda valores anteriores de energia, QoS e serviços na pasta de dados.
+I|Reverter|A janela de reversão lê o diário e restaura os valores anotados, um por um.
+I|Limites|Não reverte exclusões de arquivos nem alterações feitas por outros aplicativos.
+Q|Restaurar um ponto do sistema é mais poderoso que reverter o diário. Use o diário para mudanças pontuais e o ponto para desastres maiores.
+
+H|Diagnóstico e modos de console
+P|O executável inclui modos de console para verificar a instalação sem abrir a interface. São úteis em suporte e em máquinas sem área de trabalho.
+I|--selftest|Verifica armazenamento, espaço, pontos de restauração, agendador, processos, diário, limpeza e hash. Grava um relatório e retorna 0 se tudo passar.
+I|--uicheck|Abre e fecha cada janela para detectar falhas de carregamento de views ou estilos.
+I|--datacheck|Verifica a contagem de strings por idioma, os temas e subpaletas e os pincéis gerados.
+I|--clean-safe e --restore-point|Executam uma limpeza segura ou criam um ponto de restauração pela linha de comando.
+Q|Os resultados também são gravados no log do app. Anexe esse arquivo ao pedir suporte.
+
+H|Códigos de saída e erros
+P|O app traduz os códigos das ferramentas externas para você saber se uma tarefa terminou bem.
+I|Robocopy|0 a 7 indicam sucesso com nuances diferentes; 8 ou mais indicam falhas. 16 é erro fatal.
+I|Winget|0 sucesso; valores negativos ou outros indicam erro de instalação ou rede, e a mensagem costuma indicar o pacote.
+I|Processos|ProcessRunner retorna código, saída e erro. O app registra os três.
+I|Console|0 sucesso, 1 erro fatal, 2 argumento desconhecido.
+Q|Se um código não disser nada, procure a saída completa no log: quase sempre inclui a linha exata da falha.
+
+H|Desempenho, discos e limites
+P|O app detecta o tipo de disco para não danificá-lo e ajusta o trabalho ao espaço livre.
+I|Detecção de SSD|Get-PhysicalDisk e StorageProbe identificam disco, barramento e estado sólido. A desfragmentação clássica é bloqueada em SSD.
+I|TRIM|Em SSD, a otimização usa TRIM em vez de reordenar blocos. É o correto e não encurta a vida útil.
+I|Espaço livre|Antes de limpar mede quanto pode ser liberado. Downloads e loja avisam se faltar espaço.
+I|Tempos|SFC e DISM podem demorar de 10 a 60 minutos conforme o disco. O progresso aparece no log.
+Q|Num HDD muito lento, evite rodar limpeza, análise e loja ao mesmo tempo: eles disputam o mesmo disco.
+
+H|Assinatura, distribuição e boas práticas
+P|O executável é assinado com um certificado próprio antes de ser publicado, e a versão é documentada nas notas do projeto.
+I|Assinatura|Aplicada com signtool e o certificado do autor; nunca a partir de um pipeline automático sem controle.
+I|Versão|Fica estável enquanto não houver mudanças incompatíveis; o número aparece na interface e em Configurações.
+I|Distribuição|Publicado na página oficial do projeto e no repositório. Evite cópias de terceiros.
+I|Antes de publicar|Teste as janelas novas, a troca de idioma, os temas e uma limpeza numa máquina de teste.
+Q|Nunca execute uma versão sem assinatura baixada de um site desconhecido, mesmo que o nome seja OmegaSolver.

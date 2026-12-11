@@ -1,0 +1,39 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="@@doTitle@@" Height="470" Width="560"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize"
+        WindowStyle="None" Background="{DynamicResource SFPanelBg}">
+    <Border BorderBrush="{DynamicResource SFAccent}" BorderThickness="2" CornerRadius="10"
+            Background="{DynamicResource SFPanelBg}" Padding="18,12,18,14">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <StackPanel Grid.Row="0" Margin="0,0,0,8">
+                <TextBlock Text="@@doHeader@@" FontSize="17" FontWeight="Bold" Foreground="{DynamicResource SFAccent}"/>
+                <TextBlock Text="@@doSub@@" FontSize="11" Foreground="{DynamicResource SFMuted}" Margin="0,3,0,0"/>
+            </StackPanel>
+            <TextBlock Grid.Row="1" x:Name="lblDOOffline" Text="@@doOffline@@" FontSize="10.5" Foreground="{DynamicResource SFMainText}"
+                       Margin="0,0,0,8" TextWrapping="Wrap"/>
+            <StackPanel Grid.Row="2" Background="{DynamicResource SFCardBg}" CornerRadius="8" Padding="12,8,12,10">
+                <CheckBox x:Name="chkDOCheck"    Content="@@doCheck@@"   FontSize="12" Foreground="{DynamicResource SFMainText}" Margin="0,3,0,6"/>
+                <CheckBox x:Name="chkDOScan"     Content="@@doScan@@"    FontSize="12" Foreground="{DynamicResource SFMainText}" Margin="0,0,0,6"/>
+                <CheckBox x:Name="chkDORestore"  Content="@@doRestore@@" FontSize="12" Foreground="{DynamicResource SFMainText}" Margin="0,0,0,6" IsChecked="True"/>
+                <CheckBox x:Name="chkDOCleanup"  Content="@@doClean@@"   FontSize="12" Foreground="{DynamicResource SFMainText}" Margin="0,0,0,6"/>
+                <CheckBox x:Name="chkDOResetBase" Content="@@doReset@@"  FontSize="12" Foreground="{DynamicResource SFMainText}"/>
+            </StackPanel>
+            <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+                <Button x:Name="btnDORun" Content="@@doRun@@" MinWidth="150" Padding="12,7" Margin="0,0,10,0"
+                        Background="{DynamicResource SFAccent}" Foreground="#FFFFFF" BorderThickness="0"
+                        Cursor="Hand" FontSize="12" FontWeight="SemiBold"/>
+                <Button x:Name="btnDOCancel" Content="@@doCancel@@" MinWidth="110" Padding="12,7"
+                        Background="{DynamicResource SFInputBg}" Foreground="{DynamicResource SFMainText}"
+                        BorderBrush="{DynamicResource SFBorder}" BorderThickness="1" Cursor="Hand" FontSize="12"/>
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>

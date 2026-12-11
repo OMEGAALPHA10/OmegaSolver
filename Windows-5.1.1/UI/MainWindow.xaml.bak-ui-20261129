@@ -1,0 +1,599 @@
+﻿<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="OmegaSolver.UI.MainWindow"
+        Title="OmegaSolver V5.0.0" Height="860" Width="1180"
+        MinHeight="640" MinWidth="1000"
+        WindowStartupLocation="Manual" ResizeMode="CanResize"
+        WindowStyle="None" AllowsTransparency="False" SizeToContent="Manual"
+        Background="{DynamicResource ThemeWindowBackground}">
+    <Window.Resources>
+        <SolidColorBrush x:Key="ThemeWindowBackground" Color="#101216"/>
+        <SolidColorBrush x:Key="ThemePanelBackground" Color="#171B22"/>
+        <SolidColorBrush x:Key="ThemeCardBackground" Color="#1B1F27"/>
+        <SolidColorBrush x:Key="ThemeInputBackground" Color="#0C0E12"/>
+        <SolidColorBrush x:Key="ThemeMainText" Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="ThemeSecondaryText" Color="#E5E7EB"/>
+        <SolidColorBrush x:Key="ThemeMutedText" Color="#AEB7C4"/>
+        <SolidColorBrush x:Key="ThemeLabelText" Color="#93A4B8"/>
+        <SolidColorBrush x:Key="ThemeAccent" Color="#38BDF8"/>
+        <SolidColorBrush x:Key="ThemeAccentAlt" Color="#2EA3F2"/>
+        <SolidColorBrush x:Key="ThemeBorder" Color="#303846"/>
+        <SolidColorBrush x:Key="ThemeBorderStrong" Color="#4B5563"/>
+        <SolidColorBrush x:Key="ThemeButtonBackground" Color="#242831"/>
+        <SolidColorBrush x:Key="ThemeButtonHover" Color="#1E293B"/>
+        <SolidColorBrush x:Key="ThemeButtonPressed" Color="#111827"/>
+        <SolidColorBrush x:Key="ThemeBorderHover" Color="#94A3B8"/>
+        <SolidColorBrush x:Key="ThemeBorderPressed" Color="#CBD5E1"/>
+        <SolidColorBrush x:Key="ThemePrimaryBackground" Color="#0067A3"/>
+        <SolidColorBrush x:Key="ThemePrimaryHover" Color="#004D7A"/>
+        <SolidColorBrush x:Key="ThemePrimaryPressed" Color="#003855"/>
+        <SolidColorBrush x:Key="ThemeRevertBackground" Color="#7A2E2E"/>
+        <SolidColorBrush x:Key="ThemeRevertBorder" Color="#F87171"/>
+        <SolidColorBrush x:Key="ThemeRevertHover" Color="#5B1E1E"/>
+        <SolidColorBrush x:Key="ThemeRevertPressed" Color="#3F1515"/>
+        <SolidColorBrush x:Key="ThemeManualBackground" Color="#374151"/>
+        <SolidColorBrush x:Key="ThemeManualHover" Color="#4B5563"/>
+        <SolidColorBrush x:Key="ThemeManualPressed" Color="#1F2937"/>
+        <SolidColorBrush x:Key="ThemeCleanBackground" Color="#166534"/>
+        <SolidColorBrush x:Key="ThemeCleanBorder" Color="#22C55E"/>
+        <SolidColorBrush x:Key="ThemeCleanHover" Color="#15803D"/>
+        <SolidColorBrush x:Key="ThemeCleanPressed" Color="#14532D"/>
+        <SolidColorBrush x:Key="ThemeLogForeground" Color="#63F28B"/>
+        <SolidColorBrush x:Key="ThemeUpdateBg" Color="#7C2D12"/>
+        <SolidColorBrush x:Key="ThemeUpdateBorder" Color="#FB923C"/>
+        <Style TargetType="Button">
+            <Setter Property="Background" Value="{DynamicResource ThemeButtonBackground}"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorderStrong}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="11,9"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="FontSize" Value="13.5"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="MinHeight" Value="34"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="ButtonBorder" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ButtonBorder" Property="Background" Value="{DynamicResource ThemeButtonHover}"/>
+                                <Setter TargetName="ButtonBorder" Property="BorderBrush" Value="{DynamicResource ThemeBorderHover}"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="ButtonBorder" Property="Background" Value="{DynamicResource ThemeButtonPressed}"/>
+                                <Setter TargetName="ButtonBorder" Property="BorderBrush" Value="{DynamicResource ThemeBorderPressed}"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="ButtonBorder" Property="Opacity" Value="0.4"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="PrimaryButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Background" Value="{DynamicResource ThemePrimaryBackground}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccentAlt}"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+        </Style>
+        <Style x:Key="RevertButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Background" Value="{DynamicResource ThemeRevertBackground}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeRevertBorder}"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+        </Style>
+        <Style x:Key="ManualButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Background" Value="{DynamicResource ThemeManualBackground}"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+        </Style>
+        <Style x:Key="CleanButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Background" Value="{DynamicResource ThemeCleanBackground}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeCleanBorder}"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+        </Style>
+        <Style x:Key="UpdateButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Background" Value="{DynamicResource ThemeUpdateBg}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeUpdateBorder}"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+        </Style>
+        <Style x:Key="StoreHeroButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+    <Setter Property="Background" Value="#1DB954"/>
+    <Setter Property="BorderBrush" Value="#1ED760"/>
+    <Setter Property="BorderThickness" Value="2"/>
+    <Setter Property="Foreground" Value="White"/>
+    <Setter Property="FontWeight" Value="Black"/>
+    <Setter Property="FontSize" Value="13"/>
+    <Setter Property="Padding" Value="14,8"/>
+    <Setter Property="Margin" Value="10,0,0,0"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Style.Triggers>
+        <Trigger Property="IsMouseOver" Value="True">
+            <Setter Property="Background" Value="#1ED760"/>
+        </Trigger>
+    </Style.Triggers>
+</Style>
+<Style x:Key="HeroButton" TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
+            <Setter Property="Height" Value="56"/>
+            <Setter Property="FontSize" Value="15.5"/>
+            <Setter Property="FontWeight" Value="Black"/>
+            <Setter Property="Margin" Value="5,10,5,5"/>
+        </Style>
+        <Style x:Key="HeroCleanButton" TargetType="Button" BasedOn="{StaticResource CleanButton}">
+            <Setter Property="Height" Value="56"/>
+            <Setter Property="FontSize" Value="15.5"/>
+            <Setter Property="FontWeight" Value="Black"/>
+            <Setter Property="Margin" Value="5,5,5,10"/>
+        </Style>
+        <Style x:Key="WindowControlButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Width" Value="40"/>
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Margin" Value="2,0,0,0"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="MinHeight" Value="0"/>
+        </Style>
+        <Style x:Key="CloseButton" TargetType="Button" BasedOn="{StaticResource WindowControlButton}">
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#C0392B"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="SectionHeading" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeAccent}"/>
+            <Setter Property="Margin" Value="4,0,0,8"/>
+        </Style>
+        <Style x:Key="SubHeading" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeMutedText}"/>
+            <Setter Property="Margin" Value="5,12,0,6"/>
+        </Style>
+        <Style x:Key="MinimalScrollThumb" TargetType="Thumb">
+            <Setter Property="OverridesDefaultStyle" Value="True"/>
+            <Setter Property="IsTabStop" Value="False"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Thumb">
+                        <Border x:Name="ThumbBorder" Background="{DynamicResource ThemeBorderStrong}"
+                                CornerRadius="4" Margin="3,0,3,0"/>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ThumbBorder" Property="Background" Value="{DynamicResource ThemeAccent}"/>
+                            </Trigger>
+                            <Trigger Property="IsDragging" Value="True">
+                                <Setter TargetName="ThumbBorder" Property="Background" Value="{DynamicResource ThemeAccent}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="ScrollBar">
+            <Setter Property="OverridesDefaultStyle" Value="True"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Width" Value="12"/>
+            <Setter Property="MinWidth" Value="12"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ScrollBar">
+                        <Grid Background="Transparent" SnapsToDevicePixels="True">
+                            <Track x:Name="PART_Track" IsDirectionReversed="True">
+                                <Track.DecreaseRepeatButton>
+                                    <RepeatButton Command="ScrollBar.PageUpCommand" Focusable="False">
+                                        <RepeatButton.Template>
+                                            <ControlTemplate TargetType="RepeatButton">
+                                                <Border Background="Transparent"/>
+                                            </ControlTemplate>
+                                        </RepeatButton.Template>
+                                    </RepeatButton>
+                                </Track.DecreaseRepeatButton>
+                                <Track.Thumb>
+                                    <Thumb Style="{StaticResource MinimalScrollThumb}"/>
+                                </Track.Thumb>
+                                <Track.IncreaseRepeatButton>
+                                    <RepeatButton Command="ScrollBar.PageDownCommand" Focusable="False">
+                                        <RepeatButton.Template>
+                                            <ControlTemplate TargetType="RepeatButton">
+                                                <Border Background="Transparent"/>
+                                            </ControlTemplate>
+                                        </RepeatButton.Template>
+                                    </RepeatButton>
+                                </Track.IncreaseRepeatButton>
+                            </Track>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Border x:Name="MainBorder" Background="{DynamicResource ThemeWindowBackground}"
+            BorderBrush="{DynamicResource ThemeAccent}" BorderThickness="2" CornerRadius="10">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Border x:Name="TitleBar" Grid.Row="0"
+        Background="{DynamicResource ThemePanelBackground}"
+        BorderBrush="{DynamicResource ThemeAccent}"
+        BorderThickness="0,0,0,2" CornerRadius="8,8,0,0" Padding="12,8,8,8">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" MinWidth="240"/>
+            <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ══════════ COLUMNA IZQUIERDA: Título + Logo + Store ══════════ -->
+        <StackPanel x:Name="DragArea" Grid.Column="0" Background="Transparent" VerticalAlignment="Center">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock x:Name="lblAppTitle" Text="OmegaSolver" FontSize="17" FontWeight="Bold"
+                           Foreground="{DynamicResource ThemeAccent}" VerticalAlignment="Center"/>
+                <TextBlock x:Name="lblAppVersion" Text=" V5.0.0" FontSize="12"
+                           Foreground="{DynamicResource ThemeMutedText}"
+                           VerticalAlignment="Bottom" Margin="4,0,0,2"/>
+                <Button x:Name="btnTopBarStore" Width="52" Height="34"
+                        Margin="3,0,0,0"
+                        Background="{DynamicResource ThemeAccent}"
+                        BorderBrush="{DynamicResource ThemeAccentAlt}"
+                        BorderThickness="1"
+                        Cursor="Hand"
+                        UseLayoutRounding="True"
+                        SnapsToDevicePixels="True"
+                        VerticalAlignment="Center">
+                    <TextBlock x:Name="txtTopBarStoreIcon"
+           		FontFamily="Segoe UI Emoji, Segoe UI Symbol"
+           		FontSize="22"
+           		FontWeight="Bold"
+           		Foreground="Black"
+           		HorizontalAlignment="Center"
+           		VerticalAlignment="Center"/>
+                </Button>
+                <Button x:Name="btnUpdateBadge" Content="&#x1F504; Update"
+                        Visibility="Collapsed" Margin="6,0,0,0"
+                        Padding="8,2" FontSize="10" FontWeight="Bold"
+                        Style="{StaticResource UpdateButton}"
+                        VerticalAlignment="Center"/>
+            </StackPanel>
+            <TextBlock x:Name="lblStatus" Text="Estado: Iniciando..." FontSize="10.5"
+                       Foreground="{DynamicResource ThemeSecondaryText}" Margin="0,1,0,0"
+                       TextTrimming="CharacterEllipsis"/>
+        </StackPanel>
+
+        <!-- ══════════ COLUMNA DERECHA: Controles ══════════ -->
+        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right">
+
+            <TextBlock x:Name="lblLangCaption" Text="Idioma:"
+                       Foreground="{DynamicResource ThemeMutedText}"
+                       VerticalAlignment="Center" Margin="0,0,3,0" FontSize="11"/>
+            <ComboBox x:Name="cmbLanguage" Width="70" Height="30" Margin="0,0,8,0" FontSize="11"
+                      Padding="4,0" VerticalContentAlignment="Center"/>
+
+            <TextBlock x:Name="lblThemeCaption" Text="Tema:"
+                       Foreground="{DynamicResource ThemeMutedText}"
+                       VerticalAlignment="Center" Margin="0,0,3,0" FontSize="11"/>
+            <ComboBox x:Name="cmbTheme" Width="155" Height="30" Margin="0,0,6,0" FontSize="11"
+                      Padding="4,0" VerticalContentAlignment="Center"/>
+
+            <ComboBox x:Name="cmbOmegaColor" Width="180" Height="30" Margin="0,0,6,0" FontSize="11"
+                      Padding="4,0" VerticalContentAlignment="Center"
+                      Visibility="Collapsed"/>
+
+            <CheckBox x:Name="chkLowMode" Content="Eco"
+                      Foreground="{DynamicResource ThemeSecondaryText}"
+                      VerticalAlignment="Center" FontSize="12" Margin="0,0,4,0"/>
+            <CheckBox x:Name="chkAdvanced" Content="Avanzado"
+                      Foreground="{DynamicResource ThemeSecondaryText}"
+                      VerticalAlignment="Center" FontSize="12" Margin="0,0,4,0"/>
+
+            <Button x:Name="btnCheckUpdate" Content="&#x1F504;" Width="30" Height="30"
+                    FontSize="14" Background="Transparent" BorderThickness="0" Padding="0"
+                    Foreground="{DynamicResource ThemeMutedText}" Cursor="Hand"
+                    Margin="0,0,3,0"/>
+
+            <Button x:Name="btnMin" Content="−"
+                    Style="{StaticResource WindowControlButton}"
+                    Width="34" Height="32" MinHeight="0" Margin="0,0,2,0"/>
+            <Button x:Name="btnMax" Content="□"
+                    Style="{StaticResource WindowControlButton}"
+                    Width="34" Height="32" MinHeight="0" Margin="0,0,2,0"/>
+            <Button x:Name="btnClose" Content="✕"
+                    Style="{StaticResource CloseButton}"
+                    Width="34" Height="32" MinHeight="0"/>
+        </StackPanel>
+    </Grid>
+</Border>
+
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <Grid Margin="16">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <Border Grid.Row="0" Background="{DynamicResource ThemePanelBackground}"
+                            BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1"
+                            CornerRadius="8" Padding="12" Margin="0,0,0,14">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="1.35*"/>
+                                <ColumnDefinition Width="1.15*"/>
+                                <ColumnDefinition Width="1.15*"/>
+                                <ColumnDefinition Width="1.8*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0" Margin="2,0,10,0">
+                                <TextBlock x:Name="lblLblPC" Text="EQUIPO" FontSize="10" Foreground="{DynamicResource ThemeLabelText}"/>
+                                <TextBlock x:Name="lblPCName" Text="Detectando..." FontSize="13" FontWeight="Bold"
+                                           Foreground="{DynamicResource ThemeMainText}" TextTrimming="CharacterEllipsis"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Margin="2,0,10,0">
+                                <TextBlock x:Name="lblLblWindows" Text="WINDOWS" FontSize="10" Foreground="{DynamicResource ThemeLabelText}"/>
+                                <TextBlock x:Name="lblWindowsInfo" Text="Detectando..." FontSize="12"
+                                           Foreground="{DynamicResource ThemeSecondaryText}" TextTrimming="CharacterEllipsis"/>
+                            </StackPanel>
+                            <StackPanel x:Name="colPowerShell" Grid.Column="2" Margin="2,0,10,0">
+                                <TextBlock x:Name="lblLblPowerShell" Text="POWERSHELL" FontSize="10" Foreground="{DynamicResource ThemeLabelText}"/>
+                                <TextBlock x:Name="lblPowerShellInfo" Text="Detectando..." FontSize="12"
+                                           Foreground="{DynamicResource ThemeSecondaryText}" TextTrimming="CharacterEllipsis"/>
+                            </StackPanel>
+                            <StackPanel x:Name="colComponents" Grid.Column="3" Margin="2,0,2,0">
+                                <TextBlock x:Name="lblLblComponents" Text="COMPONENTES" FontSize="10" Foreground="{DynamicResource ThemeLabelText}"/>
+                                <TextBlock x:Name="lblComponentsInfo" Text="Comprobando..." FontSize="11"
+                                           Foreground="{DynamicResource ThemeSecondaryText}" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <Border x:Name="statsPanel" Grid.Row="1" Background="{DynamicResource ThemePanelBackground}"
+                            CornerRadius="8" Padding="14" Margin="0,0,0,14"
+                            BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1" Visibility="Collapsed">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="1.4*"/>
+                                <ColumnDefinition Width="1.6*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0" Margin="2,0,18,0" VerticalAlignment="Center">
+                                <TextBlock x:Name="lblStatsHeading" Text="Search Diagnostico detallado" FontSize="14" FontWeight="Bold" Foreground="{DynamicResource ThemeAccent}"/>
+                                <TextBlock x:Name="lblJunkReal" Text="--" FontSize="26" FontWeight="Bold" Foreground="{DynamicResource ThemeAccent}" Margin="0,2,0,0"/>
+                                <TextBlock x:Name="lblStatsSubtitle" Text="Nivel de temporales y caches" FontSize="11" Foreground="{DynamicResource ThemeMutedText}" Margin="0,0,0,6"/>
+                                <ProgressBar x:Name="pbJunkLevel" Height="20" Minimum="0" Maximum="100" Value="0"
+                                             Background="{DynamicResource ThemeInputBackground}"
+                                             Foreground="{DynamicResource ThemeAccent}"
+                                             BorderBrush="{DynamicResource ThemeBorderStrong}"/>
+                                <TextBlock x:Name="lblJunkPercent" Text="Analizando..." FontSize="12" FontWeight="Bold"
+                                           Foreground="{DynamicResource ThemeMainText}" Margin="0,6,0,0"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Margin="2,0,10,0" VerticalAlignment="Center">
+                                <TextBlock x:Name="lblStatsSummary" Text="RESUMEN" FontSize="10" Foreground="{DynamicResource ThemeLabelText}"/>
+                                <TextBlock x:Name="lblJunkDetails" Text="Preparando analisis..." FontSize="12"
+                                           Foreground="{DynamicResource ThemeSecondaryText}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                            </StackPanel>
+                            <StackPanel x:Name="quickActionsPanel" Grid.Column="2" Margin="8,0,2,0" VerticalAlignment="Center" Visibility="Collapsed">
+                                <TextBlock x:Name="lblQuickHeading" Text="ACCION RAPIDA" FontSize="10" FontWeight="Bold"
+                                           Foreground="{DynamicResource ThemeLabelText}" Margin="2,0,2,5"/>
+                                <Button x:Name="btnQuickClean" Content="Limpieza en 1-Clic" Style="{StaticResource HeroCleanButton}" Margin="0,0,0,6"/>
+                                <Button x:Name="btnQuickRepair" Content="Reparar todo" Style="{StaticResource HeroButton}" Margin="0,0,0,6"/>
+                                <Button x:Name="btnQuickAll" Content="Todo en 1-Clic" Style="{StaticResource PrimaryButton}"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <Grid Grid.Row="2">
+                        <Grid x:Name="gridBasic" Visibility="Visible">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="14"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Border Grid.Column="0" Background="{DynamicResource ThemeCardBackground}"
+                                    CornerRadius="8" Padding="14"
+                                    BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1">
+                                <StackPanel>
+                                    <TextBlock x:Name="lblBasicRepairHeading" Text="&#x1F527; Reparar mi PC" Style="{StaticResource SectionHeading}" FontSize="15"/>
+                                    <Border Background="{DynamicResource ThemeInputBackground}"
+                                            BorderBrush="{DynamicResource ThemeBorder}"
+                                            BorderThickness="1" CornerRadius="6" Padding="8" Margin="4,0,4,8">
+                                        <StackPanel>
+                                            <TextBlock x:Name="lblTargetDiskBasic" Text="&#x1F50D; Disco a revisar:" FontSize="11"
+                                                       Foreground="{DynamicResource ThemeLabelText}" Margin="0,0,0,5"/>
+                                            <ComboBox x:Name="cmbRepairDriveBasic" Height="32" Margin="0,0,0,7" FontSize="12"/>
+                                            <Button x:Name="btnRefreshDrivesBasic" Content="Actualizar"
+                                                    Style="{StaticResource PrimaryButton}" Margin="0" FontSize="12"/>
+                                        </StackPanel>
+                                    </Border>
+                                    <TextBlock x:Name="lblDiskInfoBasic" Text="Detectando discos..." FontSize="11"
+                                               Foreground="{DynamicResource ThemeMutedText}" TextWrapping="Wrap" Margin="4,0,4,8"/>
+                                    <TextBlock x:Name="lblSubRepair" Text="&#x1F527; Reparacion" Style="{StaticResource SubHeading}"/>
+                                    <Button x:Name="btnSfcBasic" Content="Reparar Windows"/>
+                                    <Button x:Name="btnDismBasic" Content="Recuperar sistema"/>
+                                    <Button x:Name="btnChkDskBasic" Content="Comprobar disco"/>
+                                    <Button x:Name="btnDefragBasic" Content="Ordenar disco"/>
+                                    <Button x:Name="btnMaxPowerBasic" Content="&#x26A1; Modo rendimiento"/>
+                                    <TextBlock x:Name="lblSubSecurity" Text="&#x1F512; Seguridad" Style="{StaticResource SubHeading}"/>
+                                    <Button x:Name="btnCreateRestorePointBasic" Content="Crear Punto de Restauracion"/>
+                                    <Button x:Name="btnStartupManagerBasic" Content="Gestionar Programas de Inicio"/>
+                                    <Button x:Name="btnFullRepairBasic" Content="&#x1F527; Reparar todo" Style="{StaticResource HeroButton}"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Column="2" Background="{DynamicResource ThemeCardBackground}"
+                                    CornerRadius="8" Padding="14"
+                                    BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1">
+                                <StackPanel>
+                                    <TextBlock x:Name="lblBasicCleanHeading" Text="* Limpieza" Style="{StaticResource SectionHeading}" FontSize="15"/>
+                                    <Button x:Name="btnTempBasic" Content="Borrar temporales"/>
+                                    <Button x:Name="btnDeepCleanBasic" Content="Limpieza completa"/>
+                                    <Button x:Name="btnLogCleanBasic" Content="Borrar historial"/>
+                                    <Border Height="1" Background="{DynamicResource ThemeBorder}" Margin="8,14,8,4" Opacity="0.5"/>
+                                    <TextBlock x:Name="lblSubQuickToolsBasic" Text="&#x1F9F0; Herramientas de uso rápido" Style="{StaticResource SubHeading}"/>
+                                    <Button x:Name="btnQuickToolsBasic" Content="Abrir herramientas" Style="{StaticResource PrimaryButton}"/>
+                                    <Border Height="1" Background="{DynamicResource ThemeBorder}" Margin="8,14,8,4" Opacity="0.5"/>
+                                    <TextBlock x:Name="lblSubAppStoreBasic" Text="Cart Instalar Apps" Style="{StaticResource SubHeading}"/>
+                                    <Button x:Name="btnAppStoreBasic" Content="Cart Tienda de Apps (Winget)" Style="{StaticResource PrimaryButton}"/>
+                                    <Border Height="1" Background="{DynamicResource ThemeBorder}" Margin="8,14,8,4" Opacity="0.5"/>
+                                    <TextBlock x:Name="lblSubInternet" Text="Web Arreglar Internet" Style="{StaticResource SubHeading}"/>
+                                    <Button x:Name="btnFlushDnsBasic" Content="Arreglar internet"/>
+                                    <Button x:Name="btnResetNetBasic" Content="Reiniciar la red"/>
+                                    <Button x:Name="btnQoSBasic" Content="&#x26A1; Acelerar red"/>
+                                    <Button x:Name="btnFullCleanBasic" Content="&#x1F9F9; Limpieza en 1-Clic" Style="{StaticResource HeroCleanButton}"/>
+                                    <Border Height="1" Background="{DynamicResource ThemeBorder}" Margin="8,14,8,4" Opacity="0.35"/>
+                                    <TextBlock x:Name="lblTipHeading" Text="&#x1F4A1; Consejo" FontSize="11" FontWeight="Bold"
+                                               Foreground="{DynamicResource ThemeMutedText}" Margin="5,0,0,5"/>
+                                    <TextBlock x:Name="lblTipText" Text="Si nada funciona, prueba 'Reiniciar la red'. Algunos cambios requieren reiniciar el equipo."
+                                               FontSize="11" Foreground="{DynamicResource ThemeMutedText}"
+                                               TextWrapping="Wrap" Margin="5,0,5,0" LineHeight="17"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+
+                        <Grid x:Name="gridAdvanced" Visibility="Collapsed">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="14"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="14"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Border Grid.Column="0" Background="{DynamicResource ThemeCardBackground}"
+                                    CornerRadius="8" Padding="14"
+                                    BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1">
+                                <StackPanel>
+                                    <TextBlock x:Name="lblAdvSystemHeading" Text="&#x1F527; Sistema y Rendimiento" Style="{StaticResource SectionHeading}"/>
+                                    <Border Background="{DynamicResource ThemeInputBackground}"
+                                            BorderBrush="{DynamicResource ThemeBorder}"
+                                            BorderThickness="1" CornerRadius="6" Padding="7" Margin="4,0,4,8">
+                                        <StackPanel>
+                                            <TextBlock x:Name="lblTargetDiskAdv" Text="&#x1F50D; Disco objetivo:" FontSize="11"
+                                                       Foreground="{DynamicResource ThemeLabelText}" Margin="0,0,0,4"/>
+                                            <ComboBox x:Name="cmbRepairDriveAdv" Height="32" Margin="0,0,0,7" FontSize="12"/>
+                                            <Button x:Name="btnRefreshDrivesAdv" Content="Actualizar discos"
+                                                    Style="{StaticResource PrimaryButton}" Margin="0" FontSize="12"/>
+                                        </StackPanel>
+                                    </Border>
+                                    <TextBlock x:Name="lblDiskInfoAdv" Text="Detectando discos..." FontSize="11"
+                                               Foreground="{DynamicResource ThemeMutedText}" TextWrapping="Wrap" Margin="4,0,4,8"/>
+                                    <Button x:Name="btnSfcAdv" Content="Ejecutar SFC /Scannow"/>
+                                    <Button x:Name="btnDismAdv" Content="Reparar Imagen DISM"/>
+                                    <Button x:Name="btnChkDskAdv" Content="Reparar Disco (CHKDSK /f)"/>
+                                    <Button x:Name="btnDefragAdv" Content="&#x1F4BE; Desfragmentar Unidad"/>
+                                    <Button x:Name="btnMaxPowerAdv" Content="&#x26A1; Activar Alto Rendimiento"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Column="2" Background="{DynamicResource ThemeCardBackground}"
+                                    CornerRadius="8" Padding="14"
+                                    BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1">
+                                <StackPanel>
+                                    <TextBlock x:Name="lblAdvNetworkHeading" Text="Web Red y Conexion" Style="{StaticResource SectionHeading}"/>
+                                    <Button x:Name="btnFlushDnsAdv" Content="Limpiar Cache DNS"/>
+                                    <Button x:Name="btnResetNetAdv" Content="Restablecer Winsock / IP"/>
+                                    <Button x:Name="btnQoSAdv" Content="&#x26A1; Configurar QoS a 0%"/>
+                                    <Border Height="1" Background="{DynamicResource ThemeBorder}" Margin="8,14,8,4" Opacity="0.5"/>
+                                    <TextBlock x:Name="lblSubShare" Text="&#x1F4C1; Compartir Archivos" Style="{StaticResource SubHeading}"/>
+                                    <Button x:Name="btnShareFilesAdv" Content="&#x1F4C1; Conectar con otra PC / Movil"
+                                            Style="{StaticResource PrimaryButton}" FontSize="13"/>
+                                    <TextBlock x:Name="lblShareDesc" Text="Comparte archivos entre PC y movil via red local (Robocopy / FTP)."
+                                               FontSize="10.5" Foreground="{DynamicResource ThemeMutedText}"
+                                               TextWrapping="Wrap" Margin="5,3,5,8"/>
+                                    <Border Height="1" Background="{DynamicResource ThemeBorder}" Margin="8,14,8,4" Opacity="0.5"/>
+                                    <TextBlock x:Name="lblSubSystemTools" Text="&#x1F6E0; Herramientas del Sistema" Style="{StaticResource SubHeading}"/>
+                                    <Button x:Name="btnCreateRestorePointAdv" Content="Crear Punto de Restauracion"/>
+                                    <Button x:Name="btnStartupManagerAdv" Content="Gestionar Programas de Inicio"/>
+                                    <Button x:Name="btnAnalyzeUpdatesAdv" Content="Analizar Actualizaciones"/>
+                                    <Border Height="1" Background="{DynamicResource ThemeBorder}" Margin="8,14,8,4" Opacity="0.5"/>
+                                    <TextBlock x:Name="lblSubOffice" Text="&#x1F4E6; Office" Style="{StaticResource SubHeading}"/>
+                                    <Button x:Name="btnOfficeAdv" Content="Instalar Office (versiones y apps)"/>
+                                    <TextBlock x:Name="lblOfficeDesc" Text="Descarga oficial de Microsoft: 365, LTSC 2024, 2021, 2019 o 2016; elige Word, Excel, PowerPoint y mas por separado."
+                                               FontSize="10.5" Foreground="{DynamicResource ThemeMutedText}"
+                                               TextWrapping="Wrap" Margin="5,3,5,0"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Column="4" Background="{DynamicResource ThemeCardBackground}"
+                                    CornerRadius="8" Padding="14"
+                                    BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1">
+                                <StackPanel>
+                                    <TextBlock x:Name="lblAdvMaintHeading" Text="&#x1F9F9; Mantenimiento" Style="{StaticResource SectionHeading}"/>
+                                    <Button x:Name="btnTempAdv" Content="Limpiar Temporales Basicos"/>
+                                    <Button x:Name="btnDeepCleanAdv" Content="&#x1F9F9; Limpieza Profunda / WinUpdate"/>
+                                    <Button x:Name="btnLogCleanAdv" Content="&#x1F9F9; Limpiar Logs y WinSxS"/>
+                                    <Border Height="1" Background="{DynamicResource ThemeBorder}" Margin="8,14,8,4" Opacity="0.5"/>
+                                    <TextBlock x:Name="lblSubAdvancedTools" Text="&#x1F6E0; Herramientas Avanzadas" Style="{StaticResource SubHeading}"/>
+                                    <Button x:Name="btnAppStoreAdv" Content=" Tienda de Apps (Winget)" Style="{StaticResource PrimaryButton}"/>
+                                    <Button x:Name="btnWinUtilAdv" Content="&#x1F9F0; Herramientas de uso rápido" Style="{StaticResource PrimaryButton}"/>
+                                    <Button x:Name="btnDeleteLockedFileAdv" Content="Gestor de Archivos Bloqueados"/>
+                                    <Button x:Name="btnCleanupDriversAdv" Content="Limpiar Controladores Obsoletos"/>
+                                    <Button x:Name="btnFullRepairAdv" Style="{StaticResource PrimaryButton}"
+                                            Content="Reparación 1-Clic" Margin="5,10,5,3"/>
+                                    <Button x:Name="btnFullCleanAdv" Style="{StaticResource CleanButton}"
+                                            Content="Limpieza en 1-Clic" Margin="5,3,5,5"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </Grid>
+
+                    <Border Grid.Row="3" Background="{DynamicResource ThemePanelBackground}" CornerRadius="8" Padding="14"
+                            Margin="0,14,0,0" BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1">
+                        <StackPanel>
+                            <TextBlock x:Name="lblRecHeading" Text="&#x1F4A1; Recomendaciones personalizadas" FontSize="14" FontWeight="Bold"
+                                       Foreground="{DynamicResource ThemeAccent}" Margin="0,0,0,7"/>
+                            <TextBox x:Name="txtRecommendations" Text="Analizando el estado del equipo..."
+                                     Height="120" Background="{DynamicResource ThemeInputBackground}"
+                                     Foreground="{DynamicResource ThemeMainText}"
+                                     BorderBrush="{DynamicResource ThemeBorder}"
+                                     IsReadOnly="True" TextWrapping="Wrap"
+                                     VerticalScrollBarVisibility="Auto" FontSize="13" Padding="10"
+                                     FontFamily="Segoe UI"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border x:Name="logPanel" Grid.Row="4" Background="{DynamicResource ThemePanelBackground}"
+                            CornerRadius="8" Padding="12" Margin="0,14,0,0"
+                            BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1" Visibility="Collapsed">
+                        <StackPanel>
+                            <TextBlock x:Name="lblLogHeading" Text="&#x1F4DC; Registro de Actividad" FontSize="12" FontWeight="Bold"
+                                       Foreground="{DynamicResource ThemeMutedText}" Margin="0,0,0,6"/>
+                            <TextBox x:Name="txtLog" Height="130" Background="{DynamicResource ThemeInputBackground}"
+                                     Foreground="{DynamicResource ThemeLogForeground}"
+                                     BorderBrush="{DynamicResource ThemeBorder}"
+                                     FontFamily="Consolas" FontSize="11" IsReadOnly="True"
+                                     TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Row="5" Background="{DynamicResource ThemePanelBackground}" CornerRadius="8"
+                            Padding="8" Margin="0,14,0,0" BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1">
+                        <DockPanel>
+                            <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+                                <Button x:Name="btnOmegaSettings" Content="&#x2699; Ajustes" Width="110" Style="{StaticResource ManualButton}"/>
+                                <Button x:Name="btnDiagnose" Content="Search Analizar PC" Width="160" Style="{StaticResource ManualButton}"/>
+                                <Button x:Name="btnManual" Content="Manual detallado" Width="180" Style="{StaticResource ManualButton}"/>
+                                <Button x:Name="btnRevert" Content="Revertir cambios" Width="180" Style="{StaticResource RevertButton}"/>
+                            </StackPanel>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock x:Name="lblFooterNotice" Text="Los cambios reversibles se guardan localmente en el equipo."
+                                           VerticalAlignment="Center" Foreground="{DynamicResource ThemeMutedText}"
+                                           TextWrapping="Wrap" Margin="10,0,12,0" FontSize="12"/>
+                                <WrapPanel x:Name="wpCustomButtons" Margin="6,2,6,0" Visibility="Collapsed"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                </Grid>
+            </ScrollViewer>
+        </Grid>
+    </Border>
+</Window>

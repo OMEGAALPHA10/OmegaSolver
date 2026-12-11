@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <!--
-    OmegaSolver para LINUX (BETA PRIVADA v5.1.0-beta-linux).
+    OmegaSolver para LINUX (BETA PRIVADA v5.1.1).
     Proyecto hermano del original WPF: no modifica la compilacion de Windows.
     Se compila CRUZADO desde Windows con:
       dotnet publish -r linux-x64 / linux-arm64 / linux-musl-x64 / linux-musl-arm64
@@ -15,7 +15,7 @@
     <LangVersion>latest</LangVersion>
     <AssemblyName>OmegaSolver</AssemblyName>
     <RootNamespace>OmegaSolver</RootNamespace>
-    <Version>5.1.0-beta-linux</Version>
+    <Version>5.1.1</Version>
     <FileVersion>5.1.0.0</FileVersion>
     <AssemblyVersion>5.1.0.0</AssemblyVersion>
     <Company>OmegaAlpha10</Company>

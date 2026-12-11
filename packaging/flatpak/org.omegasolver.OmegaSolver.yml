@@ -16,5 +16,5 @@ modules:
       - install -Dm644 packaging/flatpak/org.omegasolver.OmegaSolver.metainfo.xml /app/share/metainfo/org.omegasolver.OmegaSolver.metainfo.xml
     sources:
       - type: archive
-        url: https://github.com/OMEGAALPHA10/OmegaSolver-HQ/releases/download/v5.1.0/omega-solver-5.1.0-linux-x64.tar.gz
+        url: https://github.com/OMEGAALPHA10/OmegaSolver/releases/download/v5.1.1/omega-solver-5.1.1-linux-x64.tar.gz
         sha256: PONER_SHA256_DEL_RELEASE

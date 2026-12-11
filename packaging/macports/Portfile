@@ -1,14 +1,14 @@
 PortSystem          1.0
 name                omega-solver
-version             5.1.0
+version             5.1.1
 categories          sysutils
 license             GPL-3+
 maintainers         nomaintainer
 description         Suite de diagnostico, mantenimiento y optimizacion OmegaSolver
 long_description    Suite modular de diagnostico de hardware, limpieza, tweaks de \
-                    privacidad y rendimiento. Version 5.1.0 multiplataforma.
-homepage            https://github.com/OMEGAALPHA10/OmegaSolver-HQ
-master_sites        https://github.com/OMEGAALPHA10/OmegaSolver-HQ/releases/download/v${version}/
+                    privacidad y rendimiento. Version 5.1.1 multiplataforma.
+homepage            https://github.com/OMEGAALPHA10/OmegaSolver
+master_sites        https://github.com/OMEGAALPHA10/OmegaSolver/releases/download/v${version}/
 distname            omega-solver-${version}-linux-x64
 use_tar             yes
 checksums           rmd160  PONER_SUM \

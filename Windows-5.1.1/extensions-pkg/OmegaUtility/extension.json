@@ -1,0 +1,42 @@
+﻿{
+    "apiVersion":  1,
+    "id":  "omega.utility",
+    "name":  "OmegaUtility",
+    "version":  "0.2.0-beta",
+    "author":  "OMEGA_ALPHA",
+    "minHostVersion":  "5.1.0",
+    "entrypoint":  "lib/README.txt",
+    "type":  "extension",
+    "permissions":  [
+                        "log.write",
+                        "system.info",
+                        "system.run-command",
+                        "files.backup",
+                        "system.elevate",
+                        "ui.notify"
+                    ],
+    "permissionsExplain":  {
+                               "es":  "Aplica y revierte tweaks de Windows con snapshot previo, verificacion posterior y log de auditoria. Lee info basica del equipo.",
+                               "en":  "Applies and reverts Windows tweaks with prior snapshot, post-check and audit log. Reads basic system info.",
+                               "pt":  "Aplica e reverte tweaks do Windows com snapshot previo, verificacao e log de auditoria. Le informacoes basicas do sistema."
+                           },
+    "platforms":  [
+                      "windows-x64"
+                  ],
+    "panels":  [
+                   {
+                       "id":  "main",
+                       "icon":  "sliders",
+                       "titleKey":  "Ut_Panel_T",
+                       "order":  1
+                   }
+               ],
+    "gui":  {
+                "estilo":  "cod",
+                "ventanaPropia":  true
+            },
+    "catalogo":  {
+                     "archivo":  "catalog/windows.json",
+                     "sha256":  "a0bf7bb5266869851a5d6d49b1ca0423f91287a535371b49c91d2edcf64104b9"
+                 }
+}

@@ -1,0 +1,248 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="@@osTitle@@" Height="780" Width="1160"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize"
+        WindowStyle="None" AllowsTransparency="False">
+    <Window.Resources>
+        <Style x:Key="OsFlatButton" TargetType="Button">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="SnapsToDevicePixels" Value="True"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="5" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource OsAccent}"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bd" Property="Opacity" Value="0.85"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="OsHeaderButton" TargetType="Button">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="Transparent" CornerRadius="5">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#33FFFFFF"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="OsCardButton" TargetType="Button" BasedOn="{StaticResource OsFlatButton}">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="Padding" Value="10"/>
+            <Setter Property="Margin" Value="0,0,0,6"/>
+        </Style>
+    </Window.Resources>
+    <Border Background="{DynamicResource OsPanelBg}" BorderBrush="{DynamicResource OsAccent}"
+            BorderThickness="2" CornerRadius="12">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="96"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="58"/>
+            </Grid.RowDefinitions>
+
+            <Border Grid.Row="0" Background="{DynamicResource OsAccent}" CornerRadius="10,10,0,0">
+                <Grid ClipToBounds="True">
+                    <Ellipse Width="260" Height="260" Stroke="#26FFFFFF" StrokeThickness="1.5"
+                             HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,40,0"/>
+                    <Ellipse Width="170" Height="170" Stroke="#1FFFFFFF" StrokeThickness="1"
+                             HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,85,0"/>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="30,0,0,0">
+                        <Border Width="54" Height="54" CornerRadius="10" Background="#30FFFFFF"
+                                BorderBrush="#55FFFFFF" BorderThickness="1" Margin="0,0,18,0">
+                            <Path Data="M12 4 V15 M8 11 L12 15 L16 11 M4 19 H20"
+                                  Stroke="White" StrokeThickness="1.8"
+                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                  StrokeLineJoin="Round" Width="26" Height="26" Stretch="Uniform"/>
+                        </Border>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="@@osTitle@@" FontSize="22" FontWeight="Bold" Foreground="White"/>
+                            <TextBlock Text="@@osSub@@" FontSize="12" Foreground="White" Opacity="0.85" Margin="0,2,0,0"/>
+                        </StackPanel>
+                    </StackPanel>
+                    <Button x:Name="btnOsClose" Content="&#x2715;" Style="{StaticResource OsHeaderButton}"
+                            HorizontalAlignment="Right" VerticalAlignment="Top"
+                            Width="42" Height="42" Margin="0,8,10,0" FontSize="16" FontWeight="Bold"
+                            Foreground="White" Background="Transparent" BorderThickness="0"
+                            Cursor="Hand" ToolTip="@@osClose@@"/>
+                </Grid>
+            </Border>
+
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="340"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Background="{DynamicResource OsSidebarBg}"
+                        BorderBrush="{DynamicResource OsBorder}" BorderThickness="0,0,1,0" CornerRadius="0,0,0,10">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="14,16,10,16">
+                        <StackPanel x:Name="stackEntries"/>
+                    </ScrollViewer>
+                </Border>
+
+                <Grid Grid.Column="1">
+                    <TextBlock x:Name="lblOsSelectHint" Text="@@osSelectHint@@"
+                               FontSize="13" Foreground="{DynamicResource OsMuted}"
+                               HorizontalAlignment="Center" VerticalAlignment="Center"
+                               TextWrapping="Wrap" MaxWidth="420" TextAlignment="Center"/>
+                    <Border x:Name="panelOsDetail" Visibility="Collapsed" Background="{DynamicResource OsPanelBg}">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="24,22,20,22">
+                            <StackPanel>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Border Grid.Column="0" Width="76" Height="76" CornerRadius="14"
+                                            Background="{DynamicResource OsInputBg}"
+                                            BorderBrush="{DynamicResource OsBorder}" BorderThickness="1"
+                                            Margin="0,0,18,0">
+                                        <Grid x:Name="gridOsIcon"/>
+                                    </Border>
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                        <TextBlock x:Name="lblOsName" FontSize="24" FontWeight="Bold"
+                                                   Foreground="{DynamicResource OsMainText}" TextWrapping="Wrap"/>
+                                        <TextBlock x:Name="lblOsMeta" FontSize="12"
+                                                   Foreground="{DynamicResource OsMuted}" Margin="0,3,0,0"/>
+                                    </StackPanel>
+                                    <Border Grid.Column="2" Background="{DynamicResource OsInputBg}"
+                                            BorderBrush="{DynamicResource OsBorder}" BorderThickness="1"
+                                            CornerRadius="10" Padding="10,4" VerticalAlignment="Top">
+                                        <TextBlock x:Name="lblOsBadge" FontSize="9.5" FontWeight="Bold"
+                                                   Foreground="{DynamicResource OsAccent}"/>
+                                    </Border>
+                                </Grid>
+
+                                <TextBlock x:Name="lblOsDesc" FontSize="12.5" LineHeight="20"
+                                           Foreground="{DynamicResource OsSecondary}" TextWrapping="Wrap"
+                                           Margin="0,18,0,0"/>
+
+                                <Border Background="{DynamicResource OsCardBg}"
+                                        BorderBrush="{DynamicResource OsBorder}" BorderThickness="1"
+                                        CornerRadius="8" Padding="16,12" Margin="0,18,0,0">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                                            <TextBlock Text="@@osRequirements@@" FontSize="9.5"
+                                                       Foreground="{DynamicResource OsMuted}"/>
+                                            <TextBlock x:Name="lblOsReq" FontSize="11.5" TextWrapping="Wrap"
+                                                       Foreground="{DynamicResource OsMainText}" Margin="0,3,0,0"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" Margin="0,0,10,0">
+                                            <TextBlock Text="@@osSize@@" FontSize="9.5"
+                                                       Foreground="{DynamicResource OsMuted}"/>
+                                            <TextBlock x:Name="lblOsSize" FontSize="11.5"
+                                                       Foreground="{DynamicResource OsMainText}" Margin="0,3,0,0"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="2">
+                                            <TextBlock Text="@@osLicense@@" FontSize="9.5"
+                                                       Foreground="{DynamicResource OsMuted}"/>
+                                            <TextBlock x:Name="lblOsLic" FontSize="11.5" TextWrapping="Wrap"
+                                                       Foreground="{DynamicResource OsMainText}" Margin="0,3,0,0"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+
+                                <Border x:Name="panelOsWarn" Visibility="Collapsed"
+                                        Background="{DynamicResource OsInputBg}"
+                                        BorderBrush="{DynamicResource OsAccent}" BorderThickness="3,0,0,0"
+                                        CornerRadius="4" Padding="14,10" Margin="0,16,0,0">
+                                    <TextBlock x:Name="lblOsWarn" FontSize="11.5" LineHeight="18"
+                                               Foreground="{DynamicResource OsSecondary}" TextWrapping="Wrap"/>
+                                </Border>
+
+                                <Border Background="{DynamicResource OsCardBg}"
+                                        BorderBrush="{DynamicResource OsBorder}" BorderThickness="1"
+                                        CornerRadius="8" Padding="16" Margin="0,16,0,0">
+                                    <StackPanel>
+                                        <TextBlock Text="@@osHowH@@" FontSize="12" FontWeight="Bold"
+                                                   Foreground="{DynamicResource OsAccent}" Margin="0,0,0,6"/>
+                                        <TextBlock x:Name="lblOsHow" FontSize="11.5" LineHeight="19"
+                                                   Foreground="{DynamicResource OsSecondary}" TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <StackPanel Orientation="Horizontal" Margin="0,20,0,0">
+                                    <Button x:Name="btnOsDownload" Content="@@osDownload@@" Height="42" MinHeight="42"
+                                            Style="{StaticResource OsFlatButton}"
+                                            Padding="22,0" FontSize="13" FontWeight="Bold"
+                                            Background="{DynamicResource OsAccent}" Foreground="White"
+                                            BorderThickness="0" Cursor="Hand" Margin="0,0,10,0"
+                                            Visibility="Collapsed"/>
+                                    <Button x:Name="btnOsOpen" Content="@@osOpen@@" Height="42" MinHeight="42"
+                                            Style="{StaticResource OsFlatButton}"
+                                            Padding="18,0" FontSize="12.5"
+                                            Background="{DynamicResource OsInputBg}"
+                                            Foreground="{DynamicResource OsMainText}"
+                                            BorderBrush="{DynamicResource OsBorder}" BorderThickness="1"
+                                            Cursor="Hand" Margin="0,0,10,0"/>
+                                    <Button x:Name="btnOsGuide" Content="@@osGuide@@" Height="42" MinHeight="42"
+                                            Style="{StaticResource OsFlatButton}"
+                                            Padding="18,0" FontSize="12.5"
+                                            Background="{DynamicResource OsInputBg}"
+                                            Foreground="{DynamicResource OsMainText}"
+                                            BorderBrush="{DynamicResource OsBorder}" BorderThickness="1"
+                                            Cursor="Hand" Margin="0,0,10,0"
+                                            Visibility="Collapsed"/>
+                                    <Button x:Name="btnOsCopy" Content="@@osCopy@@" Height="42" MinHeight="42"
+                                            Style="{StaticResource OsFlatButton}"
+                                            Padding="18,0" FontSize="12.5"
+                                            Background="{DynamicResource OsInputBg}"
+                                            Foreground="{DynamicResource OsMainText}"
+                                            BorderBrush="{DynamicResource OsBorder}" BorderThickness="1"
+                                            Cursor="Hand"/>
+                                </StackPanel>
+
+                                <TextBlock x:Name="lblOsDlNote" Visibility="Collapsed" Margin="0,12,0,0"
+                                           FontSize="11" FontWeight="SemiBold"
+                                           Foreground="{DynamicResource OsAccent}" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </Border>
+                </Grid>
+            </Grid>
+
+            <Border Grid.Row="2" Background="{DynamicResource OsCardBg}" CornerRadius="0,0,10,10" Padding="24,0">
+                <Grid>
+                    <TextBlock x:Name="lblOsDisclaimer" FontSize="10.5"
+                               Foreground="{DynamicResource OsMuted}"
+                               VerticalAlignment="Center" HorizontalAlignment="Left"
+                               TextWrapping="Wrap" MaxWidth="760"/>
+                    <Button x:Name="btnOsBack" Content="@@osClose@@" Style="{StaticResource OsFlatButton}"
+                            Width="170" Height="34"
+                            HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="12" FontWeight="Bold"
+                            Background="{DynamicResource OsAccent}" Foreground="White"
+                            BorderThickness="0" Cursor="Hand"/>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

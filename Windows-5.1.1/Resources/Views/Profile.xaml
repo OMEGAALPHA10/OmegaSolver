@@ -1,0 +1,68 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="@@pfTitle@@" Height="440" Width="660"
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize"
+        WindowStyle="None" Topmost="True"
+        Background="{DynamicResource PFPanelBg}">
+    <Border BorderBrush="{DynamicResource PFAccent}" BorderThickness="2" CornerRadius="10"
+            Background="{DynamicResource PFPanelBg}" Padding="20,14,20,16">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Grid Grid.Row="0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Text="@@pfHeader@@" FontSize="19" FontWeight="Bold"
+                           Foreground="{DynamicResource PFAccent}"/>
+                <Border Grid.Column="1" x:Name="btnPFClose" Cursor="Hand" Background="Transparent"
+                        CornerRadius="4" Padding="8,2,8,4" VerticalAlignment="Top">
+                    <Path Data="M6 6 L18 18 M18 6 L6 18" Stroke="{DynamicResource PFMuted}" StrokeThickness="1.4"
+                          Width="11" Height="11" Stretch="Uniform"/>
+                </Border>
+            </Grid>
+            <TextBlock Grid.Row="1" Text="@@pfSub@@" FontSize="11.5" TextWrapping="Wrap"
+                       Foreground="{DynamicResource PFMainText}" Margin="0,6,20,10"/>
+            <Grid Grid.Row="2">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="14"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Border Grid.Column="0" x:Name="btnPFBusiness" Cursor="Hand"
+                        Background="{DynamicResource PFCardBg}" BorderBrush="{DynamicResource PFAccent}"
+                        BorderThickness="1" CornerRadius="10" Padding="16,12,16,12">
+                    <StackPanel>
+                        <Path Data="M4 21 V5 H14 V21 M14 10 H20 V21 M2 21 H22 M7 9 H11 M7 13 H11 M7 17 H11"
+                              Stroke="{DynamicResource PFAccent}" StrokeThickness="1.4" StrokeLineJoin="Round"
+                              Width="24" Height="24" Stretch="Uniform" HorizontalAlignment="Left" Margin="0,0,0,4"/>
+                        <TextBlock Text="@@pfBizTitle@@" FontSize="14.5" FontWeight="Bold"
+                                   Foreground="{DynamicResource PFAccent}" Margin="0,6,0,4"/>
+                        <TextBlock Text="@@pfBizDesc@@" FontSize="11" TextWrapping="Wrap"
+                                   Foreground="{DynamicResource PFMuted}"/>
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="2" x:Name="btnPFHome" Cursor="Hand"
+                        Background="{DynamicResource PFCardBg}" BorderBrush="{DynamicResource PFAccent}"
+                        BorderThickness="1" CornerRadius="10" Padding="16,12,16,12">
+                    <StackPanel>
+                        <Path Data="M3 11 L12 3 L21 11 M6 10 V20 H18 V10 M10 20 V14 H14 V20"
+                              Stroke="{DynamicResource PFAccent}" StrokeThickness="1.4" StrokeLineJoin="Round"
+                              Width="24" Height="24" Stretch="Uniform" HorizontalAlignment="Left" Margin="0,0,0,4"/>
+                        <TextBlock Text="@@pfHomTitle@@" FontSize="14.5" FontWeight="Bold"
+                                   Foreground="{DynamicResource PFAccent}" Margin="0,6,0,4"/>
+                        <TextBlock Text="@@pfHomDesc@@" FontSize="11" TextWrapping="Wrap"
+                                   Foreground="{DynamicResource PFMuted}"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+            <CheckBox Grid.Row="3" x:Name="chkPFRemember" IsChecked="True" Content="@@pfRemember@@"
+                      FontSize="11" Foreground="{DynamicResource PFMainText}" Margin="0,10,0,0"/>
+        </Grid>
+    </Border>
+</Window>

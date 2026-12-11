@@ -1,0 +1,82 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="@@ofTitle@@" Height="640" Width="620"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize"
+        WindowStyle="None" Background="{DynamicResource SFPanelBg}">
+    <Border BorderBrush="{DynamicResource SFAccent}" BorderThickness="2" CornerRadius="10"
+            Background="{DynamicResource SFPanelBg}" Padding="18,12,18,14">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <StackPanel Grid.Row="0" Margin="0,0,0,8">
+                <TextBlock Text="@@ofHeader@@" FontSize="17" FontWeight="Bold" Foreground="{DynamicResource SFAccent}"/>
+                <TextBlock Text="@@ofSub@@" FontSize="11" Foreground="{DynamicResource SFMuted}" Margin="0,3,0,0" TextWrapping="Wrap"/>
+            </StackPanel>
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="0,4,6,0">
+                    <TextBlock Text="@@ofSuiteLbl@@" FontSize="12" FontWeight="Bold" Foreground="{DynamicResource SFMainText}" Margin="0,0,0,6"/>
+                    <Border Background="{DynamicResource SFCardBg}" CornerRadius="8" Padding="12,8,12,10" Margin="0,0,0,12">
+                        <StackPanel>
+                            <ComboBox x:Name="cmbOFSuite" Height="32" FontSize="12"
+                                      Background="{DynamicResource SFInputBg}" Foreground="{DynamicResource SFMainText}"
+                                      BorderBrush="{DynamicResource SFBorder}"/>
+                            <TextBlock x:Name="lblOFWin7" Text="@@ofWin7@@" FontSize="10.5" Foreground="{DynamicResource SFMuted}"
+                                       Margin="0,6,0,0" TextWrapping="Wrap" Visibility="Collapsed"/>
+                        </StackPanel>
+                    </Border>
+                    <TextBlock Text="@@ofAppsLbl@@" FontSize="12" FontWeight="Bold" Foreground="{DynamicResource SFMainText}" Margin="0,0,0,6"/>
+                    <Border Background="{DynamicResource SFCardBg}" CornerRadius="8" Padding="12,8,12,10" Margin="0,0,0,12">
+                        <StackPanel>
+                            <CheckBox x:Name="chkOFWord"        Content="Word"        FontSize="12" Foreground="{DynamicResource SFMainText}" IsChecked="True"  Margin="0,2,0,4"/>
+                            <CheckBox x:Name="chkOFExcel"       Content="Excel"       FontSize="12" Foreground="{DynamicResource SFMainText}" IsChecked="True"  Margin="0,2,0,4"/>
+                            <CheckBox x:Name="chkOFPowerPoint"  Content="PowerPoint"  FontSize="12" Foreground="{DynamicResource SFMainText}" IsChecked="True"  Margin="0,2,0,4"/>
+                            <CheckBox x:Name="chkOFOutlook"     Content="Outlook"     FontSize="12" Foreground="{DynamicResource SFMainText}" IsChecked="True"  Margin="0,2,0,4"/>
+                            <CheckBox x:Name="chkOFOneNote"     Content="OneNote"     FontSize="12" Foreground="{DynamicResource SFMainText}" IsChecked="True"  Margin="0,2,0,4"/>
+                            <CheckBox x:Name="chkOFPublisher"   Content="Publisher"   FontSize="12" Foreground="{DynamicResource SFMainText}" Margin="0,2,0,4"/>
+                            <CheckBox x:Name="chkOFAccess"      Content="Access"      FontSize="12" Foreground="{DynamicResource SFMainText}" Margin="0,2,0,4"/>
+                            <CheckBox x:Name="chkOFOneDrive"    Content="OneDrive"    FontSize="12" Foreground="{DynamicResource SFMainText}" Margin="0,2,0,4"/>
+                            <CheckBox x:Name="chkOFTeams"       Content="Teams"       FontSize="12" Foreground="{DynamicResource SFMainText}" Margin="0,2,0,0"/>
+                        </StackPanel>
+                    </Border>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Margin="0,0,6,0">
+                            <TextBlock Text="@@ofArchLbl@@" FontSize="12" FontWeight="Bold" Foreground="{DynamicResource SFMainText}" Margin="0,0,0,6"/>
+                            <ComboBox x:Name="cmbOFArch" Height="32" FontSize="12"
+                                      Background="{DynamicResource SFInputBg}" Foreground="{DynamicResource SFMainText}"
+                                      BorderBrush="{DynamicResource SFBorder}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Margin="0,0,6,0">
+                            <TextBlock Text="@@ofChanLbl@@" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource SFMainText}" Margin="0,0,0,6" TextWrapping="Wrap"/>
+                            <ComboBox x:Name="cmbOFChannel" Height="32" FontSize="12"
+                                      Background="{DynamicResource SFInputBg}" Foreground="{DynamicResource SFMainText}"
+                                      BorderBrush="{DynamicResource SFBorder}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="@@ofLangLbl@@" FontSize="12" FontWeight="Bold" Foreground="{DynamicResource SFMainText}" Margin="0,0,0,6"/>
+                            <ComboBox x:Name="cmbOFLang" Height="32" FontSize="12"
+                                      Background="{DynamicResource SFInputBg}" Foreground="{DynamicResource SFMainText}"
+                                      BorderBrush="{DynamicResource SFBorder}"/>
+                        </StackPanel>
+                    </Grid>
+                    <TextBlock Text="@@ofNote@@" FontSize="10.5" Foreground="{DynamicResource SFMuted}" Margin="0,12,0,0" TextWrapping="Wrap"/>
+                </StackPanel>
+            </ScrollViewer>
+            <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+                <Button x:Name="btnOFInstall" Content="@@ofInstall@@" MinWidth="170" Padding="12,7" Margin="0,0,10,0"
+                        Background="{DynamicResource SFAccent}" Foreground="#FFFFFF" BorderThickness="0"
+                        Cursor="Hand" FontSize="12" FontWeight="SemiBold"/>
+                <Button x:Name="btnOFCancel" Content="@@ofCancel@@" MinWidth="110" Padding="12,7"
+                        Background="{DynamicResource SFInputBg}" Foreground="{DynamicResource SFMainText}"
+                        BorderBrush="{DynamicResource SFBorder}" BorderThickness="1" Cursor="Hand" FontSize="12"/>
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>

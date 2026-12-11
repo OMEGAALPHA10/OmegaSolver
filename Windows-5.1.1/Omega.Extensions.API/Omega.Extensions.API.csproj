@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>Omega.Extensions.API</RootNamespace>
+    <AssemblyName>Omega.Extensions.API</AssemblyName>
+    <Version>1.0.0</Version>
+    <Description>Contrato del Omega HQ: una extension corre igual en Windows, macOS y Linux</Description>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>

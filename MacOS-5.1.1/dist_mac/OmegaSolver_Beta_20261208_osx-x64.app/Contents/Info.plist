@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleName</key>              <string>OmegaSolver</string>
+    <key>CFBundleDisplayName</key>       <string>OmegaSolver</string>
+    <key>CFBundleIdentifier</key>        <string>com.omegaalpha10.omegasolver</string>
+    <key>CFBundleVersion</key>           <string>5.1.0</string>
+    <key>CFBundleShortVersionString</key><string>5.1.0-beta-macos</string>
+    <key>CFBundleExecutable</key>        <string>OmegaSolver</string>
+    <key>CFBundlePackageType</key>       <string>APPL</string>
+    <key>CFBundleInfoDictionaryVersion</key> <string>6.0</string>
+    <key>LSMinimumSystemVersion</key>    <string>11.0</string>
+    <key>NSHighResolutionCapable</key>   <true/>
+    <key>LSApplicationCategoryType</key> <string>public.app-category.utilities</string>
+    <key>NSHumanReadableCopyright</key>  <string>Copyright (C) 2026 OmegaAlpha10 - GPLv3</string>
+</dict>
+</plist>

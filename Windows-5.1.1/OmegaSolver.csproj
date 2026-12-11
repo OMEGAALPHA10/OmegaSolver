@@ -1,0 +1,57 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>OmegaSolver</AssemblyName>
+    <RootNamespace>OmegaSolver</RootNamespace>
+    <ApplicationIcon>icon.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Version>5.1.0</Version>
+    <FileVersion>5.1.0.0</FileVersion>
+    <AssemblyVersion>5.1.0.0</AssemblyVersion>
+    <Company>OmegaAlpha10</Company>
+    <Product>OmegaSolver</Product>
+    <AssemblyTitle>OmegaSolver</AssemblyTitle>
+    <Description>Mantenimiento y diagnostico de Windows 10 y 11</Description>
+    <Copyright>Copyright (C) 2026 OmegaAlpha10 - GPLv3</Copyright>
+    <NeutralLanguage>es</NeutralLanguage>
+    <SatelliteResourceLanguages>en;es;pt</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.Management" Version="10.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="Omega.Extensions.Host\Omega.Extensions.Host.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Los proyectos del HQ tienen su propia compilacion: excluirlos del globbing principal. -->
+    <Compile Remove="Omega.Extensions.API\**" />
+    <Compile Remove="Omega.Extensions.Host\**" />
+    <Compile Remove="Omega.Extensions.OmegaScript\**" />
+    <EmbeddedResource Remove="Omega.Extensions.API\**" />
+    <EmbeddedResource Remove="Omega.Extensions.Host\**" />
+    <EmbeddedResource Remove="Omega.Extensions.OmegaScript\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Page Remove="Resources\Views\*.xaml" />
+    <EmbeddedResource Include="Resources\Views\*.xaml" LogicalName="OmegaSolver.Resources.Views.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Resources\manual_*.txt" LogicalName="OmegaSolver.Resources.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Resources\winutil_manual_*.txt" LogicalName="OmegaSolver.Resources.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Resources\store_*.json" LogicalName="OmegaSolver.Resources.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Resources\strings.json" LogicalName="OmegaSolver.Resources.strings.json" />
+    <EmbeddedResource Include="Resources\strings_v5.json" LogicalName="OmegaSolver.Resources.strings_v5.json" />
+    <EmbeddedResource Include="Resources\themes.json" LogicalName="OmegaSolver.Resources.themes.json" />
+    <EmbeddedResource Include="Resources\omega-logo.b64" LogicalName="OmegaSolver.Resources.omega-logo.b64" />
+    <EmbeddedResource Include="Resources\omega-loading-logo.b64" LogicalName="OmegaSolver.Resources.omega-loading-logo.b64" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,148 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="@@manualTitle@@" Height="820" Width="1180"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize"
+        WindowStyle="None" AllowsTransparency="False">
+    <Window.Resources>
+        <Style x:Key="ManualPill" TargetType="Border">
+            <Setter Property="Background" Value="{DynamicResource ManualInputBg}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ManualBorder}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="Padding" Value="10,3"/>
+            <Setter Property="Margin" Value="0,0,8,6"/>
+        </Style>
+        <Style x:Key="ManualHeaderButton" TargetType="Button">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="Transparent" CornerRadius="5">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#33FFFFFF"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="ManualFlatButton" TargetType="Button">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="5" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Opacity" Value="0.88"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bd" Property="Opacity" Value="0.75"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+    <Border Background="{DynamicResource ManualPanelBg}"
+            BorderBrush="{DynamicResource ManualAccent}"
+            BorderThickness="2" CornerRadius="12">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="100"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="64"/>
+            </Grid.RowDefinitions>
+
+            <Border Grid.Row="0" Background="{DynamicResource ManualAccent}" CornerRadius="10,10,0,0">
+                <Grid ClipToBounds="True">
+                    <Ellipse Width="250" Height="250" Stroke="#24FFFFFF" StrokeThickness="1.5"
+                             HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,40,0"/>
+                    <Ellipse Width="160" Height="160" Stroke="#1CFFFFFF" StrokeThickness="1"
+                             HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,85,0"/>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="30,0,0,0">
+                        <Image x:Name="imgManualLogo" Width="58" Height="58" Margin="0,0,18,0"
+                               VerticalAlignment="Center" Stretch="Uniform"/>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="@@manualTitle@@" FontSize="23" FontWeight="Bold" Foreground="White"/>
+                            <TextBlock Text="@@manualSub@@" FontSize="12" Foreground="White"
+                                       Opacity="0.85" Margin="0,2,0,0"/>
+                        </StackPanel>
+                    </StackPanel>
+                    <Button x:Name="btnManualX" Content="&#x2715;" Style="{StaticResource ManualHeaderButton}"
+                            HorizontalAlignment="Right" VerticalAlignment="Top"
+                            Width="42" Height="42" Margin="0,8,10,0" FontSize="16" FontWeight="Bold"
+                            Foreground="White" BorderThickness="0" Cursor="Hand" ToolTip="@@manualCloseBtn@@"/>
+                </Grid>
+            </Border>
+
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                          Padding="30,22,24,10">
+                <StackPanel MaxWidth="900" HorizontalAlignment="Center">
+                    <Border Background="{DynamicResource ManualCardBg}"
+                            BorderBrush="{DynamicResource ManualBorder}" BorderThickness="1"
+                            CornerRadius="10" Padding="24">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="170"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                <TextBlock x:Name="lblManualIntro" FontSize="12.5" LineHeight="20"
+                                           Foreground="{DynamicResource ManualSecondary}" TextWrapping="Wrap"
+                                           MaxWidth="620" HorizontalAlignment="Left"/>
+                                <WrapPanel x:Name="panelManualChips" Margin="0,14,0,0">
+                                    <Border Style="{StaticResource ManualPill}">
+                                        <TextBlock x:Name="lblChipMode" FontSize="9.5" FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource ManualAccent}"/>
+                                    </Border>
+                                    <Border Style="{StaticResource ManualPill}">
+                                        <TextBlock x:Name="lblChipLang" FontSize="9.5" FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource ManualMuted}"/>
+                                    </Border>
+                                    <Border Style="{StaticResource ManualPill}">
+                                        <TextBlock x:Name="lblChipStats" FontSize="9.5" FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource ManualMuted}"/>
+                                    </Border>
+                                </WrapPanel>
+                            </StackPanel>
+                            <Grid Grid.Column="1" Height="140" VerticalAlignment="Center">
+                                <Ellipse Width="140" Height="140" Stroke="{DynamicResource ManualAccent}"
+                                         StrokeThickness="1" Opacity="0.22"/>
+                                <Ellipse Width="100" Height="100" Stroke="{DynamicResource ManualAccent}"
+                                         StrokeThickness="1" Opacity="0.38"/>
+                                <Image x:Name="imgManualHero" Width="64" Height="64" Stretch="Uniform"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Grid>
+                        </Grid>
+                    </Border>
+
+                    <StackPanel x:Name="stackManualContent" Margin="0,8,0,0"/>
+                </StackPanel>
+            </ScrollViewer>
+
+            <Border Grid.Row="2" Background="{DynamicResource ManualCardBg}" CornerRadius="0,0,10,10" Padding="28,0">
+                <Grid>
+                    <TextBlock Text="@@manualFooter@@" FontSize="10.5"
+                               Foreground="{DynamicResource ManualMuted}"
+                               VerticalAlignment="Center" HorizontalAlignment="Left"
+                               TextWrapping="Wrap" MaxWidth="760"/>
+                    <Button x:Name="btnManualClose" Content="@@manualCloseBtn@@" Width="180" Height="34"
+                            Style="{StaticResource ManualFlatButton}"
+                            HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="12" FontWeight="Bold"
+                            Background="{DynamicResource ManualAccent}" Foreground="White"
+                            BorderThickness="0" Cursor="Hand"/>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

@@ -1,0 +1,59 @@
+# Quick tools manual
+OmegaSolver V5.1.0 · Quick guide to the Quick tools section (basic and advanced mode).
+
+## How it works
+- The main menu shows six section cards. Click one to open its window.
+- Every tweak has an ON / OFF button that reads the real system state when the window opens.
+- Action items (scan, clean, reset) have a Run button.
+- All tweaks are reversible: press the button again to restore the previous state.
+- The Restore defaults button turns off all enabled tweaks in that section at once.
+- A "requires restart" note means Windows applies the change after signing out or rebooting.
+
+## Privacy
+- Telemetry: sets AllowTelemetry to 0 and disables the DiagTrack service.
+- Advertising ID: turns off the Windows ad identifier.
+- Bing search: removes web results from the Start menu.
+- Widgets: hides the news panel from the taskbar.
+- Activity history: stops collecting local activity history.
+- Suggestions: disables suggestions, promoted content and silent app installs.
+
+## Performance
+- Game DVR: disables background game recording.
+- Hibernation: frees hiberfil.sys (can be several GB). Turn it off only if you do not hibernate.
+- Menu delay: sets MenuShowDelay to 0 for instant menus.
+- High performance: enables the maximum performance power plan.
+- Transparency: disables Windows transparency effects to save GPU.
+- Search index: stops and disables the WSearch service. Search becomes slower.
+- Fast startup: disables HiberbootEnabled. Recommended if you have shutdown issues.
+
+## Interface
+- Extensions: shows file extensions in Explorer.
+- Hidden files: shows hidden files and folders.
+- Classic menu: brings back the classic Windows 10 context menu.
+- Dark mode: applies the dark theme to apps and system.
+- God Mode: creates the GodMode shortcut on the desktop.
+- Seconds: shows seconds in the taskbar clock.
+- Taskbar left: aligns taskbar icons to the left.
+
+## Network
+- Cloudflare DNS: sets 1.1.1.1 and 1.0.0.1 on active adapters (faster and more private).
+- Flush DNS cache: clears the resolver cache.
+- Reset TCP/IP: runs netsh int ip reset. Requires restart.
+- Reset Winsock: runs netsh winsock reset. Requires restart.
+
+## Updates
+- Pause updates: disables NoAutoUpdate and the wuauserv service. Very useful on test machines.
+- Reset Windows Update: stops services and renames SoftwareDistribution and catroot2 to force a clean download.
+
+## Maintenance
+- Restore point: creates a point named after OmegaSolver.
+- Clean temp: opens the same cleaning flow with its popup report.
+- Empty recycle bin: deletes everything in the recycle bin.
+- Run SFC: scans and repairs system files.
+- Run DISM: repairs the Windows image.
+
+## Notes
+- OmegaSolver requires administrator rights; the manifest already requests them.
+- System tweaks affect every user on the machine.
+- If a change does not apply instantly, sign out or reboot to confirm it.
+- Every change is recorded in the OmegaSolver daily log.

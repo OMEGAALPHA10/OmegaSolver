@@ -1,0 +1,56 @@
+=====================================================================
+ OMEGASOLVER v5.1.0-BETA [PRIVATE MACOS BUILD] - LEEME PARA TESTERS
+=====================================================================
+
+Gracias por probar la beta privada de OmegaSolver para macOS.
+Esta compilacion NO tiene firma de Apple (es una beta privada), por eso
+macOS la bloquea la primera vez. Se abre asi:
+
+PASO 1 - Quitar la cuarentena (elige TU arquitectura):
+
+  En Terminal (esta en Aplicaciones > Utilidades > Terminal):
+
+  - Si tu Mac es Apple Silicon (M1/M2/M3/M4) y descargaste el .app de osx-arm64:
+
+      cd ~/Downloads
+      xattr -cr OmegaSolver_Beta_*.app
+      chmod +x OmegaSolver_Beta_*.app/Contents/MacOS/OmegaSolver
+
+  - Si tu Mac es Intel y descargaste el .app de osx-x64: los mismos comandos.
+
+PASO 2 - Abrir:
+
+  Doble clic al .app. Si macOS aun insiste: clic derecho al .app > Abrir,
+  o desde Terminal:  open OmegaSolver_Beta_*.app
+
+PASO 3 - Clave de acceso:
+
+  La beta pide una CLAVE al arrancar (te la dio el desarrollador).
+  Sin clave no entra. La beta EXPIRA sola 30 dias despues de compilada.
+
+RECOMENDADO: comprimir el .app en .zip al recibirlo y descomprimirlo
+localmente (Discord y Drive suelen corromper los .app "sueltos").
+
+QUE PUEDE PEDIRTE LA APP:
+  - Permiso de administrador (dialogo nativo de macOS, en espanol/ingles)
+    SOLO para acciones que lo necesitan: reparar volumen, purgar /Library,
+    aplicar ajustes de energia (pmset) o reiniciar mDNSResponder.
+  - Nada se envia a internet: los reportes viven en
+    ~/Library/Application Support/OmegaSolver/beta_logs/
+    y se exportan con el boton "Exportar Reporte Beta".
+
+QUE HACE LA BETA:
+  - Limpieza real de caches, logs y Papelera con reporte de MB liberados.
+  - Verificacion/repado de disco con diskutil (equivalente SFC/CHKDSK).
+  - Monitor de procesos y memoria (vm_stat) en vivo.
+  - Gestor de apps con Homebrew (busca, instala, actualiza).
+  - Compartir archivos por red (rsync / SMB / FTP embebido).
+  - Proteccion SSD automatica (bloquea escrituras destructivas).
+  - Deteccion de MDM/empresa (bloquea acciones agresivas si aplica).
+  - Todo cambio reversible queda en .../OmegaSolver/Backups/ y se
+    revierte con 1 clic (tarjeta "Cambios reversibles").
+
+Si algo explota: boton "Exportar Reporte Beta" y enviale el .log al
+desarrollador. Nada mas.
+
+- Fabian (OMEGA_ALPHA), 2026

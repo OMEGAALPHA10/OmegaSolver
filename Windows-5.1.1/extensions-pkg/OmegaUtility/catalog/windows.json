@@ -1,0 +1,672 @@
+{
+  "catalogVersion": 1,
+  "so": "windows",
+  "comentario": "Los tweaks son datos, no codigo. Cada uno con payload de aplicacion, reversion, verificacion y riesgo (OMEGAUTILITY §7).",
+  "tweaks": [
+    {
+      "id": "privacy.telemetry",
+      "categoria": "privacidad",
+      "riesgo": "moderado",
+      "requiereElevacion": true,
+      "requiereReinicio": false,
+      "titulo": { "es": "Desactivar telemetria de diagnostico", "en": "Disable diagnostic telemetry", "pt": "Desativar telemetria de diagnostico" },
+      "descripcion": { "es": "Politica AllowTelemetry en 0 (solo datos de seguridad). Reversible.", "en": "Sets AllowTelemetry policy to 0 (security data only). Reversible.", "pt": "Politica AllowTelemetry em 0 (apenas dados de seguranca). Reversivel." },
+      "aplicar": [
+        { "hive": "HKLM", "ruta": "SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection", "valor": "AllowTelemetry", "tipoDato": "DWORD", "dato": 0 }
+      ],
+      "revertir": [
+        { "hive": "HKLM", "ruta": "SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection", "valor": "AllowTelemetry", "restaurarOriginal": true, "porDefecto": 1 }
+      ],
+      "verificar": [
+        { "hive": "HKLM", "ruta": "SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection", "valor": "AllowTelemetry", "esperado": 0 }
+      ],
+      "referencia": "https://learn.microsoft.com/windows/privacy/configure-windows-diagnostic-data-in-your-organization"
+    },
+    {
+      "id": "privacy.advertisingid",
+      "categoria": "privacidad",
+      "riesgo": "seguro",
+      "requiereElevacion": false,
+      "requiereReinicio": false,
+      "titulo": { "es": "Desactivar ID de publicidad", "en": "Disable advertising ID", "pt": "Desativar ID de publicidade" },
+      "descripcion": { "es": "Evita que las apps usen un ID unico para anuncios dirigidos.", "en": "Stops apps from using a unique ID for targeted ads.", "pt": "Impede que apps usem um ID unico para anuncios." },
+      "aplicar": [
+        { "hive": "HKCU", "ruta": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo", "valor": "Enabled", "tipoDato": "DWORD", "dato": 0 }
+      ],
+      "revertir": [
+        { "hive": "HKCU", "ruta": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo", "valor": "Enabled", "restaurarOriginal": true, "porDefecto": 1 }
+      ],
+      "verificar": [
+        { "hive": "HKCU", "ruta": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo", "valor": "Enabled", "esperado": 0 }
+      ],
+      "referencia": "https://learn.microsoft.com/windows/privacy/manage-connections-from-windows-operating-system-components-to-microsoft-services"
+    },
+    {
+      "id": "privacy.tailored",
+      "categoria": "privacidad",
+      "riesgo": "seguro",
+      "requiereElevacion": false,
+      "requiereReinicio": false,
+      "titulo": { "es": "Desactivar experiencias a medida", "en": "Disable tailored experiences", "pt": "Desativar experiencias personalizadas" },
+      "descripcion": { "es": "No usar datos de diagnostico para consejos y sugerencias personalizadas.", "en": "Stops using diagnostic data for tailored tips and suggestions.", "pt": "Nao usa dados de diagnostico para dicas personalizadas." },
+      "aplicar": [
+        { "hive": "HKCU", "ruta": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Privacy", "valor": "TailoredExperiencesWithDiagnosticDataEnabled", "tipoDato": "DWORD", "dato": 0 }
+      ],
+      "revertir": [
+        { "hive": "HKCU", "ruta": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Privacy", "valor": "TailoredExperiencesWithDiagnosticDataEnabled", "restaurarOriginal": true, "porDefecto": 1 }
+      ],
+      "verificar": [
+        { "hive": "HKCU", "ruta": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Privacy", "valor": "TailoredExperiencesWithDiagnosticDataEnabled", "esperado": 0 }
+      ],
+      "referencia": "https://learn.microsoft.com/windows/privacy"
+    },
+    {
+      "id": "privacy.cortana",
+      "categoria": "privacidad",
+      "riesgo": "moderado",
+      "requiereElevacion": true,
+      "requiereReinicio": false,
+      "titulo": { "es": "Desactivar Cortana", "en": "Disable Cortana", "pt": "Desativar Cortana" },
+      "descripcion": { "es": "Politica AllowCortana en 0. El asistente deja de ejecutarse y enviar datos.", "en": "AllowCortana policy to 0. The assistant stops running and sending data.", "pt": "Politica AllowCortana em 0. O assistente para de enviar dados." },
+      "aplicar": [
+        { "hive": "HKLM", "ruta": "SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search", "valor": "AllowCortana", "tipoDato": "DWORD", "dato": 0 }
+      ],
+      "revertir": [
+        { "hive": "HKLM", "ruta": "SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search", "valor": "AllowCortana", "restaurarOriginal": true, "porDefecto": 1 }
+      ],
+      "verificar": [
+        { "hive": "HKLM", "ruta": "SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search", "valor": "AllowCortana", "esperado": 0 }
+      ],
+      "referencia": "https://learn.microsoft.com/windows/configuration/cortana"
+    },
+    {
+      "id": "privacy.websearch",
+      "categoria": "privacidad",
+      "riesgo": "seguro",
+      "requiereElevacion": false,
+      "requiereReinicio": false,
+      "titulo": { "es": "Busqueda del menu inicio solo local", "en": "Start menu search local only", "pt": "Busca do menu iniciar so local" },
+      "descripcion": { "es": "La busqueda de Windows deja de enviar consultas a Bing.", "en": "Windows search stops sending queries to Bing.", "pt": "A busca do Windows para de enviar consultas ao Bing." },
+      "aplicar": [
+        { "hive": "HKCU", "ruta": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Search", "valor": "BingSearchEnabled", "tipoDato": "DWORD", "dato": 0 },
+        { "hive": "HKCU", "ruta": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Search", "valor": "CortanaConsent", "tipoDato": "DWORD", "dato": 0 }
+      ],
+      "revertir": [
+        { "hive": "HKCU", "ruta": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Search", "valor": "BingSearchEnabled", "restaurarOriginal": true, "porDefecto": 1 },
+        { "hive": "HKCU", "ruta": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Search", "valor": "CortanaConsent", "restaurarOriginal": true, "porDefecto": 1 }
+      ],
+      "verificar": [
+        { "hive": "HKCU", "ruta": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Search", "valor": "BingSearchEnabled", "esperado": 0 }
+      ],
+      "referencia": "https://learn.microsoft.com/windows/configuration/search"
+    },
+    {
+      "id": "privacy.activityhistory",
+      "categoria": "privacidad",
+      "riesgo": "moderado",
+      "requiereElevacion": true,
+      "requiereReinicio": false,
+      "titulo": { "es": "Desactivar historial de actividad", "en": "Disable activity history", "pt": "Desativar historico de atividades" },
+      "descripcion": { "es": "Windows deja de recopilar y publicar la linea de tiempo de actividades.", "en": "Windows stops collecting and publishing the activity timeline.", "pt": "O Windows para de coletar a linha do tempo de atividades." },
+      "aplicar": [
+        { "hive": "HKLM", "ruta": "SOFTWARE\\Policies\\Microsoft\\Windows\\System", "valor": "EnableActivityFeed", "tipoDato": "DWORD", "dato": 0 },
+        { "hive": "HKLM", "ruta": "SOFTWARE\\Policies\\Microsoft\\Windows\\System", "valor": "PublishUserActivities", "tipoDato": "DWORD", "dato": 0 }
+      ],
+      "revertir": [
+        { "hive": "HKLM", "ruta": "SOFTWARE\\Policies\\Microsoft\\Windows\\System", "valor": "EnableActivityFeed", "restaurarOriginal": true, "porDefecto": 1 },
+        { "hive": "HKLM", "ruta": "SOFTWARE\\Policies\\Microsoft\\Windows\\System", "valor": "PublishUserActivities", "restaurarOriginal": true, "porDefecto": 1 }
+      ],
+      "verificar": [
+        { "hive": "HKLM", "ruta": "SOFTWARE\\Policies\\Microsoft\\Windows\\System", "valor": "PublishUserActivities", "esperado": 0 }
+      ],
+      "referencia": "https://learn.microsoft.com/windows/privacy/manage-connections-from-windows-operating-system-components-to-microsoft-services"
+    },
+    {
+      "id": "privacy.location",
+      "categoria": "privacidad",
+      "riesgo": "moderado",
+      "requiereElevacion": true,
+      "requiereReinicio": false,
+      "titulo": { "es": "Desactivar ubicacion del sistema", "en": "Disable system location", "pt": "Desativar localizacao do sistema" },
+      "descripcion": { "es": "Politica que impide que apps accedan a la ubicacion del dispositivo.", "en": "Policy preventing apps from accessing device location.", "pt": "Politica que impede apps de acessar a localizacao." },
+      "aplicar": [
+        { "hive": "HKLM", "ruta": "SOFTWARE\\Policies\\Microsoft\\Windows\\LocationAndSensors", "valor": "DisableLocation", "tipoDato": "DWORD", "dato": 1 }
+      ],
+      "revertir": [
+        { "hive": "HKLM", "ruta": "SOFTWARE\\Policies\\Microsoft\\Windows\\LocationAndSensors", "valor": "DisableLocation", "restaurarOriginal": true, "porDefecto": 0 }
+      ],
+      "verificar": [
+        { "hive": "HKLM", "ruta": "SOFTWARE\\Policies\\Microsoft\\Windows\\LocationAndSensors", "valor": "DisableLocation", "esperado": 1 }
+      ],
+      "referencia": "https://learn.microsoft.com/windows/privacy/manage-connections-from-windows-operating-system-components-to-microsoft-services"
+    },
+    {
+      "id": "perf.menudelay",
+      "categoria": "rendimiento",
+      "riesgo": "seguro",
+      "requiereElevacion": false,
+      "requiereReinicio": false,
+      "titulo": { "es": "Apertura de menus instantanea", "en": "Instant menu opening", "pt": "Abertura instantanea de menus" },
+      "descripcion": { "es": "MenuShowDelay en 0: los menus responden al instante.", "en": "MenuShowDelay to 0: menus respond instantly.", "pt": "MenuShowDelay em 0: menus respondem na hora." },
+      "aplicar": [
+        { "hive": "HKCU", "ruta": "Control Panel\\Desktop", "valor": "MenuShowDelay", "tipoDato": "SZ", "dato": "0" }
+      ],
+      "revertir": [
+        { "hive": "HKCU", "ruta": "Control Panel\\Desktop", "valor": "MenuShowDelay", "restaurarOriginal": true, "porDefecto": "400" }
+      ],
+      "verificar": [
+        { "hive": "HKCU", "ruta": "Control Panel\\Desktop", "valor": "MenuShowDelay", "esperado": "0" }
+      ],
+      "referencia": "https://learn.microsoft.com/windows/"
+    },
+    {
+      "id": "perf.startupdelay",
+      "categoria": "rendimiento",
+      "riesgo": "seguro",
+      "requiereElevacion": true,
+      "requiereReinicio": false,
+      "titulo": { "es": "Eliminar retraso de apps de inicio", "en": "Remove startup apps delay", "pt": "Remover atraso de apps de inicializacao" },
+      "descripcion": { "es": "StartupDelayInMSec en 0: las apps de inicio arrancan sin el retardo artificial.", "en": "StartupDelayInMSec to 0: startup apps launch without the artificial delay.", "pt": "StartupDelayInMSec em 0: apps iniciam sem atraso artificial." },
+      "aplicar": [
+        { "hive": "HKLM", "ruta": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Serialize", "valor": "StartupDelayInMSec", "tipoDato": "DWORD", "dato": 0 }
+      ],
+      "revertir": [
+        { "hive": "HKLM", "ruta": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Serialize", "valor": "StartupDelayInMSec", "restaurarOriginal": true }
+      ],
+      "verificar": [
+        { "hive": "HKLM", "ruta": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Serialize", "valor": "StartupDelayInMSec", "esperado": 0 }
+      ],
+      "referencia": "https://learn.microsoft.com/windows/"
+    },
+    {
+      "id": "perf.animations",
+      "categoria": "rendimiento",
+      "riesgo": "seguro",
+      "requiereElevacion": false,
+      "requiereReinicio": false,
+      "titulo": { "es": "Desactivar animaciones de ventanas", "en": "Disable window animations", "pt": "Desativar animacoes de janelas" },
+      "descripcion": { "es": "MinAnimate en 0: ventanas se minimizan/restauran sin animacion (mas fluido en PCs modestos).", "en": "MinAnimate to 0: windows minimize/restore without animation (smoother on modest PCs).", "pt": "MinAnimate em 0: janelas sem animacao (mais fluido em PCs modestos)." },
+      "aplicar": [
+        { "hive": "HKCU", "ruta": "Control Panel\\Desktop\\WindowMetrics", "valor": "MinAnimate", "tipoDato": "SZ", "dato": "0" }
+      ],
+      "revertir": [
+        { "hive": "HKCU", "ruta": "Control Panel\\Desktop\\WindowMetrics", "valor": "MinAnimate", "restaurarOriginal": true, "porDefecto": "1" }
+      ],
+      "verificar": [
+        { "hive": "HKCU", "ruta": "Control Panel\\Desktop\\WindowMetrics", "valor": "MinAnimate", "esperado": "0" }
+      ],
+      "referencia": "https://learn.microsoft.com/windows/"
+    },
+    {
+      "id": "perf.gamedvr",
+      "categoria": "rendimiento",
+      "riesgo": "seguro",
+      "requiereElevacion": false,
+      "requiereReinicio": false,
+      "titulo": { "es": "Desactivar Game DVR / grabacion de fondo", "en": "Disable Game DVR / background recording", "pt": "Desativar Game DVR / gravacao de fundo" },
+      "descripcion": { "es": "Apaga la grabacion en segundo plano de la barra de juegos (ahorra RAM y disco).", "en": "Turns off Game Bar background recording (saves RAM and disk).", "pt": "Desliga a gravacao de fundo da Game Bar (economiza RAM e disco)." },
+      "aplicar": [
+        { "hive": "HKCU", "ruta": "System\\GameConfigStore", "valor": "GameDVR_Enabled", "tipoDato": "DWORD", "dato": 0 },
+        { "hive": "HKCU", "ruta": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\GameDVR", "valor": "AppCaptureEnabled", "tipoDato": "DWORD", "dato": 0 }
+      ],
+      "revertir": [
+        { "hive": "HKCU", "ruta": "System\\GameConfigStore", "valor": "GameDVR_Enabled", "restaurarOriginal": true, "porDefecto": 1 },
+        { "hive": "HKCU", "ruta": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\GameDVR", "valor": "AppCaptureEnabled", "restaurarOriginal": true, "porDefecto": 1 }
+      ],
+      "verificar": [
+        { "hive": "HKCU", "ruta": "System\\GameConfigStore", "valor": "GameDVR_Enabled", "esperado": 0 }
+      ],
+      "referencia": "https://learn.microsoft.com/windows/"
+    },
+    {
+      "id": "ui.transparency",
+      "categoria": "interfaz",
+      "riesgo": "seguro",
+      "requiereElevacion": false,
+      "requiereReinicio": false,
+      "titulo": { "es": "Desactivar transparencias", "en": "Disable transparency", "pt": "Desativar transparencias" },
+      "descripcion": { "es": "Efectos acrilicos OFF: mas rendimiento en PC con grafica integrada (mismo espiritu que el Low Mode de OmegaSolver).", "en": "Acrylic effects OFF: more performance on integrated graphics (same spirit as OmegaSolver Low Mode).", "pt": "Efeitos acrilicos OFF: mais desempenho (mesmo espirito do Low Mode)." },
+      "aplicar": [
+        { "hive": "HKCU", "ruta": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize", "valor": "EnableTransparency", "tipoDato": "DWORD", "dato": 0 }
+      ],
+      "revertir": [
+        { "hive": "HKCU", "ruta": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize", "valor": "EnableTransparency", "restaurarOriginal": true, "porDefecto": 1 }
+      ],
+      "verificar": [
+        { "hive": "HKCU", "ruta": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize", "valor": "EnableTransparency", "esperado": 0 }
+      ],
+      "referencia": "https://learn.microsoft.com/windows/"
+    },
+    {
+      "id": "net.smbv1",
+      "categoria": "red",
+      "riesgo": "avanzado",
+      "requiereElevacion": true,
+      "requiereReinicio": true,
+      "titulo": { "es": "Deshabilitar SMBv1 (inseguro)", "en": "Disable SMBv1 (insecure)", "pt": "Desabilitar SMBv1 (inseguro)" },
+      "descripcion": { "es": "SMBv1 es vulnerable (WannaCry). Deshabilitarlo rompe comparticiones con PCs de antes de 2010. Requiere reinicio.", "en": "SMBv1 is vulnerable (WannaCry). Disabling breaks shares with pre-2010 PCs. Requires restart.", "pt": "SMBv1 e vulneravel (WannaCry). Desabilitar quebra compartilhamentos antigos. Requer reinicio." },
+      "aplicar": [
+        { "hive": "HKLM", "ruta": "SYSTEM\\CurrentControlSet\\Services\\LanmanServer\\Parameters", "valor": "SMB1", "tipoDato": "DWORD", "dato": 0 }
+      ],
+      "revertir": [
+        { "hive": "HKLM", "ruta": "SYSTEM\\CurrentControlSet\\Services\\LanmanServer\\Parameters", "valor": "SMB1", "restaurarOriginal": true }
+      ],
+      "verificar": [
+        { "hive": "HKLM", "ruta": "SYSTEM\\CurrentControlSet\\Services\\LanmanServer\\Parameters", "valor": "SMB1", "esperado": 0 }
+      ],
+      "referencia": "https://learn.microsoft.com/windows-server/storage/file-server/troubleshoot/detect-enable-and-disable-smbv1-v2-v3"
+    },
+    {
+      "id": "sys.errorreporting",
+      "categoria": "sistema",
+      "riesgo": "moderado",
+      "requiereElevacion": true,
+      "requiereReinicio": false,
+      "titulo": { "es": "Desactivar reporte de errores", "en": "Disable error reporting", "pt": "Desativar relatorio de erros" },
+      "descripcion": { "es": "Windows deja de enviar reportes automaticos de errores a Microsoft.", "en": "Windows stops sending automatic error reports to Microsoft.", "pt": "O Windows para de enviar relatorios de erros a Microsoft." },
+      "aplicar": [
+        { "hive": "HKLM", "ruta": "SOFTWARE\\Microsoft\\Windows\\Windows Error Reporting", "valor": "Disabled", "tipoDato": "DWORD", "dato": 1 }
+      ],
+      "revertir": [
+        { "hive": "HKLM", "ruta": "SOFTWARE\\Microsoft\\Windows\\Windows Error Reporting", "valor": "Disabled", "restaurarOriginal": true, "porDefecto": 0 }
+      ],
+      "verificar": [
+        { "hive": "HKLM", "ruta": "SOFTWARE\\Microsoft\\Windows\\Windows Error Reporting", "valor": "Disabled", "esperado": 1 }
+      ],
+      "referencia": "https://learn.microsoft.com/windows/"
+    },
+    {
+      "id": "sys.hibernation",
+      "categoria": "sistema",
+      "riesgo": "avanzado",
+      "requiereElevacion": true,
+      "requiereReinicio": false,
+      "titulo": { "es": "Desactivar hibernacion (libera disco)", "en": "Disable hibernation (frees disk)", "pt": "Desativar hibernacao (libera disco)" },
+      "descripcion": { "es": "Elimina hiberfil.sys (tanta RAM como tengas). Perderas la hibernacion; suspender sigue funcionando. Ideal en SSD pequenos.", "en": "Removes hiberfil.sys (as large as your RAM). You lose hibernation; sleep keeps working. Great for small SSDs.", "pt": "Remove hiberfil.sys (do tamanho da RAM). Perde a hibernacao; suspender continua." },
+      "aplicar": [
+        { "tipo": "comando", "comando": "powercfg", "argumentos": "/hibernate off", "esperadoExit": 0 }
+      ],
+      "revertir": [
+        { "tipo": "comando", "comando": "powercfg", "argumentos": "/hibernate on", "esperadoExit": 0 }
+      ],
+      "verificar": [
+        { "tipo": "archivo", "ruta": "C:\\hiberfil.sys", "debeExistir": false }
+      ],
+      "referencia": "https://learn.microsoft.com/windows/"
+    },
+    {
+      "id": "privacy.diagtrack",
+      "categoria": "privacidad",
+      "riesgo": "moderado",
+      "requiereElevacion": true,
+      "requiereReinicio": false,
+      "titulo": { "es": "Desactivar servicio de telemetria DiagTrack", "en": "Disable DiagTrack telemetry service", "pt": "Desativar servico de telemetria DiagTrack" },
+      "descripcion": { "es": "Pone Connected User Experiences and Telemetry (DiagTrack) en 'Deshabilitado' (Start=4). Reversible.", "en": "Sets Connected User Experiences and Telemetry (DiagTrack) to 'Disabled' (Start=4). Reversible.", "pt": "Coloca Connected User Experiences and Telemetry (DiagTrack) em 'Desabilitado' (Start=4). Reversivel." },
+      "aplicar": [
+        { "hive": "HKLM", "ruta": "SYSTEM\\CurrentControlSet\\Services\\DiagTrack", "valor": "Start", "tipoDato": "DWORD", "dato": 4 }
+      ],
+      "revertir": [
+        { "hive": "HKLM", "ruta": "SYSTEM\\CurrentControlSet\\Services\\DiagTrack", "valor": "Start", "restaurarOriginal": true, "porDefecto": 2 }
+      ],
+      "verificar": [
+        { "hive": "HKLM", "ruta": "SYSTEM\\CurrentControlSet\\Services\\DiagTrack", "valor": "Start", "esperado": 4 }
+      ],
+      "referencia": "https://learn.microsoft.com/windows/privacy/configure-windows-diagnostic-data-in-your-organization"
+    },
+    {
+      "id": "privacy.lockscreenads",
+      "categoria": "privacidad",
+      "riesgo": "seguro",
+      "requiereElevacion": false,
+      "requiereReinicio": false,
+      "titulo": { "es": "Quitar anuncios y datos de la pantalla de bloqueo", "en": "Remove lock screen ads and fun facts", "pt": "Remover anuncios e fatos da tela de bloqueio" },
+      "descripcion": { "es": "Apaga los hechos curiosos, sugerencias y anuncios de Spotlight en la pantalla de bloqueo.", "en": "Turns off Spotlight fun facts, suggestions and ads on the lock screen.", "pt": "Desliga fatos curtosos, sugestoes e anuncios do Spotlight na tela de bloqueio." },
+      "aplicar": [
+        { "hive": "HKCU", "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "valor": "RotatingLockScreenOverlayEnabled", "tipoDato": "DWORD", "dato": 0 },
+        { "hive": "HKCU", "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "valor": "SubscribedContent-338387Enabled", "tipoDato": "DWORD", "dato": 0 }
+      ],
+      "revertir": [
+        { "hive": "HKCU", "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "valor": "RotatingLockScreenOverlayEnabled", "restaurarOriginal": true, "porDefecto": 1 },
+        { "hive": "HKCU", "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "valor": "SubscribedContent-338387Enabled", "restaurarOriginal": true, "porDefecto": 1 }
+      ],
+      "verificar": [
+        { "hive": "HKCU", "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "valor": "RotatingLockScreenOverlayEnabled", "esperado": 0 },
+        { "hive": "HKCU", "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "valor": "SubscribedContent-338387Enabled", "esperado": 0 }
+      ],
+      "referencia": "https://learn.microsoft.com/windows/configuration/manage-connections-from-windows-operating-system-components-to-microsoft-services"
+    },
+    {
+      "id": "privacy.startsuggestions",
+      "categoria": "privacidad",
+      "riesgo": "seguro",
+      "requiereElevacion": false,
+      "requiereReinicio": false,
+      "titulo": { "es": "Quitar sugerencias y apps promocionadas del inicio", "en": "Remove Start menu suggestions and promoted apps", "pt": "Remover sugestoes e apps promovidos do inicio" },
+      "descripcion": { "es": "Apaga apps sugeridas, consejos y contenido promocional en el menu Inicio.", "en": "Turns off suggested apps, tips and promotional content in the Start menu.", "pt": "Desliga apps sugeridos, dicas e conteudo promocional no menu Iniciar." },
+      "aplicar": [
+        { "hive": "HKCU", "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "valor": "SilentInstalledAppsEnabled", "tipoDato": "DWORD", "dato": 0 },
+        { "hive": "HKCU", "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "valor": "SystemPaneSuggestionsEnabled", "tipoDato": "DWORD", "dato": 0 },
+        { "hive": "HKCU", "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "valor": "SubscribedContent-338388Enabled", "tipoDato": "DWORD", "dato": 0 },
+        { "hive": "HKCU", "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "valor": "SubscribedContent-338393Enabled", "tipoDato": "DWORD", "dato": 0 }
+      ],
+      "revertir": [
+        { "hive": "HKCU", "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "valor": "SilentInstalledAppsEnabled", "restaurarOriginal": true, "porDefecto": 1 },
+        { "hive": "HKCU", "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "valor": "SystemPaneSuggestionsEnabled", "restaurarOriginal": true, "porDefecto": 1 },
+        { "hive": "HKCU", "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "valor": "SubscribedContent-338388Enabled", "restaurarOriginal": true, "porDefecto": 1 },
+        { "hive": "HKCU", "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "valor": "SubscribedContent-338393Enabled", "restaurarOriginal": true, "porDefecto": 1 }
+      ],
+      "verificar": [
+        { "hive": "HKCU", "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "valor": "SilentInstalledAppsEnabled", "esperado": 0 },
+        { "hive": "HKCU", "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "valor": "SystemPaneSuggestionsEnabled", "esperado": 0 }
+      ],
+      "referencia": "https://learn.microsoft.com/windows/configuration/manage-connections-from-windows-operating-system-components-to-microsoft-services"
+    },
+    {
+      "id": "privacy.tips",
+      "categoria": "privacidad",
+      "riesgo": "seguro",
+      "requiereElevacion": false,
+      "requiereReinicio": false,
+      "titulo": { "es": "Desactivar consejos y sugerencias de Windows", "en": "Disable Windows tips and suggestions", "pt": "Desativar dicas e sugestoes do Windows" },
+      "descripcion": { "es": "Apaga los avisos de bienvenida, consejos y sugerencias emergentes de Windows.", "en": "Turns off Windows welcome experiences, tips and suggestion popups.", "pt": "Desliga experiencias de boas-vindas, dicas e sugestoes do Windows." },
+      "aplicar": [
+        { "hive": "HKCU", "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "valor": "SoftLandingEnabled", "tipoDato": "DWORD", "dato": 0 }
+      ],
+      "revertir": [
+        { "hive": "HKCU", "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "valor": "SoftLandingEnabled", "restaurarOriginal": true, "porDefecto": 1 }
+      ],
+      "verificar": [
+        { "hive": "HKCU", "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "valor": "SoftLandingEnabled", "esperado": 0 }
+      ],
+      "referencia": "https://learn.microsoft.com/windows/configuration/manage-connections-from-windows-operating-system-components-to-microsoft-services"
+    },
+    {
+      "id": "privacy.copilot",
+      "categoria": "privacidad",
+      "riesgo": "moderado",
+      "requiereElevacion": false,
+      "requiereReinicio": false,
+      "titulo": { "es": "Desactivar Copilot", "en": "Disable Copilot", "pt": "Desativar Copilot" },
+      "descripcion": { "es": "Politica que quita Copilot de la barra de tareas y del sistema. Reversible.", "en": "Policy that removes Copilot from the taskbar and the system. Reversible.", "pt": "Politica que remove o Copilot da barra de tarefas e do sistema. Reversivel." },
+      "aplicar": [
+        { "hive": "HKCU", "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsCopilot", "valor": "TurnOffWindowsCopilot", "tipoDato": "DWORD", "dato": 1 }
+      ],
+      "revertir": [
+        { "hive": "HKCU", "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsCopilot", "valor": "TurnOffWindowsCopilot", "restaurarOriginal": true, "porDefecto": 0 }
+      ],
+      "verificar": [
+        { "hive": "HKCU", "ruta": "Software\\Policies\\Microsoft\\Windows\\WindowsCopilot", "valor": "TurnOffWindowsCopilot", "esperado": 1 }
+      ],
+      "referencia": "https://learn.microsoft.com/windows/client-management/mdm/policy-csp-windowsai"
+    },
+    {
+      "id": "privacy.recall",
+      "categoria": "privacidad",
+      "riesgo": "moderado",
+      "requiereElevacion": true,
+      "requiereReinicio": false,
+      "titulo": { "es": "Desactivar Recall (analisis de actividad con IA)", "en": "Disable Recall (AI activity analysis)", "pt": "Desativar Recall (analise de atividade com IA)" },
+      "descripcion": { "es": "Bloquea Recall / Copilot Vision guardado de actividad (Windows 11 24H2). Sin efecto en versiones sin Recall.", "en": "Blocks Recall / Copilot Vision activity saving (Windows 11 24H2). No effect on versions without Recall.", "pt": "Bloqueia o Recall / Copilot Vision (Windows 11 24H2). Sem efeito em versoes sem Recall." },
+      "aplicar": [
+        { "hive": "HKLM", "ruta": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI", "valor": "DisableAIDataAnalysis", "tipoDato": "DWORD", "dato": 1 }
+      ],
+      "revertir": [
+        { "hive": "HKLM", "ruta": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI", "valor": "DisableAIDataAnalysis", "restaurarOriginal": true, "porDefecto": 0 }
+      ],
+      "verificar": [
+        { "hive": "HKLM", "ruta": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI", "valor": "DisableAIDataAnalysis", "esperado": 1 }
+      ],
+      "referencia": "https://learn.microsoft.com/windows/client-management/mdm/policy-csp-windowsai"
+    },
+    {
+      "id": "privacy.edgepreload",
+      "categoria": "privacidad",
+      "riesgo": "seguro",
+      "requiereElevacion": true,
+      "requiereReinicio": false,
+      "titulo": { "es": "Desactivar arranque en segundo plano de Edge", "en": "Disable Edge startup boost and background mode", "pt": "Desativar inicio em segundo plano do Edge" },
+      "descripcion": { "es": "Apaga el 'Startup Boost' y los procesos en segundo plano de Edge (menos RAM/CPU al arrancar).", "en": "Turns off Edge 'Startup Boost' and background processes (less RAM/CPU at boot).", "pt": "Desliga o 'Startup Boost' e processos em segundo plano do Edge (menos RAM/CPU no boot)." },
+      "aplicar": [
+        { "hive": "HKLM", "ruta": "SOFTWARE\\Policies\\Microsoft\\Edge", "valor": "StartupBoostEnabled", "tipoDato": "DWORD", "dato": 0 },
+        { "hive": "HKLM", "ruta": "SOFTWARE\\Policies\\Microsoft\\Edge", "valor": "BackgroundModeEnabled", "tipoDato": "DWORD", "dato": 0 }
+      ],
+      "revertir": [
+        { "hive": "HKLM", "ruta": "SOFTWARE\\Policies\\Microsoft\\Edge", "valor": "StartupBoostEnabled", "restaurarOriginal": true, "porDefecto": 1 },
+        { "hive": "HKLM", "ruta": "SOFTWARE\\Policies\\Microsoft\\Edge", "valor": "BackgroundModeEnabled", "restaurarOriginal": true, "porDefecto": 1 }
+      ],
+      "verificar": [
+        { "hive": "HKLM", "ruta": "SOFTWARE\\Policies\\Microsoft\\Edge", "valor": "StartupBoostEnabled", "esperado": 0 },
+        { "hive": "HKLM", "ruta": "SOFTWARE\\Policies\\Microsoft\\Edge", "valor": "BackgroundModeEnabled", "esperado": 0 }
+      ],
+      "referencia": "https://learn.microsoft.com/deployedge/microsoft-edge-policies"
+    },
+    {
+      "id": "ui.taskbarlimpia",
+      "categoria": "interfaz",
+      "riesgo": "seguro",
+      "requiereElevacion": false,
+      "requiereReinicio": false,
+      "titulo": { "es": "Limpiar barra de tareas (Widgets, Chat, Vista de tareas)", "en": "Clean taskbar (Widgets, Chat, Task View)", "pt": "Limpar barra de tarefas (Widgets, Chat, Visao de tarefas)" },
+      "descripcion": { "es": "Quita los botones de Widgets, Chat y Vista de tareas de la barra. Reaparece al revertir.", "en": "Removes Widgets, Chat and Task View buttons from the taskbar. They return on revert.", "pt": "Remove os botoes Widgets, Chat e Visao de tarefas da barra. Voltam ao reverter." },
+      "aplicar": [
+        { "hive": "HKCU", "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "valor": "TaskbarDa", "tipoDato": "DWORD", "dato": 0 },
+        { "hive": "HKCU", "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "valor": "TaskbarMn", "tipoDato": "DWORD", "dato": 0 },
+        { "hive": "HKCU", "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "valor": "ShowTaskViewButton", "tipoDato": "DWORD", "dato": 0 }
+      ],
+      "revertir": [
+        { "hive": "HKCU", "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "valor": "TaskbarDa", "restaurarOriginal": true, "porDefecto": 1 },
+        { "hive": "HKCU", "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "valor": "TaskbarMn", "restaurarOriginal": true, "porDefecto": 1 },
+        { "hive": "HKCU", "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "valor": "ShowTaskViewButton", "restaurarOriginal": true, "porDefecto": 1 }
+      ],
+      "verificar": [
+        { "hive": "HKCU", "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "valor": "TaskbarDa", "esperado": 0 },
+        { "hive": "HKCU", "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "valor": "TaskbarMn", "esperado": 0 },
+        { "hive": "HKCU", "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "valor": "ShowTaskViewButton", "esperado": 0 }
+      ],
+      "referencia": "https://learn.microsoft.com/windows/configuration/configure-windows-11-taskbar"
+    },
+    {
+      "id": "ui.contextmenu",
+      "categoria": "interfaz",
+      "riesgo": "moderado",
+      "requiereElevacion": false,
+      "requiereReinicio": false,
+      "titulo": { "es": "Recuperar menu contextual clasico de Windows 10", "en": "Restore Windows 10 classic context menu", "pt": "Recuperar menu de contexto classico do Windows 10" },
+      "descripcion": { "es": "Vuelve al menu completo 'Mostrar mas opciones' de Win10 en Win11 (reinicia Explorer al aplicarlo).", "en": "Restores the full Win10 'Show more options' menu on Win11 (restarts Explorer when applied).", "pt": "Volta ao menu completo 'Mostrar mais opcoes' do Win10 no Win11 (reinicia o Explorer)." },
+      "aplicar": [
+        { "tipo": "comando", "comando": "reg", "argumentos": "add \"HKCU\\Software\\Classes\\CLSID\\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\\InprocServer32\" /f /ve", "esperadoExit": 0 },
+        { "tipo": "comando", "comando": "cmd", "argumentos": "/c taskkill /f /im explorer.exe & start explorer.exe", "esperadoExit": 0 }
+      ],
+      "revertir": [
+        { "tipo": "comando", "comando": "reg", "argumentos": "delete \"HKCU\\Software\\Classes\\CLSID\\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\" /f", "esperadoExit": 0 },
+        { "tipo": "comando", "comando": "cmd", "argumentos": "/c taskkill /f /im explorer.exe & start explorer.exe", "esperadoExit": 0 }
+      ],
+      "verificar": [
+        { "tipo": "comando", "comando": "reg", "argumentos": "query \"HKCU\\Software\\Classes\\CLSID\\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\\InprocServer32\"", "esperadoExit": 0 }
+      ],
+      "referencia": "https://learn.microsoft.com/windows/win32/shell/developers-guide"
+    },
+    {
+      "id": "ui.archivosvisibles",
+      "categoria": "interfaz",
+      "riesgo": "seguro",
+      "requiereElevacion": false,
+      "requiereReinicio": false,
+      "titulo": { "es": "Mostrar extensiones y archivos ocultos", "en": "Show file extensions and hidden files", "pt": "Mostrar extensoes e arquivos ocultos" },
+      "descripcion": { "es": "Muestra las extensiones de archivo (.txt, .exe...) y los archivos ocultos en el Explorer.", "en": "Shows file extensions (.txt, .exe...) and hidden files in Explorer.", "pt": "Mostra extensoes de arquivos (.txt, .exe...) e arquivos ocultos no Explorer." },
+      "aplicar": [
+        { "hive": "HKCU", "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "valor": "HideFileExt", "tipoDato": "DWORD", "dato": 0 },
+        { "hive": "HKCU", "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "valor": "Hidden", "tipoDato": "DWORD", "dato": 1 }
+      ],
+      "revertir": [
+        { "hive": "HKCU", "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "valor": "HideFileExt", "restaurarOriginal": true, "porDefecto": 1 },
+        { "hive": "HKCU", "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "valor": "Hidden", "restaurarOriginal": true, "porDefecto": 2 }
+      ],
+      "verificar": [
+        { "hive": "HKCU", "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "valor": "HideFileExt", "esperado": 0 },
+        { "hive": "HKCU", "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "valor": "Hidden", "esperado": 1 }
+      ],
+      "referencia": "https://support.microsoft.com/windows/view-hidden-files-and-folders-in-windows"
+    },
+    {
+      "id": "ui.numlock",
+      "categoria": "interfaz",
+      "riesgo": "seguro",
+      "requiereElevacion": false,
+      "requiereReinicio": true,
+      "titulo": { "es": "Bloq Num activado al arrancar", "en": "Num Lock on at boot", "pt": "Num Lock ativado no boot" },
+      "descripcion": { "es": "Hace que el teclado numerico arranque activado (requiere reinicio).", "en": "Makes the numeric keypad start enabled (restart required).", "pt": "Faz o teclado numerico iniciar ativado (requer reinicio)." },
+      "aplicar": [
+        { "hive": "HKCU", "ruta": "Control Panel\\Keyboard", "valor": "InitialKeyboardIndicators", "tipoDato": "SZ", "dato": "2" }
+      ],
+      "revertir": [
+        { "hive": "HKCU", "ruta": "Control Panel\\Keyboard", "valor": "InitialKeyboardIndicators", "restaurarOriginal": true, "porDefecto": "0" }
+      ],
+      "verificar": [
+        { "hive": "HKCU", "ruta": "Control Panel\\Keyboard", "valor": "InitialKeyboardIndicators", "esperado": "2" }
+      ],
+      "referencia": "https://learn.microsoft.com/troubleshoot/windows-client/performance/enable-numlock-at-boot"
+    },
+    {
+      "id": "perf.mouseprecision",
+      "categoria": "rendimiento",
+      "riesgo": "seguro",
+      "requiereElevacion": false,
+      "requiereReinicio": false,
+      "titulo": { "es": "Desactivar aceleracion del mouse", "en": "Disable mouse acceleration", "pt": "Desativar aceleracao do mouse" },
+      "descripcion": { "es": "Apaga 'Mejorar precision del puntero': 1:1 para juegos y trabajo fino. Reversible.", "en": "Turns off 'Enhance pointer precision': 1:1 for games and fine work. Reversible.", "pt": "Desliga 'Aumentar precisao do ponteiro': 1:1 para jogos e trabalho fino. Reversivel." },
+      "aplicar": [
+        { "hive": "HKCU", "ruta": "Control Panel\\Mouse", "valor": "MouseSpeed", "tipoDato": "SZ", "dato": "0" },
+        { "hive": "HKCU", "ruta": "Control Panel\\Mouse", "valor": "MouseThreshold1", "tipoDato": "SZ", "dato": "0" },
+        { "hive": "HKCU", "ruta": "Control Panel\\Mouse", "valor": "MouseThreshold2", "tipoDato": "SZ", "dato": "0" }
+      ],
+      "revertir": [
+        { "hive": "HKCU", "ruta": "Control Panel\\Mouse", "valor": "MouseSpeed", "restaurarOriginal": true, "porDefecto": "1" },
+        { "hive": "HKCU", "ruta": "Control Panel\\Mouse", "valor": "MouseThreshold1", "restaurarOriginal": true, "porDefecto": "6" },
+        { "hive": "HKCU", "ruta": "Control Panel\\Mouse", "valor": "MouseThreshold2", "restaurarOriginal": true, "porDefecto": "10" }
+      ],
+      "verificar": [
+        { "hive": "HKCU", "ruta": "Control Panel\\Mouse", "valor": "MouseSpeed", "esperado": "0" },
+        { "hive": "HKCU", "ruta": "Control Panel\\Mouse", "valor": "MouseThreshold2", "esperado": "0" }
+      ],
+      "referencia": "https://learn.microsoft.com/windows-hardware/design/device-experiences/mouse-and-keyboard-class-drivers"
+    },
+    {
+      "id": "perf.stickykeys",
+      "categoria": "rendimiento",
+      "riesgo": "seguro",
+      "requiereElevacion": false,
+      "requiereReinicio": false,
+      "titulo": { "es": "Desactivar ventana de Teclas especiales", "en": "Disable Sticky Keys prompt", "pt": "Desativar janela de Teclas de aderencia" },
+      "descripcion": { "es": "Ya no salta el aviso de Teclas especiales al pulsar Shift 5 veces (juegos). Reversible.", "en": "No more Sticky Keys prompt when pressing Shift 5 times (games). Reversible.", "pt": "Sem aviso de Teclas de aderencia ao apertar Shift 5 vezes (jogos). Reversivel." },
+      "aplicar": [
+        { "hive": "HKCU", "ruta": "Control Panel\\Accessibility\\StickyKeys", "valor": "Flags", "tipoDato": "SZ", "dato": "506" }
+      ],
+      "revertir": [
+        { "hive": "HKCU", "ruta": "Control Panel\\Accessibility\\StickyKeys", "valor": "Flags", "restaurarOriginal": true, "porDefecto": "510" }
+      ],
+      "verificar": [
+        { "hive": "HKCU", "ruta": "Control Panel\\Accessibility\\StickyKeys", "valor": "Flags", "esperado": "506" }
+      ],
+      "referencia": "https://support.microsoft.com/windows/use-sticky-keys-and-toggle-keys"
+    },
+    {
+      "id": "perf.aeroshake",
+      "categoria": "rendimiento",
+      "riesgo": "seguro",
+      "requiereElevacion": false,
+      "requiereReinicio": false,
+      "titulo": { "es": "Desactivar Aero Shake (minimizar agitando)", "en": "Disable Aero Shake (shake-to-minimize)", "pt": "Desativar Aero Shake (minimizar sacudindo)" },
+      "descripcion": { "es": "Agitar una ventana ya no minimiza las demas (evita minimizados accidentales). Reversible.", "en": "Shaking a window no longer minimizes the others (avoids accidental minimizations). Reversible.", "pt": "Sacudir uma janela nao minimiza as outras (evita minimizacoes acidentais). Reversivel." },
+      "aplicar": [
+        { "hive": "HKCU", "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "valor": "DisallowShaking", "tipoDato": "DWORD", "dato": 1 }
+      ],
+      "revertir": [
+        { "hive": "HKCU", "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "valor": "DisallowShaking", "restaurarOriginal": true, "porDefecto": 0 }
+      ],
+      "verificar": [
+        { "hive": "HKCU", "ruta": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "valor": "DisallowShaking", "esperado": 1 }
+      ],
+      "referencia": "https://learn.microsoft.com/windows/win32/shell/developers-guide"
+    },
+    {
+      "id": "perf.fullscreenopt",
+      "categoria": "rendimiento",
+      "riesgo": "seguro",
+      "requiereElevacion": false,
+      "requiereReinicio": false,
+      "titulo": { "es": "Optimizacion de pantalla completa: modo clasico", "en": "Fullscreen optimizations: classic mode", "pt": "Otimizacao de tela cheia: modo classico" },
+      "descripcion": { "es": "Pide el modo exclusivo de pantalla completa a los juegos (menos latencia en equipos modestos). Reversible.", "en": "Asks games for exclusive fullscreen mode (less latency on modest PCs). Reversible.", "pt": "Pede modo exclusivo de tela cheia aos jogos (menos latencia em PCs modestos). Reversivel." },
+      "aplicar": [
+        { "hive": "HKCU", "ruta": "System\\GameConfigStore", "valor": "GameDVR_FSEBehaviorMode", "tipoDato": "DWORD", "dato": 2 }
+      ],
+      "revertir": [
+        { "hive": "HKCU", "ruta": "System\\GameConfigStore", "valor": "GameDVR_FSEBehaviorMode", "restaurarOriginal": true, "porDefecto": 0 }
+      ],
+      "verificar": [
+        { "hive": "HKCU", "ruta": "System\\GameConfigStore", "valor": "GameDVR_FSEBehaviorMode", "esperado": 2 }
+      ],
+      "referencia": "https://learn.microsoft.com/windows/uwp/gaming/game-dvr"
+    },
+    {
+      "id": "perf.mediaprioridad",
+      "categoria": "rendimiento",
+      "riesgo": "moderado",
+      "requiereElevacion": true,
+      "requiereReinicio": false,
+      "titulo": { "es": "Quitar limitacion de red multimedia (juegos/streaming)", "en": "Remove multimedia network throttling (games/streaming)", "pt": "Remover limitacao de rede multimidia (jogos/streaming)" },
+      "descripcion": { "es": "Quita el limite de red de Windows mientras reproduces multimedia y prioriza juegos (SystemProfile). Reversible.", "en": "Removes Windows network throttling while playing media and prioritizes games (SystemProfile). Reversible.", "pt": "Remove o limite de rede do Windows ao reproduzir midia e prioriza jogos (SystemProfile). Reversivel." },
+      "aplicar": [
+        { "hive": "HKLM", "ruta": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile", "valor": "NetworkThrottlingIndex", "tipoDato": "DWORD", "dato": 4294967295 },
+        { "hive": "HKLM", "ruta": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile", "valor": "SystemResponsiveness", "tipoDato": "DWORD", "dato": 10 }
+      ],
+      "revertir": [
+        { "hive": "HKLM", "ruta": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile", "valor": "NetworkThrottlingIndex", "restaurarOriginal": true, "porDefecto": 10 },
+        { "hive": "HKLM", "ruta": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile", "valor": "SystemResponsiveness", "restaurarOriginal": true, "porDefecto": 20 }
+      ],
+      "verificar": [
+        { "hive": "HKLM", "ruta": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile", "valor": "NetworkThrottlingIndex", "esperado": 4294967295 },
+        { "hive": "HKLM", "ruta": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile", "valor": "SystemResponsiveness", "esperado": 10 }
+      ],
+      "referencia": "https://learn.microsoft.com/windows/win32/procthread/multimedia-class-rescheduler-service"
+    },
+    {
+      "id": "net.deliveryopt",
+      "categoria": "red",
+      "riesgo": "moderado",
+      "requiereElevacion": true,
+      "requiereReinicio": false,
+      "titulo": { "es": "Delivery Optimization: solo red local", "en": "Delivery Optimization: LAN only", "pt": "Delivery Optimization: apenas rede local" },
+      "descripcion": { "es": "Windows ya no sube actualizaciones a internet (P2P); solo comparte con PCs de tu red. Ahorra subida. Reversible.", "en": "Windows no longer uploads updates to the internet (P2P); it only shares with PCs on your LAN. Saves upload. Reversible.", "pt": "O Windows nao envia atualizacoes para a internet (P2P); compartilha apenas com PCs da rede. Reversivel." },
+      "aplicar": [
+        { "hive": "HKLM", "ruta": "SOFTWARE\\Policies\\Microsoft\\Windows\\DeliveryOptimization", "valor": "DODownloadMode", "tipoDato": "DWORD", "dato": 1 }
+      ],
+      "revertir": [
+        { "hive": "HKLM", "ruta": "SOFTWARE\\Policies\\Microsoft\\Windows\\DeliveryOptimization", "valor": "DODownloadMode", "restaurarOriginal": true, "porDefecto": 3 }
+      ],
+      "verificar": [
+        { "hive": "HKLM", "ruta": "SOFTWARE\\Policies\\Microsoft\\Windows\\DeliveryOptimization", "valor": "DODownloadMode", "esperado": 1 }
+      ],
+      "referencia": "https://learn.microsoft.com/windows/deployment/do/waas-delivery-optimization-reference"
+    },
+    {
+      "id": "power.faststartup",
+      "categoria": "sistema",
+      "riesgo": "moderado",
+      "requiereElevacion": true,
+      "requiereReinicio": false,
+      "titulo": { "es": "Desactivar inicio rapido", "en": "Disable fast startup", "pt": "Desativar inicio rapido" },
+      "descripcion": { "es": "Soluciona apagados raros, dual boot con Linux y drivers que no se recargan (cuesta unos segundos al arrancar). Reversible.", "en": "Fixes odd shutdowns, Linux dual boot and drivers not reloading (costs a few seconds at boot). Reversible.", "pt": "Corrige desligamentos estranhos, dual boot com Linux e drivers (custa segundos no boot). Reversivel." },
+      "aplicar": [
+        { "hive": "HKLM", "ruta": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Power", "valor": "HiberbootEnabled", "tipoDato": "DWORD", "dato": 0 }
+      ],
+      "revertir": [
+        { "hive": "HKLM", "ruta": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Power", "valor": "HiberbootEnabled", "restaurarOriginal": true, "porDefecto": 1 }
+      ],
+      "verificar": [
+        { "hive": "HKLM", "ruta": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Power", "valor": "HiberbootEnabled", "esperado": 0 }
+      ],
+      "referencia": "https://learn.microsoft.com/windows-hardware/drivers/kernel/distinguishing-fast-startup-from-wake-from-hibernation"
+    }
+  ]
+}

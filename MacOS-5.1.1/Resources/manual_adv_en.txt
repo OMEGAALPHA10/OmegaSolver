@@ -1,0 +1,142 @@
+H|How the app is built
+P|OmegaSolver V5 is a C# desktop app on .NET 10 and WPF, published as a self-contained single executable. It does not need the runtime installed: everything travels inside the .exe, which is signed before release.
+I|Modules|Each feature lives in a folder: Core for base services, Features for windows of the main app, Modules for store, downloads, extensions, manual and sharing.
+I|Embedded views|XAML files are embedded as resources and loaded at runtime by ViewLoader, which replaces placeholders and applies the active palette.
+I|Language|Loc loads strings.json and strings_v5.json, picks the section for the active language and formats texts with arguments.
+I|Persistence|Settings are saved as JSON in the app data folder; action journals and reports live in separate subfolders.
+Q|To audit behavior do not unpack the executable: use the console modes documented further down.
+
+H|System and performance
+P|Repairs rely on native Windows tools. Understanding what each button runs lets you interpret the results and decide the next step.
+I|SFC /Scannow|Verifies every protected file against its WinSxS copy. If corruption is found, it repairs it from the component store.
+I|DISM /Online /Cleanup-Image /RestoreHealth|Repairs the Windows image using Windows Update as the healthy source. Needs a connection if the local store is damaged.
+I|CHKDSK|Checks NTFS integrity: master file table, indexes and metadata. With /f it fixes logical errors; /r scans for bad sectors and can take hours.
+I|Defrag /O|Optimizes the disk: on HDD it reorders clusters and compacts the MFT; on SSD it runs TRIM. The app blocks classic defrag on SSD.
+I|powercfg /setactive|Switches the power plan. The high performance GUID is 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c; it increases power draw on laptops.
+Q|The right order is DISM before SFC when the image is damaged: SFC uses that image as its repair source.
+
+H|Network, DNS and QoS
+P|Connection problems are usually fixed at the configuration layer. These are the operations and their real effect.
+I|ipconfig /flushdns|Clears the resolver cache. The cache does not tell stale records apart, so it is cleared entirely.
+I|netsh winsock reset|Resets Winsock and the TCP/IP stack. Requires a reboot and may affect installed VPNs or proxies.
+I|QoS NonBestEffortLimit|Hides the 20 percent of bandwidth reserved by the packet scheduler. Written to HKLM\SOFTWARE\Policies\Microsoft\Windows\Psched.
+I|Diagnostics|Checks adapter, address, gateway and DNS resolution to separate local faults from provider faults.
+Q|A Winsock reset leaves third-party firewall rules intact, but may require reconfiguring the VPN. Note it before running.
+
+H|Sharing files with SMB and Robocopy
+P|Robocopy is the native Windows copy tool. The app uses it to send and receive folders between machines on the same network, with retries, multithreading and fine control over what is copied.
+I|UNC path|The destination is written \\IP\Share. Requires SMB enabled and port 445 reachable on the remote machine.
+I|/MT:16|Copies with 16 threads. Speeds up many small files; on slow HDDs it can reduce throughput.
+I|/XD and /XF|Exclude folders and file types. Accept commas and wildcards, for example temp,bin,obj or *.tmp,*.bak.
+I|/MINAGE and /MAXAGE|Limit the copy by age. /MINAGE:7 includes files seven days old or more.
+I|/LOG+|Appends the log to %TEMP%\OmegaRobo.log without overwriting previous runs.
+I|Exit codes|They are a bitmask: 1 copied, 2 extras, 4 mismatched, 8 failed, 16 fatal error. The app warns when the result is 8 or higher.
+Q|If the destination asks for credentials, create the session with net use \\IP\Share before copying. The app removes it when done.
+
+H|FTP
+P|FTP covers destinations that do not speak SMB, such as Android apps, TVs or consoles. The implementation uses WebClient and uploads files one by one.
+I|Destination format|ftp://IP:Port/Path. The standard port is 21; many mobile servers use 2121 or 2221.
+I|Anonymous mode|If the server allows it, user anonymous and empty password. The app tries it when no credentials are given.
+I|Recursive upload|Walks the local folder and mirrors the structure on the server, reporting OK or failure per file.
+I|Limitation|This version only sends. To receive files use SMB or the server own download.
+Q|FTP travels unencrypted. Use it only on trusted networks; for the Internet prefer SFTP or HTTPS.
+
+H|Deep maintenance
+P|Advanced cleanup touches caches Windows uses internally. Before running it, the app stops the involved services and restarts them afterwards.
+I|SoftwareDistribution|Windows Update cache. Deleting it forces Windows to re-download updates; do it after update errors.
+I|DeliveryOptimization|Peer-to-peer delivery cache. Can take several GB on large networks.
+I|FontCache|Font cache. If corrupted, some letters render badly; cleaning it fixes that.
+I|EventLogs|Old event logs. Cleanup keeps recent ones so diagnostics are not lost.
+I|DISM /StartComponentCleanup /ResetBase|Compacts WinSxS and removes previous component versions. Afterwards you cannot uninstall already applied updates.
+Q|Do not run ResetBase if you plan to roll back a specific update: it deletes the copy that would be used to uninstall it.
+
+H|System tools
+P|Technical utilities for cases outside the automatic repair.
+I|Restore point|Checkpoint-Computer creates a point through VSS. Requires System Protection enabled on the system disk.
+I|Startup programs|Reads Win32_StartupCommand plus the Run keys of HKCU and HKLM and the Startup folder.
+I|Installed updates|Reads Win32_QuickFixEngineering and sorts by install date.
+I|Locked files|Combines takeown, icacls and Remove-Item -Force to delete a held file. Irreversible: do not use it on system files.
+I|Outdated drivers|Enumerates drivers with pnputil and cleans components with DISM. Create a restore point first.
+Q|Before deleting a locked file, check which process holds it with handle or Resource Monitor. If it belongs to the system, leave it alone.
+
+H|Store and Winget
+P|The store uses Winget as its engine. The curated catalog loads into memory; live mode queries the public index.
+I|Catalog|Curated list with exact identifiers, category, publisher and open commands. Filters without network.
+I|Winget Live|Downloads the winget-pkgs index and caches it for 24 hours in the app data folder. Falls back to winget search on failure.
+I|Install|winget install --id ID --exact --silent. Silent mode avoids interactive windows; some installers still ask for a click.
+I|Open|Start-Process with the command registered for each app.
+I|Uninstall|winget uninstall --id ID --exact --silent. Does not delete user data unless the app does so itself.
+Q|Winget requires Windows 10 1809 or newer and an updated App Installer. If the command is missing, update it from the Microsoft Store.
+
+H|Operating system downloads
+P|The Download OS section is a download selector, not a host. Each card opens the author page; the app never downloads or runs the file for you.
+I|Official sources|Microsoft publishes Windows 11 and Windows 10 images; Ubuntu publishes its LTS. Links point to official domains.
+I|Show OS 3.2 PRO|Community build by SFDX Show. Ships tweaks and preinstalled programs and is not signed by Microsoft.
+I|USB media|Rufus writes the ISO and lets you choose the partition scheme; Ventoy keeps several systems on one USB drive.
+I|Verification|Compare the size and, if the author publishes a hash, check it with Get-FileHash before installing.
+I|Copy link|Copies the URL to the clipboard to move it to another PC.
+Q|An unofficial build may include unwanted software. If you use it, do so in a virtual machine or on a test machine with a backup.
+
+H|Extensions
+P|Extensions is the planned entry point for future content. The window already exists and shows the roadmap, but it does not install anything yet.
+I|Planned model|Packs that add tools, views or themes without modifying the app core.
+I|Palettes|New themes that will join the Settings selector.
+I|Documentation|Expanded guides and manuals specific to each module.
+I|Status|Each card states whether it is in design, testing or available.
+Q|The section does not affect performance or executable size while no packs are active.
+
+H|Visual engine and themes
+P|Themes are dictionaries of 32 keys applied as dynamic resources. Switching themes does not restart the app: brushes update in every open window.
+I|Keys|WindowBg, PanelBg, CardBg, InputBg, MainText, SecondaryText, MutedText, Accent, Border, BorderHover, ButtonHover, CleanBg and variants.
+I|Included themes|More than a dozen palettes, including OMEGASOLVER with gradients and special fonts, plus Simple light and Simple dark.
+I|Per-window prefixes|Each window uses a resource prefix (SF, AS, OS, EX, Manual) to avoid mixing brushes.
+I|Low mode|Disables DropShadowEffect and reduces borders for modest machines. Saved in settings.
+Q|When creating a sub-palette or new theme, verify all 32 keys: a missing key leaves controls without color.
+
+H|Localization
+P|Every visible text comes from string files. The manual changes language too: each level and language combination has its own file.
+I|strings.json and strings_v5.json|Merged on load. New keys live in the V5 file so the original stays untouched.
+I|Languages|Español, English and Português, with independent sections per language.
+I|Manual|manual_bas_es, manual_adv_es and equivalents in en and pt. Embedded as executable resources.
+I|Format|Each line starts with H, P, I or Q and separates fields with vertical bars.
+Q|If you add a string, replicate the key in all three languages: a missing key shows the raw identifier.
+
+H|Reversibility and journal
+P|Every action with a persistent effect is recorded in a journal that allows undoing or auditing it.
+I|Action journal|File with date, task type, registry changes, affected files and result.
+I|Reversible state|reversible-state.json stores previous power, QoS and service values in the app data folder.
+I|Revert|The revert window reads the journal and restores the recorded values one by one.
+I|Limits|It does not revert file deletions or changes made by other applications.
+Q|Restoring a system point is more powerful than reverting the journal. Use the journal for single changes and the point for major disasters.
+
+H|Diagnostics and console modes
+P|The executable includes console modes to verify the installation without opening the UI. They are useful for support and headless machines.
+I|--selftest|Checks storage, space, restore points, scheduler, processes, journal, cleanup and hash. Writes a report and returns 0 if all pass.
+I|--uicheck|Opens and closes every window to detect view or style loading failures.
+I|--datacheck|Verifies string counts per language, themes and sub-palettes, and generated brushes.
+I|--clean-safe and --restore-point|Run a safe cleanup or create a restore point from the command line.
+Q|Results are also written to the app log. Attach that file when requesting support.
+
+H|Exit codes and errors
+P|The app translates external tool codes so you know whether a task ended well.
+I|Robocopy|0 to 7 mean success with different nuances; 8 or more mean failures. 16 is a fatal error.
+I|Winget|0 success; negative or other values indicate install or network errors, and the message usually names the package.
+I|Processes|ProcessRunner returns code, output and error. The app logs all three.
+I|Console|0 success, 1 fatal error, 2 unknown argument.
+Q|If a code means nothing to you, look for the full output in the log: it almost always includes the exact failing line.
+
+H|Performance, disks and limits
+P|The app detects the disk type so it does not damage it, and adjusts work to the free space.
+I|SSD detection|Get-PhysicalDisk and StorageProbe identify disk, bus and solid state. Classic defrag is blocked on SSD.
+I|TRIM|On SSD, optimization uses TRIM instead of reordering blocks. That is correct and does not shorten its life.
+I|Free space|Before cleaning it measures how much can be freed. Downloads and the store warn when space is low.
+I|Timings|SFC and DISM can take 10 to 60 minutes depending on the disk. Progress is shown in the log.
+Q|On a very slow HDD, avoid running cleanup, analysis and store at the same time: they compete for the same disk.
+
+H|Signing, distribution and best practices
+P|The executable is signed with the author certificate before release, and the version is documented in the project notes.
+I|Signing|Applied with signtool and the author certificate; never from an uncontrolled automated pipeline.
+I|Version|Stays stable until there are incompatible changes; the number appears in the UI and in Settings.
+I|Distribution|Published on the official project page and the repository. Avoid third-party copies.
+I|Before publishing|Test new windows, language switching, themes and a cleanup on a test machine.
+Q|Never run an unsigned build downloaded from an unknown site, even if it is called OmegaSolver.

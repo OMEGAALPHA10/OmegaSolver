@@ -1,0 +1,139 @@
+H|Before you start
+P|OmegaSolver is a maintenance app for Windows 10 and 11. It brings together system repair, junk cleanup, device diagnostics and utilities that would normally require several different programs.
+P|The app does not install anything: it runs directly and asks for administrator rights because many tasks (repairing system files, resetting the network, deleting protected caches) need them. If you dismiss the Windows prompt, repair tasks may fail silently.
+I|Requirements|Windows 10 or 11 64-bit, enough free space and an Internet connection only for the store, updates and downloads.
+I|Safety first|Every important action leaves a log entry and, when possible, a restore point. If something goes wrong you can undo it from "Revert changes".
+I|Where data lives|Settings, reports and journals are stored on your PC, inside the app data folder. Nothing is sent to our own servers.
+Q|Before a large repair, create a restore point from Security and control. It is the fastest and most reliable safety net.
+
+H|The main window
+P|The window is split into three areas: a left sidebar with every feature, a central area with work cards, and a top strip with status and the activity log.
+I|Sidebar|Groups the sections: App Store, Quick tools, Share files, Download OS, Analyze PC, Manual, Extensions, Revert changes, Check for updates and Settings.
+I|Top bar|Shows the device name, Windows and PowerShell versions, the active language and the update button.
+I|Activity log|Every task writes what it did and how long it took. Use it to tell whether something failed or is still pending.
+I|Advanced mode|Sidebar switch that replaces the simple layout with technical information and extra tools.
+Q|If text looks too small, raise the Windows display scaling (Settings, Display, Scale). OmegaSolver respects it.
+
+H|Repair my PC
+P|This section fixes the most common problems without typing commands. Each button explains in one line what it does and how long it may take.
+I|Repair Windows|Runs SFC, the system file checker. It compares every protected file with its official copy and repairs damaged ones. May take 10 to 30 minutes.
+I|Recover system|Runs DISM to repair the internal Windows image. Use it when SFC finds errors it cannot fix.
+I|Check disk|Scans the selected disk for logical errors. Sometimes asks for a reboot to finish the check.
+I|Order disk|Defragments a hard drive so files read faster. Only allowed on mechanical disks; on an SSD it is blocked on purpose.
+I|Performance mode|Switches the power plan to high performance. Faster, but it drains battery, so avoid it on unplugged laptops.
+I|Repair everything|Chains cleanup, DNS cache, SFC and DISM in one flow. The easy option when you do not know where to start.
+Q|Always start with "Repair Windows". If it finishes clean you do not need "Recover system"; if it reports errors it cannot fix, then you do.
+
+H|Cleanup
+P|Cleanup removes files that Windows and browsers pile up over time. Before deleting, OmegaSolver measures how much space can be freed and shows the result in a report.
+I|Delete temporary files|Removes temporary files from the system and programs. The safest cleanup and safe to repeat.
+I|Full cleanup|Sweeps Windows Update, font, media player and browser caches. Frees more space but takes longer and stops services temporarily.
+I|Delete history|Removes old system logs that no longer help.
+I|Empty recycle bin|Empties the recycle bin on every drive.
+I|One-click cleanup|Does the essentials in one step: temp files, prefetch, DNS cache, browser caches and recycle bin.
+I|Cleanup report|Afterwards it shows how many files were removed, how much space was freed and what was skipped because it was in use.
+Q|Close browsers before a full cleanup. If they are open, their caches stay locked and part of the space will not be freed.
+
+H|Fix Internet
+P|When a page will not load, a game cannot connect or the network feels slow, there is usually a simple cause: a corrupt DNS cache, a misconfigured network stack or reserved bandwidth. These tools target those causes.
+I|Flush DNS cache|Clears the domain name memory. Useful after changing DNS servers or when a page keeps showing stale data.
+I|Restart network|Resets the TCP/IP stack and Winsock to their original state. The deepest repair and almost always needs a reboot.
+I|Speed up network|Frees the bandwidth Windows reserves for QoS by default, giving programs more headroom.
+I|Quick diagnostics|Reports whether there is a connection, the gateway address and whether DNS answers, ruling out provider faults.
+Q|Try in this order: DNS cache, speed up network and, only if nothing works, restart network. The network reset is the one that interrupts the connection the most.
+
+H|Security and control
+P|This section gives you control over changes. Everything OmegaSolver modifies on the system is recorded so it can be undone.
+I|Restore point|Creates a system rescue point. If a repair or tweak makes things worse, you can go back with the Windows tool.
+I|Startup programs|Lists everything that opens when Windows starts. Disable what you do not use to speed up boot.
+I|Revert changes|Opens the history of reversible actions: power plan, QoS, services and other modifications. Pick one and restore it.
+I|Action journal|Every repair, cleanup or tweak generates a file with date, result and technical details.
+Q|Disabling a startup program does not uninstall it: it only stops it from launching on its own. You can re-enable it anytime.
+
+H|Quick tools
+P|A set of small utilities that solve specific cases without running the full repair. It is meant for users who already know what they want to fix.
+I|Utilities window|Groups shortcuts and commands by category, with a short explanation for each.
+I|Device information|Summary of processor, memory, storage and overall status.
+I|Built-in manual|Every utility section links to the manual so you never have to guess what a command does.
+Q|If you are unsure what to pick, go back to "Repair my PC"; quick tools are for specific cases.
+
+H|Share files
+P|Send files between your PC and another computer or phone on the same network, without cables or cloud services. There are two methods: SMB with Robocopy for Windows and FTP for devices that do not speak SMB.
+I|Show my addresses|Displays the local IP the other device needs to connect.
+I|Robocopy (SMB)|Copies folders to or from another Windows PC with retries and error control. You can exclude folders, file types and recent files.
+I|FTP|Uploads files to an FTP server, for example an Android app or a TV. This version only sends, it does not download.
+I|Credentials|If the remote folder asks for a user and password, enter them before starting; they are only used during the transfer.
+Q|Both devices must be on the same network and the destination firewall must allow file sharing. If the folder does not appear, check that first.
+
+H|Analyze PC
+P|Before cleaning or repairing it helps to know how the machine is doing. The analysis measures disk health, memory, battery and the amount of unnecessary files.
+I|General diagnostics|Checks free space, disk health and memory usage, and summarizes the result with a traffic light.
+I|Junk level|Calculates how many temp and cache files exist and what percentage of the disk they take.
+I|Recommendations|Based on the result, suggests which action to run first without forcing you to do it.
+Q|Run the analysis from time to time: you will see whether cleanup actually helps and whether the disk is starting to fill up.
+
+H|App Store
+P|Install programs without hunting for installers on the web. The store ships a curated catalog and, if you enable Winget Live, searches the entire official Microsoft repository.
+I|Local catalog|Hand-picked apps organized by category: browsers, utilities, development, multimedia, communication, gaming and system.
+I|Search|Filters by name, publisher or identifier as you type, without Internet.
+I|Winget Live|Queries the global Winget catalog in real time. Use it to find programs missing from the curated list.
+I|Get, Open, Uninstall|Installs the app silently, opens it if already installed or removes it from the PC.
+Q|Installing from the store uses the official Winget manager, so later updates can also be done with Winget or with the program itself.
+
+H|Download operating systems
+P|This section collects official and trusted links to download operating systems and installation tools. It does not host files: it opens the developer page so you always download from the original source.
+I|Windows 11 and Windows 10|Official Microsoft links to download the ISO image or create installation media.
+I|Ubuntu 24.04 LTS|Stable, free Linux distribution, useful for old machines or for learning.
+I|Show OS 3.2 PRO|Unofficial Windows build by the SFDX Show community. It ships with tweaks and extra programs; read its notes before using it.
+I|Rufus and Ventoy|Tools to write the image to a USB drive safely and boot from it.
+I|Copy link|Copies the address to the clipboard so you can use it on another PC or save it.
+Q|Unofficial builds such as Show OS include changes not backed by Microsoft. Use them only on test machines and with a backup made.
+
+H|Extensions
+P|The Extensions section is ready to grow. It will host add-ons added to OmegaSolver in the future: tool packs, expanded documentation, color palettes and new utilities.
+I|Coming soon|For now it only shows the roadmap and a preview of the card format.
+I|Tool packs|Sets of features that will be enabled from the app itself.
+I|Palettes and appearance|New themes and visual variants that will join the theme selector.
+Q|The section stays visible so you know where the app is heading. When content is available it will appear here without reinstalling.
+
+H|Themes and appearance
+P|OmegaSolver includes several color themes and two simple modes for people who prefer the classic look. You switch them in Settings and they apply instantly across all windows.
+I|Color themes|More than a dozen styles, from dark with neon accents to soft palettes. Includes the OMEGASOLVER theme with interchangeable sub-palettes.
+I|Simple light|Clean theme with a white background and blue accents. Ideal for offices and bright screens.
+I|Simple dark|Sober theme with a near-black background and blue accents. Easy on the eyes at night.
+I|Low mode|Reduces shadows and effects for slow machines. The app responds better on modest PCs.
+I|Advanced mode|Changes the main window layout to a technical three-column view.
+Q|If a theme looks wrong after switching, go back to "Simple dark" or "Simple light": they are the reference themes and always render correctly.
+
+H|Settings
+P|The Settings window gathers language, theme, safety behavior, automatic cleanup and custom buttons.
+I|Language|Español, English and Português. Changes the app texts instantly, including this manual.
+I|Theme and appearance|Theme and sub-palette selector. Changes are saved and applied the next time you open the window.
+I|Behavior|Choose whether the app asks for confirmation before risky actions, creates restore points and saves cleanup reports.
+I|Auto cleanup|Schedule a cleanup every N days or at a fixed time, and choose whether it runs at Windows startup.
+I|Profile and paths|Configure the machine profile and the working folders used by the tools.
+I|Custom buttons|Add shortcuts with a name, path and arguments, and reorder them as you like.
+I|Advanced panel|Technical options only shown when advanced mode is on.
+Q|Safety settings are on by default. Turning them off makes tasks faster but removes the safety net: do it only if you understand the trade-off.
+
+H|Updates
+P|OmegaSolver checks for a new version at startup. You can also check manually from the top bar.
+I|Automatic check|Queries published versions and compares with the installed one. If there is a new one, offers to open the download page.
+I|Manual check|The top bar button repeats the query at any time and shows the status: up to date, update available, offline or error.
+I|Visible version|The current version appears in the top corner and in Settings, so you always know what you are running.
+Q|Updates are downloaded from the project official page. Do not install copies of unknown origin even if they claim to be OmegaSolver.
+
+H|Privacy and best practices
+P|OmegaSolver runs on your machine and does not collect personal data or send it to its own servers. The only requests it makes are the minimum needed to check updates and search the store.
+I|No accounts|No registration or passwords are needed to use the app.
+I|No telemetry|No usage statistics or device identifiers are sent.
+I|Local data|Reports, journals and settings stay on your PC.
+I|Backups|Before big changes, back up important files and create a restore point.
+Q|If you are going to format or reinstall Windows, save your files and note your program keys first. OmegaSolver cannot recover deleted data.
+
+H|FAQ
+I|Why does it ask for administrator?|Repairing the system, resetting the network or clearing protected caches needs elevated rights.
+I|Can I use it on someone else PC?|Yes, as long as you have the owner permission. Being portable, it leaves no permanent installation.
+I|Does it delete my personal files?|No. Cleanup only touches temp files, caches and the recycle bin. Never documents, photos or save games.
+I|Does it work offline?|Repair and cleanup do. The store, updates and downloads need a connection.
+I|What if a task fails?|Open the activity log, copy the message and check the action journal. It almost always names the cause.

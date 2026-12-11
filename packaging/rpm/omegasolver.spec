@@ -1,15 +1,15 @@
 Name:           omega-solver
-Version:        5.1.0
+Version:        5.1.1
 Release:        1%{?dist}
 Summary:        Suite de diagnostico, mantenimiento y optimizacion OmegaSolver
 License:        GPL-3.0-or-later
-URL:            https://github.com/OMEGAALPHA10/OmegaSolver-HQ
+URL:            https://github.com/OMEGAALPHA10/OmegaSolver
 Source0:        %{name}-%{version}-linux-x64.tar.gz
 BuildArch:      x86_64
 Requires:       libicu, openssl
 %description
 Suite modular de diagnostico de hardware, limpieza, tweaks de privacidad
-y rendimiento. Version 5.1.0 (multiplataforma).
+y rendimiento. Version 5.1.1 (multiplataforma).
 %prep
 %setup -q
 %install
@@ -21,5 +21,5 @@ install -m 644 packaging/linux/omega-solver.desktop %{buildroot}%{_datadir}/appl
 %{_bindir}/omegasolver
 %{_datadir}/applications/omega-solver.desktop
 %changelog
-* Fri Dec 11 2026 OMEGA_ALPHA <omegasolver@users.noreply.github.com> - 5.1.0-1
-- Primera version empaquetada (5.1.0 unificada multiplataforma)
+* Fri Dec 11 2026 OMEGA_ALPHA <omegasolver@users.noreply.github.com> - 5.1.1-1
+- Primera version empaquetada (5.1.1 unificada multiplataforma)

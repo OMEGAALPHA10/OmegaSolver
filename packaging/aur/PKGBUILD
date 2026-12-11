@@ -1,13 +1,13 @@
 # Maintainer: OMEGA_ALPHA <omegasolver@users.noreply.github.com>
 pkgname=omega-solver-bin
-pkgver=5.1.0
+pkgver=5.1.1
 pkgrel=1
 pkgdesc="Suite de diagnostico, mantenimiento y optimizacion OmegaSolver (binario)"
 arch=('x86_64')
-url="https://github.com/OMEGAALPHA10/OmegaSolver-HQ"
+url="https://github.com/OMEGAALPHA10/OmegaSolver"
 license=('GPL3')
 depends=('glibc' 'openssl' 'icu')
-source=("omegasolver-$pkgver.tar.gz::https://github.com/OMEGAALPHA10/OmegaSolver-HQ/releases/download/v$pkgver/omega-solver-$pkgver-linux-x64.tar.gz")
+source=("omegasolver-$pkgver.tar.gz::https://github.com/OMEGAALPHA10/OmegaSolver/releases/download/v$pkgver/omega-solver-$pkgver-linux-x64.tar.gz")
 sha256sums=('PONER_SHA256_DEL_RELEASE')
 package() {
   install -Dm755 "${srcdir}/OmegaSolverLinux" "${pkgdir}/usr/bin/omegasolver"

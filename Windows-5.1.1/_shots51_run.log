@@ -1,0 +1,35 @@
+﻿**********************
+Inicio de la transcripción de Windows PowerShell
+Hora de inicio: 20261202160527
+Nombre de usuario: DESKTOP-9MTV9RC\ARMON
+Usuario RunAs: DESKTOP-9MTV9RC\ARMON
+Nombre de la configuración: 
+Máquina: DESKTOP-9MTV9RC (Microsoft Windows NT 10.0.26200.0)
+Aplicación host: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\Users\ARMON\AppData\Local\Temp\omshots51.ps1
+Id. de proceso: 10088
+PSVersion: 5.1.26100.6584
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.6584
+BuildVersion: 10.0.26100.6584
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+ventana principal OK (pid 11668, titulo 'OmegaSolver V5.1.0')
+  capturada: loading (1050x675)
+  capturada: basic-mode (1805x993)
+  capturada: advanced-mode (1805x993)
+  capturada: omega-style (1805x993)
+  capturada: winget-store (1650x1106)
+  capturada: settings (1470x1020)
+  capturada: manual (1632x1020)
+  capturada: share-files (1632x1020)
+  capturada: quick-tools (1632x1020)
+  capturada: quick-tools-section (1410x1020)
+  capturada: cleanup-report (1470x960)
+=== FIN ===
+**********************
+Fin de la transcripción de Windows PowerShell
+Hora de finalización: 20261202160722
+**********************

@@ -1,4 +1,4 @@
-# Guía de publicación de OmegaSolver 5.1.0 (Linux/macOS)
+# Guía de publicación de OmegaSolver 5.1.1 (Linux/macOS)
 
 > Antes de nada: busca y reemplaza `OMEGAALPHA10` por tu usuario real en todos
 > los ficheros de `packaging/`. Los `PONER_SHA256_DEL_RELEASE` se rellenan con
@@ -8,17 +8,17 @@
 El workflow `.github/workflows/linux-packages.yml` compila y publica
 **AppImage + .deb + .rpm + tar.gz** automáticamente cuando haces push de un tag:
 ```
-git init && git add . && git commit -m "OmegaSolver 5.1.0"
-gh repo create OmegaSolver-HQ --public --source=. --push
-git tag v5.1.0 && git push origin v5.1.0   # <- dispara el CI
+git init && git add . && git commit -m "OmegaSolver 5.1.1"
+gh repo create OmegaSolver --public --source=. --push
+git tag v5.1.1 && git push origin v5.1.1   # <- dispara el CI
 ```
-Los paquetes quedan en https://github.com/OMEGAALPHA10/OmegaSolver-HQ/releases
+Los paquetes quedan en https://github.com/OMEGAALPHA10/OmegaSolver/releases
 
 ## Canales Linux
 | Canal | Qué hacer | ¿Necesita tu cuenta? |
 |---|---|---|
 | **AppImage** | Ya publicable: sale del CI. Subir además a appimage.github.io (PR) | Solo GitHub |
-| **apt/.deb** | `sudo apt install ./omega-solver_5.1.0_amd64.deb`. Para repo APT propio: sube el .deb a GitHub Pages y publica `Packages` con `dpkg-scanpackages`. Repo oficial Debian = proceso de mantenedor (meses) | GitHub |
+| **apt/.deb** | `sudo apt install ./omega-solver_5.1.1_amd64.deb`. Para repo APT propio: sube el .deb a GitHub Pages y publica `Packages` con `dpkg-scanpackages`. Repo oficial Debian = proceso de mantenedor (meses) | GitHub |
 | **PPA (Ubuntu)** | cuenta Launchpad + GPG: `dput ppa:tuusuario/omegasolver` | Launchpad + GPG |
 | **DNF/.rpm** | Fedora **Copr**: `copr-cli build` con el .rpm (cuenta Fedora freeipa) | Cuenta Copr |
 | **pacman (AUR)** | `git clone ssh://aur@aur.archlinux.org/omega-solver-bin.git`, copia `packaging/aur/PKGBUILD`, `mksrcinfo`, `git push` (necesita clave SSH en tu cuenta AUR) | Cuenta AUR + SSH |

@@ -1,0 +1,139 @@
+H|Antes de empezar
+P|OmegaSolver es una aplicación de mantenimiento para Windows 10 y 11. Reúne en un solo lugar la reparación del sistema, la limpieza de archivos basura, el diagnóstico del equipo y utilidades que normalmente exigirían varios programas distintos.
+P|La aplicación no se instala: se ejecuta directamente y pide permisos de administrador porque muchas tareas (reparar archivos del sistema, reiniciar la red, borrar caches protegidas) los necesitan. Si rechazas el aviso de Windows, las tareas de reparación pueden fallar sin avisar.
+I|Requisitos|Windows 10 u 11 de 64 bits, espacio libre suficiente y conexión a Internet solo para la tienda, las actualizaciones y las descargas.
+I|Seguridad primero|Cada acción importante deja un registro y, cuando es posible, un punto de restauración. Si algo sale mal puedes revertir desde "Revertir cambios".
+I|Dónde se guardan los datos|Los ajustes, informes y diarios se guardan en tu equipo, dentro de la carpeta de datos de la aplicación. Nada se envía a servidores propios.
+Q|Antes de una reparación grande crea un punto de restauración desde Seguridad y control. Es la red de seguridad más rápida y confiable.
+
+H|La ventana principal
+P|La ventana se divide en tres zonas: una barra lateral izquierda con todas las funciones, el área central con las tarjetas de trabajo y una franja superior con el estado y el registro de actividad.
+I|Barra lateral|Agrupa las secciones: Tienda de apps, Herramientas rápidas, Compartir archivos, Descargar SO, Analizar PC, Manual, Extensiones, Revertir cambios, Buscar actualizaciones y Configuración.
+I|Barra superior|Muestra el nombre del equipo, la versión de Windows y de PowerShell, el idioma activo y el botón para comprobar actualizaciones.
+I|Registro de actividad|Cada tarea escribe qué hizo y cuánto tardó. Úsalo para saber si algo falló o quedó pendiente.
+I|Modo avanzado|Interruptor de la barra lateral que cambia la vista simple por una vista con información técnica y más herramientas.
+Q|Si la letra te parece pequeña, sube el escalado de pantalla en Windows (Configuración, Pantalla, Escala). OmegaSolver respeta ese ajuste.
+
+H|Reparar mi PC
+P|Esta sección arregla los problemas más comunes sin que tengas que escribir comandos. Cada botón explica en una línea qué hace y cuánto puede tardar.
+I|Reparar Windows|Ejecuta SFC, el verificador de archivos del sistema. Compara cada archivo protegido con su copia oficial y repara los dañados. Puede tardar entre 10 y 30 minutos.
+I|Recuperar sistema|Ejecuta DISM para reparar la imagen interna de Windows. Úsalo cuando SFC encuentra errores que no logra corregir.
+I|Comprobar disco|Analiza el disco seleccionado en busca de errores lógicos. En algunos casos pide reiniciar para completar la revisión.
+I|Ordenar disco|Desfragmenta el disco duro para que los archivos se lean más rápido. Solo se permite en discos mecánicos; en un SSD está bloqueado a propósito.
+I|Modo rendimiento|Activa el plan de energía de máximo rendimiento. Acelera el equipo pero consume más batería, así que no lo uses en portátiles desconectados.
+I|Reparar todo|Encadena limpieza, caché DNS, SFC y DISM en un solo flujo. Es la opción cómoda cuando no sabes por dónde empezar.
+Q|Empieza siempre por "Reparar Windows". Si termina limpio, no necesitas "Recuperar sistema"; si reporta errores que no corrige, entonces sí.
+
+H|Limpieza
+P|La limpieza elimina archivos que Windows y los navegadores acumulan con el tiempo. Antes de borrar, OmegaSolver mide cuánto espacio se puede liberar y muestra el resultado en un informe.
+I|Borrar temporales|Elimina archivos temporales del sistema y de programas. Es la limpieza más segura y se puede repetir sin riesgo.
+I|Limpieza completa|Barre caches de Windows Update, fuentes, reproductores y navegadores. Libera más espacio pero tarda más y detiene servicios de forma temporal.
+I|Borrar historial|Elimina registros antiguos del sistema que ya no aportan nada.
+I|Limpiar papelera|Vacía la papelera de reciclaje de todos los discos.
+I|Limpieza 1-Clic|Hace en un paso lo esencial: temporales, prefetch, caché DNS, caches de navegadores y papelera.
+I|Informe de limpieza|Al terminar muestra cuántos archivos se borraron, cuánto espacio se liberó y qué se omitió por estar en uso.
+Q|Cierra los navegadores antes de una limpieza completa. Si están abiertos, sus caches quedan bloqueadas y parte del espacio no se libera.
+
+H|Arreglar Internet
+P|Cuando una web no carga, un juego no conecta o la red va lenta, casi siempre hay una causa sencilla: caché DNS corrupta, pila de red desajustada o ancho de banda reservado. Estas herramientas atacan esas causas.
+I|Borrar caché DNS|Vacía la memoria de nombres de dominio. Es útil después de cambiar de DNS o cuando una página sigue mostrando datos viejos.
+I|Reiniciar la red|Restablece la pila TCP/IP y Winsock a su estado original. Es la reparación más profunda y casi siempre requiere reiniciar el equipo.
+I|Acelerar red|Libera el ancho de banda que Windows reserva por defecto para QoS, de modo que los programas tengan más margen.
+I|Diagnóstico rápido|Indica si hay conexión, cuál es la puerta de enlace y si el DNS responde, para descartar fallos del proveedor.
+Q|Prueba en este orden: caché DNS, acelerar red y, solo si nada funciona, reiniciar la red. El reinicio de red es el que más interrumpe la conexión.
+
+H|Seguridad y control
+P|Esta sección te da control sobre los cambios. Todo lo que OmegaSolver modifica en el sistema queda anotado para poder deshacerlo.
+I|Punto de restauración|Crea un punto de rescate del sistema. Si una reparación o un ajuste empeora algo, puedes volver atrás desde la herramienta de Windows.
+I|Programas de inicio|Lista todo lo que se abre al encender Windows. Desactiva lo que no uses para acelerar el arranque.
+I|Revertir cambios|Abre el historial de acciones reversibles: plan de energía, QoS, servicios y otras modificaciones. Elige una y restáurala.
+I|Diario de acciones|Cada reparación, limpieza o ajuste genera un archivo con fecha, resultado y detalles técnicos.
+Q|Desactivar un programa de inicio no lo desinstala: solo evita que se abra solo. Puedes volver a activarlo cuando quieras.
+
+H|Herramientas rápidas
+P|Reúne utilidades pequeñas que resuelven casos concretos sin pasar por la reparación completa. Está pensada para usuarios que ya saben qué quieren arreglar.
+I|Ventana de utilidades|Agrupa accesos y comandos por categoría, con una explicación breve de cada uno.
+I|Información del equipo|Resumen de procesador, memoria, almacenamiento y estado general.
+I|Manual integrado|Cada sección de utilidades enlaza con el manual para que no tengas que adivinar qué hace un comando.
+Q|Si no sabes cuál elegir, vuelve a "Reparar mi PC"; las herramientas rápidas son para casos específicos.
+
+H|Compartir archivos
+P|Envía archivos entre tu PC y otro equipo o teléfono en la misma red, sin cables ni servicios en la nube. Hay dos métodos: SMB con Robocopy para Windows y FTP para dispositivos que no hablan SMB.
+I|Mostrar mis direcciones|Muestra la IP local del equipo, el dato que el otro dispositivo necesita para conectarse.
+I|Robocopy (SMB)|Copia carpetas hacia otro Windows o desde él con reintentos y control de errores. Puedes excluir carpetas, tipos de archivo y archivos recientes.
+I|FTP|Sube archivos a un servidor FTP, por ejemplo una app de Android o un televisor. En esta versión solo envía, no descarga.
+I|Credenciales|Si la carpeta remota pide usuario y contraseña, escríbelos antes de iniciar; se usan solo durante la transferencia.
+Q|Ambos equipos deben estar en la misma red y el cortafuegos del destino debe permitir el uso compartido de archivos. Si no aparece la carpeta, revisa primero eso.
+
+H|Analizar PC
+P|Antes de limpiar o reparar conviene saber cómo está el equipo. El análisis mide el estado del disco, la memoria, la batería y la cantidad de archivos innecesarios.
+I|Diagnóstico general|Revisa espacio libre, salud del disco y uso de memoria, y resume el resultado con un semáforo.
+I|Nivel de basura|Calcula cuántos temporales y caches hay y qué porcentaje del disco ocupan.
+I|Recomendaciones|Según el resultado, sugiere qué acción conviene ejecutar primero, sin obligarte a hacerlo.
+Q|Haz el análisis cada cierto tiempo: verás si la limpieza realmente sirve y si el disco empieza a llenarse.
+
+H|Tienda de apps
+P|Instala programas sin buscar instaladores en la web. La tienda trae un catálogo curado y, si activas Winget Live, busca en todo el repositorio oficial de Microsoft.
+I|Catálogo local|Aplicaciones seleccionadas y organizadas por categorías: navegadores, utilidades, desarrollo, multimedia, comunicación, juegos y sistema.
+I|Búsqueda|Filtra por nombre, editor o identificador mientras escribes, sin usar Internet.
+I|Winget Live|Consulta el catálogo global de Winget en tiempo real. Es la opción para encontrar programas que no están en la lista curada.
+I|Obtener, Abrir, Desinstalar|Instala la app en silencio, la abre si ya está instalada o la elimina del equipo.
+Q|Instalar desde la tienda usa el gestor oficial Winget, así que las actualizaciones posteriores también pueden hacerse con Winget o con el propio programa.
+
+H|Descargar sistemas operativos
+P|Esta sección reúne enlaces oficiales y de confianza para descargar sistemas operativos y herramientas de instalación. No aloja archivos: abre la página del desarrollador para que descargues siempre desde la fuente original.
+I|Windows 11 y Windows 10|Enlaces oficiales de Microsoft para descargar la imagen ISO o crear un medio de instalación.
+I|Ubuntu 24.04 LTS|Distribución de Linux estable y gratuita, útil para equipos viejos o para aprender.
+I|Show OS 3.2 PRO|Compilación no oficial de Windows creada por la comunidad SFDX Show. Viene con ajustes y programas extra; lee sus notas antes de usarla.
+I|Rufus y Ventoy|Herramientas para grabar la imagen en un USB de forma segura y arrancar desde él.
+I|Copiar enlace|Copia la dirección al portapapeles para usarla en otro equipo o guardarla.
+Q|Las compilaciones no oficiales como Show OS incluyen cambios que no están respaldados por Microsoft. Úsalas solo en equipos de prueba y con una copia de seguridad hecha.
+
+H|Extensiones
+P|La sección Extensiones está preparada para crecer. Ahí aparecerán los complementos que se añadan a OmegaSolver en el futuro: paquetes de herramientas, documentación ampliada, paletas de color y utilidades nuevas.
+I|Próximamente|Por ahora solo muestra el plan de lo que vendrá y una vista previa del formato de las tarjetas.
+I|Paquetes de herramientas|Conjuntos de funciones que se activarán desde la propia aplicación.
+I|Paletas y apariencia|Nuevos temas y variantes visuales que se sumarán al selector de temas.
+Q|La sección se mantiene visible para que sepas hacia dónde crece la app. Cuando haya contenido disponible, aparecerá aquí sin necesidad de reinstalar.
+
+H|Temas y apariencia
+P|OmegaSolver incluye varios temas de color y dos modos simples pensados para quien prefiere lo clásico. El cambio se hace desde Configuración y se aplica al instante en todas las ventanas.
+I|Temas de color|Más de una docena de estilos, desde oscuros con acentos neón hasta paletas suaves. Incluye el tema OMEGASOLVER con subpaletas intercambiables.
+I|Simple claro|Tema limpio con fondo blanco y acentos azules. Ideal para oficinas y pantallas muy iluminadas.
+I|Simple oscuro|Tema sobrio con fondo casi negro y acentos azules. Descansa la vista de noche.
+I|Modo Low|Reduce sombras y efectos para equipos lentos. La app responde mejor en PCs modestos.
+I|Modo avanzado|Cambia el diseño de la ventana principal a una vista técnica con tres columnas.
+Q|Si cambias de tema y algo se ve raro, vuelve a "Simple oscuro" o "Simple claro": son los temas de referencia y siempre se ven correctos.
+
+H|Configuración
+P|La ventana de Configuración reúne el idioma, el tema, el comportamiento de seguridad, la limpieza automática y los botones personalizados.
+I|Idioma|Español, English y Português. Cambia los textos de la app al instante, incluido este manual.
+I|Tema y apariencia|Selector de tema y subpaleta. Los cambios se guardan y se aplican la próxima vez que abras la ventana.
+I|Comportamiento|Decide si la app pide confirmación antes de acciones delicadas, si crea puntos de restauración y si guarda informes de limpieza.
+I|Autolimpieza|Programa una limpieza cada cierto número de días o a una hora fija, y elige si debe ejecutarse al arrancar Windows.
+I|Perfil y rutas|Configura el perfil de equipo y las carpetas de trabajo que usan las herramientas.
+I|Botones personalizados|Añade accesos con nombre, ruta y argumentos, y ordénalos a tu gusto.
+I|Panel avanzado|Opciones técnicas que solo se muestran con el modo avanzado activado.
+Q|Los ajustes de seguridad están activados por defecto. Desactivarlos acelera las tareas pero elimina la red de protección: hazlo solo si sabes lo que implica.
+
+H|Actualizaciones
+P|OmegaSolver comprueba si hay una versión nueva al iniciar. También puedes buscarla manualmente desde la barra superior.
+I|Comprobación automática|Consulta las versiones publicadas y compara con la instalada. Si hay una nueva, ofrece abrir la página de descarga.
+I|Comprobación manual|El botón de la barra superior repite la consulta en cualquier momento y muestra el estado: al día, actualización disponible, sin conexión o error.
+I|Versión visible|La versión actual aparece en la esquina superior y en Configuración, para que sepas siempre qué ejecutas.
+Q|Las actualizaciones se descargan desde la página oficial del proyecto. No instales copias de origen desconocido aunque digan ser OmegaSolver.
+
+H|Privacidad y buenas prácticas
+P|OmegaSolver funciona en tu equipo y no recopila datos personales ni los envía a servidores propios. Las consultas que hace son las mínimas para comprobar actualizaciones y buscar en la tienda.
+I|Sin cuentas|No necesitas registro ni contraseñas para usar la aplicación.
+I|Sin telemetría|No se envían estadísticas de uso ni identificadores del equipo.
+I|Datos locales|Los informes, diarios y ajustes se guardan solo en tu PC.
+I|Copias de seguridad|Antes de cambios grandes, haz una copia de los archivos importantes y crea un punto de restauración.
+Q|Si vas a formatear o reinstalar Windows, guarda antes tus archivos y anota las claves de los programas. OmegaSolver no puede recuperar datos borrados.
+
+H|Preguntas frecuentes
+I|¿Por qué pide administrador?|Porque reparar el sistema, reiniciar la red o limpiar caches protegidas requiere permisos elevados.
+I|¿Puedo usarla en un PC ajeno?|Sí, siempre que tengas permiso del dueño. Al ser portátil no deja instalación permanente.
+I|¿Borra mis archivos personales?|No. La limpieza solo toca temporales, caches y papelera. Nunca documentos, fotos ni partidas guardadas.
+I|¿Funciona sin Internet?|La reparación y la limpieza sí. La tienda, las actualizaciones y las descargas necesitan conexión.
+I|¿Qué hago si una tarea falla?|Abre el registro de actividad, copia el mensaje y revisa el diario de acciones. Casi siempre indica la causa.

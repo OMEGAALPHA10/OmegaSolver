@@ -1,0 +1,635 @@
+using System.Collections.Concurrent;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Effects;
+using System.Windows.Threading;
+using OmegaSolver.Core;
+using OmegaSolver.Features;
+using OmegaSolver.Modules.Manual;
+using OmegaSolver.Modules.Share;
+using OmegaSolver.Modules.Store;
+using OmegaSolver.Modules.Toolbox;
+
+namespace OmegaSolver.UI;
+
+public partial class MainWindow : Window
+{
+    private readonly ConcurrentQueue<string> _pendingLog = new();
+    private readonly List<string> _logHistory = new();
+    private readonly List<DispatcherTimer> _timers = new();
+    private bool _flushScheduled;
+    private bool _initializing = true;
+
+    public Palette? CurrentPalette => Palettes.Current();
+
+    public MainWindow()
+    {
+        InitializeComponent();
+        Ui.Main = this;
+        NativeMethods.SetTaskbarIdentity();
+        try { if (Logos.Main is not null) Icon = Logos.Main; } catch { }
+
+        Log.Line += OnLogLine;
+
+        txtTopBarStoreIcon.Text = char.ConvertFromUtf32(0x1F6D2);
+
+        SystemProfileService.Initialize(SystemProfileService.Get());
+
+        foreach (var theme in Palettes.ThemeNames) cmbTheme.Items.Add(theme);
+        foreach (var color in Palettes.SubColorNames) cmbOmegaColor.Items.Add(color);
+        foreach (var lang in Loc.Languages) cmbLanguage.Items.Add(lang);
+
+        RestoreStartupState();
+        _initializing = false;
+
+        SetModeUI(false);
+        ApplyLanguage();
+        Log.Write(Loc.Get("Log_AppStart"));
+
+        WireEvents();
+
+        Loaded += OnLoaded;
+        Closed += OnClosed;
+    }
+
+    // ---------------------------------------------------------------- startup
+
+    private void RestoreStartupState()
+    {
+        Loc.LoadSavedLanguage();
+        var savedLang = Loc.GetLanguage();
+        cmbLanguage.SelectedItem = Loc.Languages.Contains(savedLang) ? savedLang : "ES";
+
+        bool savedLow = Palettes.GetLowMode();
+        if (savedLow) chkLowMode.IsChecked = true;
+
+        var savedSub = Palettes.GetSavedSubColor();
+        if (savedSub is not null) cmbOmegaColor.SelectedItem = savedSub;
+        else if (cmbOmegaColor.Items.Count > 0) cmbOmegaColor.SelectedIndex = 0;
+
+        var savedTheme = Palettes.GetSavedTheme();
+        if (!Palettes.ThemeNames.Contains(savedTheme) && !Palettes.IsOmegaStyle(savedTheme))
+            savedTheme = Palettes.DefaultTheme;
+        cmbTheme.SelectedItem = savedTheme;
+
+        try
+        {
+            if (Palettes.IsOmegaStyle(savedTheme))
+            {
+                var sub = cmbOmegaColor.SelectedItem as string;
+                var palette = Palettes.GetSubColor(sub);
+                if (palette is not null) Palettes.Apply(Resources, palette);
+                cmbOmegaColor.Visibility = Visibility.Visible;
+                ApplyOmegaSolverEffects();
+                Log.Write(Loc.Get("Log_OmegaRestored", sub));
+            }
+            else
+            {
+                var palette = Palettes.GetTheme(savedTheme);
+                if (palette is not null)
+                {
+                    Palettes.Apply(Resources, palette);
+                    Log.Write(Loc.Get("Log_ThemeRestored", savedTheme));
+                }
+            }
+        }
+        catch (Exception ex) { Log.Write(Loc.Get("Log_ThemeError", ex.Message)); }
+
+        if (savedLow)
+        {
+            ApplyLowMode(true);
+            Log.Write(Loc.Get("Log_LowModeRestored"));
+        }
+    }
+
+    // ---------------------------------------------------------------- logging
+
+    private void OnLogLine(string text)
+    {
+        _pendingLog.Enqueue(text);
+        if (_flushScheduled) return;
+        _flushScheduled = true;
+        try { Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(FlushLog)); }
+        catch { _flushScheduled = false; }
+    }
+
+    private void FlushLog()
+    {
+        _flushScheduled = false;
+        bool changed = false;
+        while (_pendingLog.TryDequeue(out var line))
+        {
+            _logHistory.Add(line);
+            changed = true;
+        }
+        if (!changed) return;
+        if (_logHistory.Count > 4000) _logHistory.RemoveRange(0, _logHistory.Count - 4000);
+        txtLog.Text = string.Join(Environment.NewLine, _logHistory);
+        txtLog.ScrollToEnd();
+    }
+
+    // ---------------------------------------------------------------- public shell API
+
+    public void SetStatusText(string text) => lblStatus.Text = text;
+
+    public void SetRecommendations(string text) => txtRecommendations.Text = text;
+
+    public bool IsAdvancedMode => chkAdvanced.IsChecked == true;
+
+    public bool IsLowMode => chkLowMode.IsChecked == true;
+
+    public string LanguageCode => Loc.Language;
+
+    public string ThemeName => cmbTheme.SelectedItem as string ?? Palettes.GetSavedTheme();
+
+    public void SetLanguageCode(string? code)
+    {
+        if (string.IsNullOrWhiteSpace(code)) return;
+        code = code.Trim().ToUpperInvariant();
+        if (!Loc.Languages.Contains(code)) return;
+        if (!string.Equals(Loc.Language, code, StringComparison.Ordinal))
+        {
+            Loc.SetLanguage(code);
+            Log.Write(Loc.Get("Log_LangChanged", code));
+        }
+        if (!string.Equals(cmbLanguage.SelectedItem as string, code, StringComparison.Ordinal))
+            cmbLanguage.SelectedItem = code;
+        ApplyLanguage();
+    }
+
+    public void SetThemeName(string? theme)
+    {
+        if (string.IsNullOrWhiteSpace(theme)) return;
+        if (!cmbTheme.Items.Contains(theme)) cmbTheme.Items.Add(theme);
+        if (string.Equals(cmbTheme.SelectedItem as string, theme, StringComparison.Ordinal))
+            OnThemeChanged();
+        else
+            cmbTheme.SelectedItem = theme;
+    }
+
+    public void SetLowModeEnabled(bool enable)
+    {
+        if (chkLowMode.IsChecked == enable) return;
+        chkLowMode.IsChecked = enable;
+    }
+
+    public void ApplyLanguageNow() => ApplyLanguage();
+
+    // ---------------------------------------------------------------- lifecycle
+
+    private void OnLoaded(object sender, RoutedEventArgs e)
+    {
+        ViewLoader.MainBounds(this);
+        try { NativeMethods.ApplyChrome(this); } catch { }
+
+        AddTimer(500, () =>
+        {
+            try { _ = DiagnosticsService.RunAsync(true); Log.Write(Loc.Get("Log_InitialDiag")); }
+            catch (Exception ex) { Log.Write(Loc.Get("Log_DiagError", ex.Message)); }
+        });
+        AddTimer(700, () =>
+        {
+            try { _ = DriveService.RefreshAsync(); }
+            catch (Exception ex) { Log.Write(Loc.Get("Drive_DetectError", ex.Message)); }
+        });
+        AddTimer(3000, () =>
+        {
+            try { Log.Write(Loc.Get("Log_CheckUpdates")); _ = UpdateService.CheckAsync(false); }
+            catch (Exception ex) { Log.Write(Loc.Get("Update_FailedLog", ex.Message)); }
+        });
+        AddTimer(6000, () => { try { _ = EcmService.CheckAsync(); } catch { } });
+
+        Ui.SetStatus(Loc.Get("Status_Ready"));
+    }
+
+    private void AddTimer(int milliseconds, Action tick)
+    {
+        var timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(milliseconds) };
+        timer.Tick += (_, _) =>
+        {
+            timer.Stop();
+            try { tick(); } catch { }
+        };
+        _timers.Add(timer);
+        timer.Start();
+    }
+
+    private void OnClosed(object? sender, EventArgs e)
+    {
+        foreach (var timer in _timers)
+        {
+            try { timer.Stop(); } catch { }
+        }
+        _timers.Clear();
+        Log.Line -= OnLogLine;
+    }
+
+    // ---------------------------------------------------------------- events
+
+    private void WireEvents()
+    {
+        DragArea.MouseLeftButtonDown += (_, e) =>
+        {
+            try { if (e.ButtonState == MouseButtonState.Pressed) DragMove(); } catch { }
+        };
+        TitleBar.MouseLeftButtonDown += (_, e) =>
+        {
+            try
+            {
+                if (e.OriginalSource is Button or ComboBox or ComboBoxItem or CheckBox or TextBlock) return;
+                if (e.ButtonState == MouseButtonState.Pressed) DragMove();
+            }
+            catch { }
+        };
+
+        btnMin.Click += (_, _) => WindowState = WindowState.Minimized;
+        btnMax.Click += (_, _) =>
+        {
+            if (WindowState == WindowState.Maximized)
+            {
+                WindowState = WindowState.Normal;
+                MainBorder.CornerRadius = new CornerRadius(10);
+                TitleBar.CornerRadius = new CornerRadius(8, 8, 0, 0);
+                btnMax.Content = char.ConvertFromUtf32(0x25A1);
+            }
+            else
+            {
+                WindowState = WindowState.Maximized;
+                MainBorder.CornerRadius = new CornerRadius(0);
+                TitleBar.CornerRadius = new CornerRadius(0);
+                btnMax.Content = char.ConvertFromUtf32(0x2750);
+            }
+        };
+        btnClose.Click += (_, _) => Close();
+
+        btnCheckUpdate.Click += async (_, _) => await UpdateService.CheckAsync(true);
+        btnUpdateBadge.Click += async (_, _) => await UpdateService.BadgeClickedAsync();
+
+        cmbLanguage.SelectionChanged += (_, _) =>
+        {
+            if (_initializing) return;
+            var lang = cmbLanguage.SelectedItem as string;
+            if (string.IsNullOrWhiteSpace(lang)) return;
+            Loc.SetLanguage(lang);
+            ApplyLanguage();
+            Log.Write(Loc.Get("Log_LangChanged", lang));
+        };
+
+        chkLowMode.Checked += (_, _) => ApplyLowMode(true);
+        chkLowMode.Unchecked += (_, _) => ApplyLowMode(false);
+
+        chkAdvanced.Checked += (_, _) =>
+        {
+            SetModeUI(true);
+            Log.Write(Loc.Get("Log_AdvancedOn"));
+        };
+        chkAdvanced.Unchecked += (_, _) =>
+        {
+            SetModeUI(false);
+            Log.Write(Loc.Get("Log_BasicOn"));
+        };
+
+        cmbTheme.SelectionChanged += (_, _) => OnThemeChanged();
+        cmbOmegaColor.SelectionChanged += (_, _) => OnSubColorChanged();
+
+        cmbRepairDriveBasic.SelectionChanged += (_, _) => DriveService.UpdateState();
+        cmbRepairDriveAdv.SelectionChanged += (_, _) => DriveService.UpdateState();
+        btnRefreshDrivesBasic.Click += async (_, _) => await DriveService.RefreshAsync();
+        btnRefreshDrivesAdv.Click += async (_, _) => await DriveService.RefreshAsync();
+
+        btnDiagnose.Click += (_, _) =>
+        {
+            Ui.SetStatus(Loc.Get("Status_Analyzing"));
+            _ = DiagnosticsService.RunAsync(true).ContinueWith(_ => Ui.SetStatus(Loc.Get("Status_Ready")));
+        };
+
+        btnSfcBasic.Click += async (_, _) => await RepairOps.SfcAsync();
+        btnSfcAdv.Click += async (_, _) => await RepairOps.SfcAsync();
+        btnDismBasic.Click += async (_, _) => await RepairOps.DismAsync();
+        btnDismAdv.Click += async (_, _) => await RepairOps.DismAsync();
+        btnChkDskBasic.Click += async (_, _) => await RepairOps.ChkdskAsync();
+        btnChkDskAdv.Click += async (_, _) => await RepairOps.ChkdskAsync();
+        btnDefragBasic.Click += async (_, _) => await RepairOps.DefragAsync();
+        btnDefragAdv.Click += async (_, _) => await RepairOps.DefragAsync();
+        btnMaxPowerBasic.Click += async (_, _) => await RepairOps.MaxPowerAsync();
+        btnMaxPowerAdv.Click += async (_, _) => await RepairOps.MaxPowerAsync();
+
+        btnFlushDnsBasic.Click += async (_, _) => await RepairOps.FlushDnsAsync();
+        btnFlushDnsAdv.Click += async (_, _) => await RepairOps.FlushDnsAsync();
+        btnResetNetBasic.Click += async (_, _) => await RepairOps.ResetNetAsync();
+        btnResetNetAdv.Click += async (_, _) => await RepairOps.ResetNetAsync();
+        btnQoSBasic.Click += async (_, _) => await RepairOps.QosAsync();
+        btnQoSAdv.Click += async (_, _) => await RepairOps.QosAsync();
+
+        btnTempBasic.Click += async (_, _) => await CleanupOps.TempAsync();
+        btnTempAdv.Click += async (_, _) => await CleanupOps.TempAsync();
+        btnDeepCleanBasic.Click += async (_, _) => await CleanupOps.DeepCleanAsync();
+        btnDeepCleanAdv.Click += async (_, _) => await CleanupOps.DeepCleanAsync();
+        btnLogCleanBasic.Click += async (_, _) => await CleanupOps.LogsCleanAsync();
+        btnLogCleanAdv.Click += async (_, _) => await CleanupOps.LogsCleanAsync();
+        btnFullRepairBasic.Click += async (_, _) => await RepairOps.FullRepairAsync();
+        btnFullRepairAdv.Click += async (_, _) => await RepairOps.FullRepairAsync();
+        btnFullCleanBasic.Click += async (_, _) => await CleanupOps.OneClickAsync();
+        btnFullCleanAdv.Click += async (_, _) => await CleanupOps.OneClickAsync();
+
+        btnCreateRestorePointBasic.Click += async (_, _) => await RepairOps.RestorePointAsync();
+        btnCreateRestorePointAdv.Click += async (_, _) => await RepairOps.RestorePointAsync();
+        btnStartupManagerBasic.Click += async (_, _) => await RepairOps.StartupManagerAsync();
+        btnStartupManagerAdv.Click += async (_, _) => await RepairOps.StartupManagerAsync();
+        btnAnalyzeUpdatesAdv.Click += async (_, _) => await RepairOps.AnalyzeUpdatesAsync();
+        btnDeleteLockedFileAdv.Click += async (_, _) => await CleanupOps.DeleteLockedFileAsync();
+        btnCleanupDriversAdv.Click += async (_, _) => await CleanupOps.DriversCleanupAsync();
+
+        btnAppStoreBasic.Click += (_, _) => StoreWindow.Show(this);
+        btnAppStoreAdv.Click += (_, _) => StoreWindow.Show(this);
+        btnTopBarStore.Click += (_, _) => StoreWindow.Show(this);
+        btnWinUtilAdv.Click += (_, _) => WinUtilityWindow.Show(this);
+        btnQuickToolsBasic.Click += (_, _) => WinUtilityWindow.Show(this);
+
+        btnShareFilesAdv.Click += (_, _) => ShareWindow.Show(this);
+        btnManual.Click += (_, _) => ManualWindow.Show(this);
+        btnRevert.Click += async (_, _) => await RepairOps.RevertAsync();
+
+        btnOmegaSettings.Click += (_, _) => SettingsWindow.Show(this);
+        btnOfficeAdv.Click += (_, _) => OfficeWindow.Show(this);
+    }
+
+    private void OnThemeChanged()
+    {
+        if (_initializing) return;
+        if (cmbTheme.SelectedItem is not string selected || string.IsNullOrWhiteSpace(selected)) return;
+
+        Palettes.SaveTheme(selected);
+        if (Palettes.IsOmegaStyle(selected))
+        {
+            if (!Palettes.HasWarningAck())
+            {
+                var choice = MessageBox.Show(Loc.Get("Omega_Warning_Message"), Loc.Get("Omega_Warning_Title"),
+                    MessageBoxButton.YesNo, MessageBoxImage.Warning);
+                if (choice != MessageBoxResult.Yes)
+                {
+                    Palettes.SaveTheme(Palettes.DefaultTheme);
+                    cmbTheme.SelectedItem = Palettes.DefaultTheme;
+                    return;
+                }
+                Palettes.SetWarningAck();
+            }
+
+            cmbOmegaColor.Visibility = Visibility.Visible;
+            if (cmbOmegaColor.SelectedItem is null)
+            {
+                var savedSub = Palettes.GetSavedSubColor();
+                if (savedSub is not null) cmbOmegaColor.SelectedItem = savedSub;
+                else if (cmbOmegaColor.Items.Count > 0) cmbOmegaColor.SelectedIndex = 0;
+            }
+
+            var sub = cmbOmegaColor.SelectedItem as string;
+            if (!string.IsNullOrWhiteSpace(sub)) Palettes.SaveSubColor(sub);
+            var palette = Palettes.GetSubColor(sub);
+            if (palette is not null) Palettes.Apply(Resources, palette);
+            ApplyOmegaSolverEffects();
+            Log.Write(Loc.Get("Log_OmegaOn", sub));
+        }
+        else
+        {
+            cmbOmegaColor.Visibility = Visibility.Collapsed;
+            Palettes.SaveSubColor(null);
+            ResetOmegaSolverEffects();
+            var palette = Palettes.GetTheme(selected);
+            if (palette is not null) Palettes.Apply(Resources, palette);
+            Log.Write(Loc.Get("Log_ThemeApplied", selected));
+        }
+    }
+
+    private void OnSubColorChanged()
+    {
+        if (_initializing) return;
+        if (!Palettes.IsOmegaStyle(cmbTheme.SelectedItem as string)) return;
+        var sub = cmbOmegaColor.SelectedItem as string;
+        if (string.IsNullOrWhiteSpace(sub)) return;
+        var palette = Palettes.GetSubColor(sub);
+        if (palette is null) return;
+        Palettes.SaveSubColor(sub);
+        Palettes.Apply(Resources, palette);
+        ApplyOmegaSolverEffects();
+        Log.Write(Loc.Get("Log_OmegaOn", sub));
+    }
+
+    // ---------------------------------------------------------------- theme effects
+
+    private bool LowModeActive => chkLowMode.IsChecked == true;
+
+    private void ApplyOmegaSolverEffects()
+    {
+        try
+        {
+            FontFamily = new FontFamily("Rajdhani, Orbitron, Michroma, Consolas, Lucida Console, Segoe UI");
+            lblAppTitle.Text = Loc.Get("Omega_Title");
+            lblAppTitle.FontSize = 17;
+            lblAppTitle.FontWeight = FontWeights.Black;
+            lblAppVersion.Text = Loc.Get("Omega_Version");
+            lblThemeCaption.Text = Loc.Get("Omega_Pattern");
+
+            if (LowModeActive)
+            {
+                lblAppTitle.Effect = null;
+                MainBorder.Effect = null;
+                MainBorder.BorderThickness = new Thickness(1);
+                return;
+            }
+
+            var glowColor = Palettes.GlowColor(Palettes.Current());
+            lblAppTitle.Effect = new DropShadowEffect
+            {
+                Color = glowColor, BlurRadius = 18, ShadowDepth = 0, Opacity = 0.95
+            };
+            MainBorder.Effect = new DropShadowEffect
+            {
+                Color = glowColor, BlurRadius = 22, ShadowDepth = 0, Opacity = 0.55
+            };
+            MainBorder.BorderThickness = new Thickness(2);
+            TitleBar.BorderThickness = new Thickness(0, 0, 0, 2);
+            if (Resources["ThemeCardBackground"] is Brush card) TitleBar.Background = card;
+        }
+        catch (Exception ex) { Log.Write(Loc.Get("Log_OmegaEffectError", ex.Message)); }
+    }
+
+    private void ResetOmegaSolverEffects()
+    {
+        try
+        {
+            FontFamily = new FontFamily("Segoe UI");
+            lblAppTitle.Text = Loc.Get("App_Title");
+            lblAppTitle.FontSize = 18;
+            lblAppTitle.FontWeight = FontWeights.Bold;
+            lblAppTitle.Effect = null;
+            lblAppVersion.Text = Loc.Get("App_Version");
+            lblThemeCaption.Text = Loc.Get("Theme_Caption");
+            MainBorder.Effect = null;
+            MainBorder.BorderThickness = new Thickness(2);
+            TitleBar.BorderThickness = new Thickness(0, 0, 0, 2);
+            if (Resources["ThemeCardBackground"] is Brush card) TitleBar.Background = card;
+        }
+        catch { }
+    }
+
+    private void ApplyLowMode(bool enable)
+    {
+        try
+        {
+            if (enable)
+            {
+                MainBorder.Effect = null;
+                lblAppTitle.Effect = null;
+                MainBorder.BorderThickness = new Thickness(1);
+                TitleBar.BorderThickness = new Thickness(0, 0, 0, 1);
+                Log.Write(Loc.Get("LowMode_Enabled"));
+            }
+            else
+            {
+                if (Palettes.IsOmegaStyle(cmbTheme.SelectedItem as string)) ApplyOmegaSolverEffects();
+                MainBorder.BorderThickness = new Thickness(2);
+                TitleBar.BorderThickness = new Thickness(0, 0, 0, 2);
+                Log.Write(Loc.Get("LowMode_Disabled"));
+            }
+            Palettes.SaveLowMode(enable);
+        }
+        catch (Exception ex) { Log.Write(Loc.Get("LowMode_Error", ex.Message)); }
+    }
+
+    // ---------------------------------------------------------------- mode / language
+
+    public void SetModeUI(bool advanced)
+    {
+        if (advanced)
+        {
+            gridBasic.Visibility = Visibility.Collapsed;
+            gridAdvanced.Visibility = Visibility.Visible;
+            statsPanel.Visibility = Visibility.Visible;
+            logPanel.Visibility = Visibility.Visible;
+            colPowerShell.Visibility = Visibility.Visible;
+            colComponents.Visibility = Visibility.Visible;
+            quickActionsPanel.Visibility = Visibility.Collapsed;
+        }
+        else
+        {
+            gridBasic.Visibility = Visibility.Visible;
+            gridAdvanced.Visibility = Visibility.Collapsed;
+            statsPanel.Visibility = Visibility.Visible;
+            logPanel.Visibility = Visibility.Collapsed;
+            colPowerShell.Visibility = Visibility.Collapsed;
+            colComponents.Visibility = Visibility.Collapsed;
+            quickActionsPanel.Visibility = Visibility.Visible;
+        }
+        DriveService.UpdateState();
+    }
+
+    private void ApplyLanguage()
+    {
+        try
+        {
+            lblLangCaption.Text = Loc.Get("Lang_Caption");
+            lblThemeCaption.Text = Loc.Get("Theme_Caption");
+            chkAdvanced.Content = Loc.Get("Check_Advanced");
+            chkLowMode.Content = Loc.Get("Check_LowMode");
+
+            btnTopBarStore.ToolTip = Loc.Get("Toolbar_OpenStore_Tip");
+            btnUpdateBadge.ToolTip = Loc.Get("Toolbar_UpdateBadge_Tip");
+            chkLowMode.ToolTip = Loc.Get("Toolbar_LowMode_Tip");
+            btnMin.ToolTip = Loc.Get("Toolbar_Minimize");
+            btnMax.ToolTip = Loc.Get("Toolbar_Maximize");
+            btnClose.ToolTip = Loc.Get("Toolbar_Close");
+            cmbOmegaColor.ToolTip = Loc.Get("Omega_SubColor_Tooltip");
+            btnCheckUpdate.ToolTip = Loc.Get("UpdateCheck_Tooltip");
+
+            lblLblPC.Text = Loc.Get("Lbl_PC");
+            lblLblWindows.Text = Loc.Get("Lbl_Windows");
+            lblLblPowerShell.Text = Loc.Get("Lbl_PowerShell");
+            lblLblComponents.Text = Loc.Get("Lbl_Components");
+            lblStatsHeading.Text = Loc.Get("Stats_Heading");
+            lblStatsSubtitle.Text = Loc.Get("Stats_Subtitle");
+            lblStatsSummary.Text = Loc.Get("Stats_Summary");
+
+            lblBasicRepairHeading.Text = Loc.Get("Basic_RepairHeading");
+            lblTargetDiskBasic.Text = Loc.Get("Label_TargetDisk");
+            btnRefreshDrivesBasic.Content = Loc.Get("Btn_Refresh");
+            lblSubRepair.Text = Loc.Get("Sub_Repair");
+            btnSfcBasic.Content = Loc.Get("Btn_RepairWindows");
+            btnDismBasic.Content = Loc.Get("Btn_RecoverSystem");
+            btnChkDskBasic.Content = Loc.Get("Btn_CheckDisk");
+            btnDefragBasic.Content = Loc.Get("Btn_DefragDisk");
+            btnMaxPowerBasic.Content = Loc.Get("Btn_MaxPerformance");
+            lblSubSecurity.Text = Loc.Get("Sub_Security");
+            btnCreateRestorePointBasic.Content = Loc.Get("Btn_RestorePoint");
+            btnStartupManagerBasic.Content = Loc.Get("Btn_StartupManager");
+            btnFullRepairBasic.Content = Loc.Get("Btn_RepairAll");
+            lblSubAppStoreBasic.Text = Loc.Get("Sub_AppStore");
+            btnAppStoreBasic.Content = Loc.Get("Btn_AppStore");
+
+            lblBasicCleanHeading.Text = Loc.Get("Basic_CleanHeading");
+            btnTempBasic.Content = Loc.Get("Btn_TempCleanup");
+            btnDeepCleanBasic.Content = Loc.Get("Btn_DeepClean");
+            btnLogCleanBasic.Content = Loc.Get("Btn_ClearHistory");
+            lblSubInternet.Text = Loc.Get("Sub_Internet");
+            btnFlushDnsBasic.Content = Loc.Get("Btn_FixInternet");
+            btnResetNetBasic.Content = Loc.Get("Btn_RestartNetwork");
+            btnQoSBasic.Content = Loc.Get("Btn_SpeedNetwork");
+            btnFullCleanBasic.Content = Loc.Get("Btn_CleanAll");
+            lblTipHeading.Text = Loc.Get("Tip_Heading");
+            lblTipText.Text = Loc.Get("Tip_Text");
+
+            lblAdvSystemHeading.Text = Loc.Get("Adv_SystemHeading");
+            lblTargetDiskAdv.Text = Loc.Get("Label_TargetDiskAdv");
+            btnRefreshDrivesAdv.Content = Loc.Get("Btn_RefreshDrives");
+            btnSfcAdv.Content = Loc.Get("Btn_RunSFC");
+            btnDismAdv.Content = Loc.Get("Btn_RepairDISM");
+            btnChkDskAdv.Content = Loc.Get("Btn_RepairCHKDSK");
+            btnDefragAdv.Content = Loc.Get("Btn_DefragUnit");
+            btnMaxPowerAdv.Content = Loc.Get("Btn_HighPerf");
+            lblAdvNetworkHeading.Text = Loc.Get("Adv_NetworkHeading");
+            btnFlushDnsAdv.Content = Loc.Get("Btn_ClearDNSCache");
+            btnResetNetAdv.Content = Loc.Get("Btn_ResetWinsock");
+            btnQoSAdv.Content = Loc.Get("Btn_ConfigQoS");
+            lblSubShare.Text = Loc.Get("Sub_Share");
+            btnShareFilesAdv.Content = Loc.Get("Btn_ShareFiles");
+            lblShareDesc.Text = Loc.Get("Share_Desc");
+            lblSubSystemTools.Text = Loc.Get("Sub_SystemTools");
+            btnCreateRestorePointAdv.Content = Loc.Get("Btn_RestorePoint");
+            btnStartupManagerAdv.Content = Loc.Get("Btn_StartupManager");
+            btnAnalyzeUpdatesAdv.Content = Loc.Get("Btn_AnalyzeUpdates");
+            lblAdvMaintHeading.Text = Loc.Get("Adv_MaintHeading");
+            btnTempAdv.Content = Loc.Get("Btn_TempCleanAdv");
+            btnDeepCleanAdv.Content = Loc.Get("Btn_DeepCleanWinUpd");
+            btnLogCleanAdv.Content = Loc.Get("Btn_CleanLogsWinSxS");
+            lblSubAdvancedTools.Text = Loc.Get("Sub_AdvancedTools");
+            btnDeleteLockedFileAdv.Content = Loc.Get("Btn_LockedFiles");
+            btnCleanupDriversAdv.Content = Loc.Get("Btn_DriverCleanup");
+            btnWinUtilAdv.Content = Loc.Get("Btn_WinUtil");
+            btnWinUtilAdv.ToolTip = Loc.Get("Btn_WinUtil_Tip");
+            lblSubQuickToolsBasic.Text = "\U0001F9F0 " + Loc.Get("Btn_WinUtil");
+            btnQuickToolsBasic.Content = Loc.Get("Btn_QuickToolsOpen");
+            btnQuickToolsBasic.ToolTip = Loc.Get("Btn_WinUtil_Tip");
+            btnFullRepairAdv.Content = Loc.Get("Btn_OneClickRepair");
+            btnFullCleanAdv.Content = Loc.Get("Btn_OneClickClean");
+
+            lblRecHeading.Text = Loc.Get("Rec_Heading");
+            lblLogHeading.Text = Loc.Get("Log_Heading");
+            lblFooterNotice.Text = Loc.Get("Footer_Notice");
+            btnDiagnose.Content = Loc.Get("Btn_AnalyzePC");
+            btnManual.Content = Loc.Get("Btn_Manual");
+            btnRevert.Content = Loc.Get("Btn_Revert");
+
+            btnOmegaSettings.Content = Loc.Get("Btn_Settings");
+            QuickActions.RefreshLabels(this);
+            OfficeWindow.RefreshLabels(this);
+
+            Ui.SetStatus(Loc.Get("Status_Ready"));
+        }
+        catch (Exception ex)
+        {
+            Log.Write("! Error aplicando idioma: " + ex.Message);
+        }
+    }
+}

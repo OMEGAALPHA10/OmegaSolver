@@ -1,0 +1,59 @@
+# Manual das Ferramentas de uso rápido
+OmegaSolver V5.1.0 · Guia rapido da secao Ferramentas de uso rápido (modos basico e avancado).
+
+## Como funciona
+- O menu principal mostra seis secoes em cartoes. Clique em uma para abrir sua janela.
+- Cada ajuste tem um botao ON / OFF que le o estado real do sistema ao abrir a janela.
+- Os itens de acao (analisar, limpar, reiniciar) tem um botao Executar.
+- Todos os ajustes sao reversiveis: clique novamente para voltar ao estado anterior.
+- O botao Restaurar valores desliga de uma vez todos os ajustes ativos da secao.
+- A marca "requer reinicio" indica que o Windows aplicara a mudanca apos sair ou reiniciar.
+
+## Privacidade
+- Telemetria: define AllowTelemetry como 0 e desativa o servico DiagTrack.
+- ID de publicidade: desativa o identificador de anuncios do Windows.
+- Pesquisa Bing: remove os resultados da web do menu Iniciar.
+- Widgets: oculta o painel de noticias da barra de tarefas.
+- Historico de atividades: para de coletar o historico local de atividades.
+- Sugestoes: desativa sugestoes, conteudo promovido e instalacao silenciosa de apps.
+
+## Desempenho
+- Game DVR: desativa a gravacao em segundo plano de jogos.
+- Hibernacao: libera o hiberfil.sys (pode ocupar varios GB). Desligue apenas se nao usar hibernar.
+- Atraso de menus: define MenuShowDelay como 0 para menus instantaneos.
+- Alto desempenho: ativa o plano de energia de maximo desempenho.
+- Transparencia: desativa os efeitos de transparencia do Windows para economizar GPU.
+- Indice de pesquisa: para e desativa o servico WSearch. A pesquisa fica mais lenta.
+- Inicio rapido: desativa HiberbootEnabled. Recomendado se houver problemas ao desligar.
+
+## Interface
+- Extensoes: mostra as extensoes de arquivo no Explorador.
+- Arquivos ocultos: mostra arquivos e pastas ocultos.
+- Menu classico: traz de volta o menu de contexto classico do Windows 10.
+- Modo escuro: aplica o tema escuro a aplicativos e sistema.
+- God Mode: cria o atalho GodMode na area de trabalho.
+- Segundos: mostra os segundos no relogio da barra de tarefas.
+- Barra a esquerda: alinha os icones da barra de tarefas a esquerda.
+
+## Rede
+- DNS Cloudflare: configura 1.1.1.1 e 1.0.0.1 nos adaptadores ativos (mais rapido e privado).
+- Limpar cache DNS: limpa o cache de resolucao.
+- Reiniciar TCP/IP: executa netsh int ip reset. Requer reinicio.
+- Reiniciar Winsock: executa netsh winsock reset. Requer reinicio.
+
+## Atualizacoes
+- Pausar atualizacoes: desativa NoAutoUpdate e o servico wuauserv. Muito util em maquinas de teste.
+- Restaurar Windows Update: para servicos e renomeia SoftwareDistribution e catroot2 para forcar um download limpo.
+
+## Manutencao
+- Ponto de restauracao: cria um ponto com o nome do OmegaSolver.
+- Limpar temporarios: abre o mesmo fluxo de limpeza com seu relatorio popup.
+- Esvaziar lixeira: remove todo o conteudo da lixeira.
+- Reparar SFC: executa a verificacao e reparo de arquivos do sistema.
+- Reparar DISM: repara a imagem do Windows.
+
+## Avisos
+- O OmegaSolver precisa de permissoes de administrador; o manifesto ja as solicita.
+- Os ajustes de sistema afetam todos os usuarios do computador.
+- Se algo nao aplicar na hora, saia da conta ou reinicie para confirmar.
+- Toda mudanca fica registrada no log diario do OmegaSolver.

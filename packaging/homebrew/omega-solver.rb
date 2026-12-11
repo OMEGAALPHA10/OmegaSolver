@@ -1,8 +1,8 @@
 class OmegaSolver < Formula
   desc "Suite de diagnostico, mantenimiento y optimizacion OmegaSolver"
-  homepage "https://github.com/OMEGAALPHA10/OmegaSolver-HQ"
-  url "https://github.com/OMEGAALPHA10/OmegaSolver-HQ/archive/refs/heads/main.tar.gz"
-  version "5.1.0"
+  homepage "https://github.com/OMEGAALPHA10/OmegaSolver"
+  url "https://github.com/OMEGAALPHA10/OmegaSolver/archive/refs/heads/main.tar.gz"
+  version "5.1.1"
   license "GPL-3.0-or-later"
   depends_on "dotnet" => :build
   def install

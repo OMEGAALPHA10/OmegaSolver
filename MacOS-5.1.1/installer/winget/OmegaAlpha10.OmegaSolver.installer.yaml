@@ -1,0 +1,31 @@
+﻿# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.28.0.schema.json
+PackageIdentifier: OmegaAlpha10.OmegaSolver
+PackageVersion: 5.0.0
+InstallerLocale: en-US
+InstallerType: inno
+Scope: machine
+MinimumOSVersion: 10.0.17763.0
+InstallModes:
+  - interactive
+  - silent
+  - silentWithProgress
+InstallerSwitches:
+  Silent: /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP-
+  SilentWithProgress: /SILENT /SUPPRESSMSGBOXES /NORESTART /SP-
+UpgradeBehavior: install
+ReleaseDate: 2026-11-21
+AppsAndFeaturesEntries:
+  - DisplayName: OmegaSolver 5.0.0
+    DisplayVersion: 5.0.0
+    ProductCode: '{7C3F1B52-9A64-4E1B-9D2A-0F6B8C4E51D3}_is1'
+    InstallerType: inno
+Installers:
+  - Architecture: x64
+    InstallerUrl: https://github.com/OmegaAlpha10/OmegaSolver/releases/download/v5.0.0/OmegaSolver-Setup-5.0.0.exe
+    InstallerSha256: F7D378C73691E72E3201E4AF6B8876ED9BF5B4321C9DD5C8BF4090E327AE4A5A
+ManifestType: installer
+ManifestVersion: 1.28.0
+
+
+
+

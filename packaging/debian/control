@@ -1,5 +1,5 @@
 Package: omega-solver
-Version: 5.1.0
+Version: 5.1.1
 Section: utils
 Priority: optional
 Architecture: amd64
@@ -7,4 +7,4 @@ Depends: libc6 (>= 2.17), libssl3, libicu72 | libicu74
 Maintainer: OMEGA_ALPHA <omegasolver@users.noreply.github.com>
 Description: Suite de diagnostico, mantenimiento y optimizacion OmegaSolver
  Modulos de diagnóstico de hardware, limpieza, tweaks de privacidad y
- rendimiento. Version modular 5.1.0 multiplataforma.
+ rendimiento. Version modular 5.1.1 multiplataforma.

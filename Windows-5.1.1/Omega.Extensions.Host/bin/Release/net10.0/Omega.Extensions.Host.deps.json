@@ -1,0 +1,39 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "Omega.Extensions.Host/1.0.0": {
+        "dependencies": {
+          "Omega.Extensions.API": "1.0.0"
+        },
+        "runtime": {
+          "Omega.Extensions.Host.dll": {}
+        }
+      },
+      "Omega.Extensions.API/1.0.0": {
+        "runtime": {
+          "Omega.Extensions.API.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "Omega.Extensions.Host/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Omega.Extensions.API/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

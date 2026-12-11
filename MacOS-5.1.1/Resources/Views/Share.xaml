@@ -1,0 +1,331 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="@@shareWindowTitle@@"
+        Height="720" Width="780"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize"
+        WindowStyle="None" AllowsTransparency="False">
+        <!-- OMEGA-SCROLLBAR-SF -->
+    <Window.Resources>
+        <Style TargetType="ScrollBar">
+            <Setter Property="OverridesDefaultStyle" Value="True"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Width" Value="12"/>
+            <Setter Property="MinWidth" Value="12"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ScrollBar">
+                        <Grid Background="Transparent" SnapsToDevicePixels="True">
+                            <Track x:Name="PART_Track" IsDirectionReversed="True">
+                                <Track.DecreaseRepeatButton>
+                                    <RepeatButton Command="ScrollBar.PageUpCommand" Focusable="False">
+                                        <RepeatButton.Template>
+                                            <ControlTemplate TargetType="RepeatButton"><Border Background="Transparent"/></ControlTemplate>
+                                        </RepeatButton.Template>
+                                    </RepeatButton>
+                                </Track.DecreaseRepeatButton>
+                                <Track.Thumb>
+                                    <Thumb>
+                                        <Thumb.Template>
+                                            <ControlTemplate TargetType="Thumb">
+                                                <Border x:Name="TB" Background="{DynamicResource SFAccent}" CornerRadius="4" Margin="3,0,3,0" Opacity="0.6"/>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="TB" Property="Opacity" Value="1"/></Trigger>
+                                                    <Trigger Property="IsDragging" Value="True"><Setter TargetName="TB" Property="Opacity" Value="1"/></Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Thumb.Template>
+                                    </Thumb>
+                                </Track.Thumb>
+                                <Track.IncreaseRepeatButton>
+                                    <RepeatButton Command="ScrollBar.PageDownCommand" Focusable="False">
+                                        <RepeatButton.Template>
+                                            <ControlTemplate TargetType="RepeatButton"><Border Background="Transparent"/></ControlTemplate>
+                                        </RepeatButton.Template>
+                                    </RepeatButton>
+                                </Track.IncreaseRepeatButton>
+                            </Track>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+<Border Background="{DynamicResource SFPanelBg}" BorderBrush="{DynamicResource SFAccent}"
+            BorderThickness="2" CornerRadius="10">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Border Grid.Row="0" Background="{DynamicResource SFPanelBg}"
+                    BorderBrush="{DynamicResource SFAccent}" BorderThickness="0,0,0,2"
+                    CornerRadius="8,8,0,0" Padding="16,10,12,10">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="@@shareHeader@@" FontSize="17" FontWeight="Bold"
+                                   Foreground="{DynamicResource SFAccent}"/>
+                        <TextBlock Text="@@shareSubHeader@@"
+                                   FontSize="11" Foreground="{DynamicResource SFMuted}" Margin="0,2,0,0"/>
+                    </StackPanel>
+                    <Button x:Name="btnShareClose" Grid.Column="1" Content="&#x2715; "
+                            Width="40" Height="30" FontSize="13" FontWeight="Bold"
+                            Foreground="{DynamicResource SFMainText}" Background="Transparent"
+                            BorderThickness="0" Cursor="Hand" ToolTip="@@shareClose@@"/>
+                </Grid>
+            </Border>
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Margin="16">
+                <StackPanel>
+                    <Border Background="{DynamicResource SFCardBg}" CornerRadius="8" Padding="12"
+                            BorderBrush="{DynamicResource SFBorder}" BorderThickness="1" Margin="0,0,0,12">
+                        <StackPanel>
+                            <TextBlock Text="@@shareYourIPs@@"
+                                       FontSize="12" FontWeight="Bold" Foreground="{DynamicResource SFAccent}" Margin="0,0,0,6"/>
+                            <TextBox x:Name="txtMyIP" IsReadOnly="True"
+                                     Background="{DynamicResource SFInputBg}"
+                                     Foreground="{DynamicResource SFMainText}"
+                                     BorderBrush="{DynamicResource SFBorder}"
+                                     Padding="8" FontFamily="Consolas" FontSize="12"
+                                     Text="@@ipListStr@@" TextWrapping="Wrap" MinHeight="50"/>
+                            <Button x:Name="btnCopyIP" Content="@@shareCopyIP@@"
+                                    HorizontalAlignment="Left" Margin="0,6,0,0" Padding="10,5"
+                                    Background="{DynamicResource SFInputBg}"
+                                    Foreground="{DynamicResource SFMainText}"
+                                    BorderBrush="{DynamicResource SFBorder}" BorderThickness="1"
+                                    Cursor="Hand" FontSize="12"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Background="{DynamicResource SFCardBg}" CornerRadius="8" Padding="12"
+                            BorderBrush="{DynamicResource SFBorder}" BorderThickness="1" Margin="0,0,0,12">
+                        <StackPanel>
+                            <TextBlock Text="@@shareMethod@@" FontSize="12" FontWeight="Bold"
+                                       Foreground="{DynamicResource SFAccent}" Margin="0,0,0,6"/>
+                            <ComboBox x:Name="cmbShareMethod" Height="34" FontSize="12">
+                                <ComboBoxItem Content="@@shareMethod_Robocopy@@" IsSelected="True"/>
+                                <ComboBoxItem Content="@@shareMethod_FTP@@"/>
+                            </ComboBox>
+                            <TextBlock x:Name="lblMethodHint"
+                                       Text="@@shareHintRobocopy@@"
+                                       FontSize="10.5" Foreground="{DynamicResource SFMuted}"
+                                       TextWrapping="Wrap" Margin="0,6,0,0"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Background="{DynamicResource SFCardBg}" CornerRadius="8" Padding="12"
+                            BorderBrush="{DynamicResource SFBorder}" BorderThickness="1" Margin="0,0,0,12">
+                        <StackPanel>
+                            <TextBlock Text="@@shareRemoteDetails@@" FontSize="12" FontWeight="Bold"
+                                       Foreground="{DynamicResource SFAccent}" Margin="0,0,0,6"/>
+                            <TextBlock Text="@@shareRemoteIP@@" FontSize="11" Foreground="{DynamicResource SFMuted}" Margin="0,0,0,3"/>
+                            <TextBox x:Name="txtRemoteIP"
+                                     Background="{DynamicResource SFInputBg}"
+                                     Foreground="{DynamicResource SFMainText}"
+                                     BorderBrush="{DynamicResource SFBorder}"
+                                     Padding="8" FontFamily="Consolas" FontSize="12" Text="192.168.1.100"/>
+                            <StackPanel x:Name="panelSMB">
+    <TextBlock Text="@@shareShareName@@" FontSize="11"
+               Foreground="{DynamicResource SFMuted}" Margin="0,8,0,3"/>
+    <TextBox x:Name="txtShareName"
+             Background="{DynamicResource SFInputBg}"
+             Foreground="{DynamicResource SFMainText}"
+             BorderBrush="{DynamicResource SFBorder}"
+             Padding="8" FontFamily="Consolas" FontSize="12" Text="Users"/>
+
+    <!-- ══════════ Credenciales SMB ══════════ -->
+    <TextBlock Text="@@shareSmbUser@@" FontSize="11"
+               Foreground="{DynamicResource SFMuted}" Margin="0,8,0,3"/>
+    <TextBox x:Name="txtSmbUser"
+             Background="{DynamicResource SFInputBg}"
+             Foreground="{DynamicResource SFMainText}"
+             BorderBrush="{DynamicResource SFBorder}"
+             Padding="8" FontFamily="Consolas" FontSize="12" Text=""/>
+    <TextBlock Text="@@shareSmbPass@@" FontSize="11"
+               Foreground="{DynamicResource SFMuted}" Margin="0,8,0,3"/>
+    <PasswordBox x:Name="txtSmbPass"
+                 Background="{DynamicResource SFInputBg}"
+                 Foreground="{DynamicResource SFMainText}"
+                 BorderBrush="{DynamicResource SFBorder}"
+                 Padding="8" FontSize="12"/>
+
+                        <!-- ══════════ Opciones avanzadas de Robocopy (V4.4.3) ══════════ -->
+                    <Expander x:Name="expRoboOptions" Header="@@shareRoboOptions@@" IsExpanded="False"
+                              Foreground="{DynamicResource SFAccent}" FontSize="11" FontWeight="Bold"
+                              Margin="0,12,0,4">
+                      <StackPanel Margin="8,6,0,0">
+                        <TextBlock Text="Modo de copia" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource SFMuted}" Margin="0,4,0,2"/>
+                        <CheckBox x:Name="chkRoboE" Content="/E  Copiar subcarpetas vacias" IsChecked="True" Foreground="{DynamicResource SFMainText}" FontSize="11"/>
+                        <CheckBox x:Name="chkRoboMir" Content="/MIR  Espejo (borra extras en destino)" Foreground="{DynamicResource SFMainText}" FontSize="11"/>
+                        <CheckBox x:Name="chkRoboMove" Content="/MOVE  Mover (borra origen al terminar)" Foreground="{DynamicResource SFMainText}" FontSize="11"/>
+                        <CheckBox x:Name="chkRoboPurge" Content="/PURGE  Purgar destino" Foreground="{DynamicResource SFMainText}" FontSize="11"/>
+                        <TextBlock Text="Comportamiento" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource SFMuted}" Margin="0,8,0,2"/>
+                        <CheckBox x:Name="chkRoboMT" Content="/MT:16  Multihilo" IsChecked="True" Foreground="{DynamicResource SFMainText}" FontSize="11"/>
+                        <CheckBox x:Name="chkRoboZ" Content="/Z  Modo reiniciable" IsChecked="True" Foreground="{DynamicResource SFMainText}" FontSize="11"/>
+                        <CheckBox x:Name="chkRoboB" Content="/B  Copia de seguridad (ignora permisos)" Foreground="{DynamicResource SFMainText}" FontSize="11"/>
+                        <CheckBox x:Name="chkRoboTee" Content="/TEE  Consola + log" Foreground="{DynamicResource SFMainText}" FontSize="11"/>
+                        <CheckBox x:Name="chkRoboNP" Content="/NP  Sin progreso" IsChecked="True" Foreground="{DynamicResource SFMainText}" FontSize="11"/>
+                        <CheckBox x:Name="chkRoboETA" Content="/ETA  Tiempo estimado" Foreground="{DynamicResource SFMainText}" FontSize="11"/>
+                        <TextBlock Text="Filtrado" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource SFMuted}" Margin="0,8,0,2"/>
+                        <CheckBox x:Name="chkRoboXO" Content="/XO  Excluir mas antiguos en destino" Foreground="{DynamicResource SFMainText}" FontSize="11"/>
+                        <CheckBox x:Name="chkRoboXN" Content="/XN  Excluir mas nuevos en destino" Foreground="{DynamicResource SFMainText}" FontSize="11"/>
+                        <CheckBox x:Name="chkRoboXC" Content="/XC  Excluir cambiados" Foreground="{DynamicResource SFMainText}" FontSize="11"/>
+                        <CheckBox x:Name="chkRoboXJ" Content="/XJ  Excluir junctions" IsChecked="True" Foreground="{DynamicResource SFMainText}" FontSize="11"/>
+                        <CheckBox x:Name="chkRoboSL" Content="/SL  Copiar symlinks como enlaces" Foreground="{DynamicResource SFMainText}" FontSize="11"/>
+                        <TextBlock Text="Atributos" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource SFMuted}" Margin="0,8,0,2"/>
+                        <CheckBox x:Name="chkRoboCopyAll" Content="/COPYALL  Copiar TODO" Foreground="{DynamicResource SFMainText}" FontSize="11"/>
+                        <CheckBox x:Name="chkRoboDcopyT" Content="/DCOPY:T  Timestamps de directorios" Foreground="{DynamicResource SFMainText}" FontSize="11"/>
+                        <CheckBox x:Name="chkRoboV" Content="/V  Verboso" Foreground="{DynamicResource SFMainText}" FontSize="11"/>
+                        <CheckBox x:Name="chkRoboLog" Content="/LOG+  Log acumulativo" IsChecked="True" Foreground="{DynamicResource SFMainText}" FontSize="11"/>
+                        <TextBlock Text="Reintentos / espera (0-999)" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource SFMuted}" Margin="0,8,0,2"/>
+                        <Grid>
+                          <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/><ColumnDefinition Width="60"/>
+                            <ColumnDefinition Width="12"/>
+                            <ColumnDefinition Width="Auto"/><ColumnDefinition Width="60"/>
+                          </Grid.ColumnDefinitions>
+                          <TextBlock Grid.Column="0" Text="/R:" VerticalAlignment="Center" Foreground="{DynamicResource SFMainText}" FontSize="11"/>
+                          <TextBox x:Name="txtRoboR" Grid.Column="1" Text="2" Background="{DynamicResource SFInputBg}" Foreground="{DynamicResource SFMainText}" BorderBrush="{DynamicResource SFBorder}" Padding="4,2" FontSize="11"/>
+                          <TextBlock Grid.Column="3" Text="/W:" VerticalAlignment="Center" Foreground="{DynamicResource SFMainText}" FontSize="11"/>
+                          <TextBox x:Name="txtRoboW" Grid.Column="4" Text="2" Background="{DynamicResource SFInputBg}" Foreground="{DynamicResource SFMainText}" BorderBrush="{DynamicResource SFBorder}" Padding="4,2" FontSize="11"/>
+                        </Grid>
+                      </StackPanel>
+                    </Expander>
+
+    <TextBlock Text="@@shareRoboXD@@" FontSize="11"
+               Foreground="{DynamicResource SFMuted}" Margin="0,8,0,3"/>
+    <TextBox x:Name="txtRoboXD"
+             Background="{DynamicResource SFInputBg}"
+             Foreground="{DynamicResource SFMainText}"
+             BorderBrush="{DynamicResource SFBorder}"
+             Padding="8" FontFamily="Consolas" FontSize="12" Text=""/>
+
+    <TextBlock Text="@@shareRoboXF@@" FontSize="11"
+               Foreground="{DynamicResource SFMuted}" Margin="0,8,0,3"/>
+    <TextBox x:Name="txtRoboXF"
+             Background="{DynamicResource SFInputBg}"
+             Foreground="{DynamicResource SFMainText}"
+             BorderBrush="{DynamicResource SFBorder}"
+             Padding="8" FontFamily="Consolas" FontSize="12" Text=""/>
+
+    <TextBlock Text="@@shareRoboMinAge@@" FontSize="11"
+               Foreground="{DynamicResource SFMuted}" Margin="0,8,0,3"/>
+    <TextBox x:Name="txtRoboMinAge"
+             Background="{DynamicResource SFInputBg}"
+             Foreground="{DynamicResource SFMainText}"
+             BorderBrush="{DynamicResource SFBorder}"
+             Padding="8" FontFamily="Consolas" FontSize="12" Text=""/>
+</StackPanel>
+                            <StackPanel x:Name="panelFTP" Visibility="Collapsed">
+                                <Grid Margin="0,8,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="10"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="@@shareFtpPort@@" FontSize="11"
+                                                   Foreground="{DynamicResource SFMuted}" Margin="0,0,0,3"/>
+                                        <TextBox x:Name="txtFtpPort"
+                                                 Background="{DynamicResource SFInputBg}"
+                                                 Foreground="{DynamicResource SFMainText}"
+                                                 BorderBrush="{DynamicResource SFBorder}"
+                                                 Padding="8" FontFamily="Consolas" FontSize="12" Text="2121"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock Text="@@shareFtpPath@@" FontSize="11"
+                                                   Foreground="{DynamicResource SFMuted}" Margin="0,0,0,3"/>
+                                        <TextBox x:Name="txtFtpPath"
+                                                 Background="{DynamicResource SFInputBg}"
+                                                 Foreground="{DynamicResource SFMainText}"
+                                                 BorderBrush="{DynamicResource SFBorder}"
+                                                 Padding="8" FontFamily="Consolas" FontSize="12" Text="/"/>
+                                    </StackPanel>
+                                </Grid>
+                                <TextBlock Text="@@shareFtpUser@@" FontSize="11"
+                                           Foreground="{DynamicResource SFMuted}" Margin="0,8,0,3"/>
+                                <TextBox x:Name="txtFtpUser"
+                                         Background="{DynamicResource SFInputBg}"
+                                         Foreground="{DynamicResource SFMainText}"
+                                         BorderBrush="{DynamicResource SFBorder}"
+                                         Padding="8" FontFamily="Consolas" FontSize="12" Text="anonymous"/>
+                                <TextBlock Text="@@shareFtpPass@@" FontSize="11"
+                                           Foreground="{DynamicResource SFMuted}" Margin="0,8,0,3"/>
+                                <PasswordBox x:Name="txtFtpPass"
+                                             Background="{DynamicResource SFInputBg}"
+                                             Foreground="{DynamicResource SFMainText}"
+                                             BorderBrush="{DynamicResource SFBorder}"
+                                             Padding="8" FontSize="12"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                    <Border Background="{DynamicResource SFCardBg}" CornerRadius="8" Padding="12"
+                            BorderBrush="{DynamicResource SFBorder}" BorderThickness="1" Margin="0,0,0,12">
+                        <StackPanel>
+                            <TextBlock Text="@@shareLocalFolder@@" FontSize="12" FontWeight="Bold"
+                                       Foreground="{DynamicResource SFAccent}" Margin="0,0,0,6"/>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBox x:Name="txtLocalFolder" Grid.Column="0"
+                                         Background="{DynamicResource SFInputBg}"
+                                         Foreground="{DynamicResource SFMainText}"
+                                         BorderBrush="{DynamicResource SFBorder}"
+                                         Padding="8" FontFamily="Consolas" FontSize="12"
+                                         Text="@@env@@:USERPROFILE\Desktop"/>
+                                <Button x:Name="btnBrowseFolder" Grid.Column="1" Content="@@shareBrowse@@"
+                                        Margin="6,0,0,0" Padding="10,8"
+                                        Background="{DynamicResource SFInputBg}"
+                                        Foreground="{DynamicResource SFMainText}"
+                                        BorderBrush="{DynamicResource SFBorder}" BorderThickness="1"
+                                        Cursor="Hand" FontSize="12"/>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                    <Border Background="{DynamicResource SFCardBg}" CornerRadius="8" Padding="12"
+                            BorderBrush="{DynamicResource SFBorder}" BorderThickness="1" Margin="0,0,0,12">
+                        <StackPanel>
+                            <TextBlock Text="@@shareDirection@@" FontSize="12" FontWeight="Bold"
+                                       Foreground="{DynamicResource SFAccent}" Margin="0,0,0,6"/>
+                            <RadioButton x:Name="radSend" Content="@@shareSend@@" IsChecked="True"
+                                         Foreground="{DynamicResource SFMainText}" FontSize="12" Margin="0,4,0,4"/>
+                            <RadioButton x:Name="radReceive" Content="@@shareReceive@@"
+                                         Foreground="{DynamicResource SFMainText}" FontSize="12" Margin="0,4,0,4"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Background="{DynamicResource SFCardBg}" CornerRadius="8" Padding="12"
+                            BorderBrush="{DynamicResource SFBorder}" BorderThickness="1" Margin="0,0,0,12">
+                        <StackPanel>
+                            <TextBlock Text="@@shareStatus@@" FontSize="12" FontWeight="Bold"
+                                       Foreground="{DynamicResource SFAccent}" Margin="0,0,0,6"/>
+                            <TextBox x:Name="txtShareLog" Height="120" IsReadOnly="True"
+                                     Background="{DynamicResource SFInputBg}"
+                                     Foreground="{DynamicResource SFAccent}"
+                                     BorderBrush="{DynamicResource SFBorder}"
+                                     FontFamily="Consolas" FontSize="11"
+                                     TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Padding="8"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+            <Border Grid.Row="2" Background="{DynamicResource SFPanelBg}"
+                    BorderBrush="{DynamicResource SFBorder}" BorderThickness="0,2,0,0"
+                    CornerRadius="0,0,8,8" Padding="12">
+                <Grid>
+                    <Button x:Name="btnShareStart" Content="@@shareStartTransfer@@"
+                            HorizontalAlignment="Right" MinWidth="200" Height="42"
+                            FontSize="14" FontWeight="Bold" Foreground="#FFFFFF"
+                            Background="{DynamicResource SFAccent}"
+                            BorderThickness="0" Cursor="Hand"/>
+                    <Button x:Name="btnShareCancel" Content="@@shareCancel@@"
+                            HorizontalAlignment="Left" MinWidth="120" Height="42" FontSize="13"
+                            Foreground="{DynamicResource SFMainText}" Background="Transparent"
+                            BorderBrush="{DynamicResource SFBorder}" BorderThickness="1" Cursor="Hand"/>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

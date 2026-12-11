@@ -1,0 +1,58 @@
+[
+    {
+        "PT":  "Todas",
+        "Icon":  "✨",
+        "EN":  "All",
+        "Id":  "all",
+        "ES":  "Todas"
+    },
+    {
+        "PT":  "Navegadores",
+        "Icon":  "🌐",
+        "EN":  "Browsers",
+        "Id":  "browsers",
+        "ES":  "Navegadores"
+    },
+    {
+        "PT":  "Utilidades",
+        "Icon":  "🧰",
+        "EN":  "Utilities",
+        "Id":  "utils",
+        "ES":  "Utilidades"
+    },
+    {
+        "PT":  "Desenvolvimento",
+        "Icon":  "💻",
+        "EN":  "Development",
+        "Id":  "dev",
+        "ES":  "Desarrollo"
+    },
+    {
+        "PT":  "Multimedia",
+        "Icon":  "🎬",
+        "EN":  "Multimedia",
+        "Id":  "media",
+        "ES":  "Multimedia"
+    },
+    {
+        "PT":  "Comunicacao",
+        "Icon":  "💬",
+        "EN":  "Communication",
+        "Id":  "comms",
+        "ES":  "Comunicacion"
+    },
+    {
+        "PT":  "Gaming",
+        "Icon":  "🎮",
+        "EN":  "Gaming",
+        "Id":  "gaming",
+        "ES":  "Gaming"
+    },
+    {
+        "PT":  "Sistema",
+        "Icon":  "⚙️",
+        "EN":  "System",
+        "Id":  "system",
+        "ES":  "Sistema"
+    }
+]

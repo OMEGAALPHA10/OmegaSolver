@@ -1,0 +1,46 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    OmegaSolver para macOS (BETA PRIVADA v5.1.0-beta-macos).
+    Proyecto hermano del original WPF: no modifica la compilacion de Windows.
+    Se compila CRUZADO desde Windows con: dotnet publish -r osx-arm64 / osx-x64.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>OmegaSolver</AssemblyName>
+    <RootNamespace>OmegaSolver</RootNamespace>
+    <Version>5.1.0-beta-macos</Version>
+    <FileVersion>5.1.0.0</FileVersion>
+    <AssemblyVersion>5.1.0.0</AssemblyVersion>
+    <Company>OmegaAlpha10</Company>
+    <Product>OmegaSolver</Product>
+    <AssemblyTitle>OmegaSolver</AssemblyTitle>
+    <Description>Beta privada macOS: diagnostico, limpieza y mantenimiento</Description>
+    <Copyright>Copyright (C) 2026 OmegaAlpha10 - GPLv3</Copyright>
+    <SatelliteResourceLanguages>en;es;pt</SatelliteResourceLanguages>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.3.2" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.3.2" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.2" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="11.3.2" />
+    <PackageReference Include="Avalonia.Diagnostics" Version="11.3.2" Condition="'$(Configuration)' == 'Debug'" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Mismos recursos embebidos que la V5 de Windows, mismos LogicalName. -->
+    <EmbeddedResource Include="Assets\strings.json" LogicalName="OmegaSolver.Resources.strings.json" />
+    <EmbeddedResource Include="Assets\strings_v5.json" LogicalName="OmegaSolver.Resources.strings_v5.json" />
+    <EmbeddedResource Include="Assets\themes.json" LogicalName="OmegaSolver.Resources.themes.json" />
+    <EmbeddedResource Include="Assets\omega-logo.b64" LogicalName="OmegaSolver.Resources.omega-logo.b64" />
+  </ItemGroup>
+
+</Project>

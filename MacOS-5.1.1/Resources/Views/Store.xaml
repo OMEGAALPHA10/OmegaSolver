@@ -1,0 +1,208 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        Title="Omega App Store" Height="760" Width="1100"
+        WindowStartupLocation="CenterOwner" ResizeMode="CanResize"
+        WindowStyle="None" AllowsTransparency="False">
+    <shell:WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="0" ResizeBorderThickness="6"
+                      GlassFrameThickness="0" CornerRadius="0"
+                      UseAeroCaptionButtons="False"/>
+    </shell:WindowChrome.WindowChrome>
+    <Window.Resources>
+        <Style TargetType="ScrollBar">
+            <Setter Property="OverridesDefaultStyle" Value="True"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Width" Value="12"/>
+            <Setter Property="MinWidth" Value="12"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ScrollBar">
+                        <Grid Background="Transparent" SnapsToDevicePixels="True">
+                            <Track x:Name="PART_Track" IsDirectionReversed="True">
+                                <Track.DecreaseRepeatButton>
+                                    <RepeatButton Command="ScrollBar.PageUpCommand" Focusable="False">
+                                        <RepeatButton.Template>
+                                            <ControlTemplate TargetType="RepeatButton"><Border Background="Transparent"/></ControlTemplate>
+                                        </RepeatButton.Template>
+                                    </RepeatButton>
+                                </Track.DecreaseRepeatButton>
+                                <Track.Thumb>
+                                    <Thumb>
+                                        <Thumb.Template>
+                                            <ControlTemplate TargetType="Thumb">
+                                                <Border x:Name="TB" Background="{DynamicResource ASAccent}" CornerRadius="4" Margin="3,0,3,0" Opacity="0.6"/>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="TB" Property="Opacity" Value="1"/></Trigger>
+                                                    <Trigger Property="IsDragging" Value="True"><Setter TargetName="TB" Property="Opacity" Value="1"/></Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Thumb.Template>
+                                    </Thumb>
+                                </Track.Thumb>
+                                <Track.IncreaseRepeatButton>
+                                    <RepeatButton Command="ScrollBar.PageDownCommand" Focusable="False">
+                                        <RepeatButton.Template>
+                                            <ControlTemplate TargetType="RepeatButton"><Border Background="Transparent"/></ControlTemplate>
+                                        </RepeatButton.Template>
+                                    </RepeatButton>
+                                </Track.IncreaseRepeatButton>
+                            </Track>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+    <Border Background="{DynamicResource ASPanelBg}" BorderBrush="{DynamicResource ASAccent}"
+            BorderThickness="2" CornerRadius="12">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Border Grid.Row="0" Background="{DynamicResource ASHeaderBg}" CornerRadius="10,10,0,0"
+                    BorderBrush="{DynamicResource ASAccent}" BorderThickness="0,0,0,2" Padding="20,16,16,16">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                        <StackPanel>
+                            <TextBlock Text="@@T:Title@@" FontSize="20" FontWeight="Bold" Foreground="{DynamicResource ASAccent}"/>
+                            <TextBlock Text="@@T:Subtitle@@" FontSize="11" Foreground="{DynamicResource ASMuted}" Margin="0,2,0,0"/>
+                        </StackPanel>
+                    </StackPanel>
+                    <Border Grid.Column="1" Background="{DynamicResource ASInputBg}"
+                            BorderBrush="{DynamicResource ASBorder}" BorderThickness="1"
+                            CornerRadius="20" Padding="14,8" Margin="24,0,24,0" VerticalAlignment="Center">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Path Grid.Column="0" Data="M11 4 A7 7 0 1 1 11 18 A7 7 0 0 1 11 4 Z M16 16 L21 21"
+                                  Stroke="{DynamicResource ASMuted}" StrokeThickness="1.5"
+                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                  Width="14" Height="14" Stretch="Uniform"
+                                  VerticalAlignment="Center" Margin="0,0,8,0"/>
+                            <TextBox x:Name="txtSearch" Grid.Column="1" Background="Transparent" BorderThickness="0"
+                                     Foreground="{DynamicResource ASMainText}" FontSize="13"
+                                     Text="@@T:Search@@" Tag="placeholder" VerticalContentAlignment="Center"/>
+                        </Grid>
+                    </Border>
+                    <Button x:Name="btnLiveSearch" Grid.Column="2" Content="Winget Live"
+                            Padding="12,6" Margin="0,0,10,0"
+                            FontSize="12" FontWeight="Bold"
+                            Foreground="{DynamicResource ASMainText}"
+                            Background="{DynamicResource ASInputBg}"
+                            BorderBrush="{DynamicResource ASBorder}" BorderThickness="1"
+                            Cursor="Hand" VerticalAlignment="Center"/>
+                    <Button x:Name="btnStoreClose" Grid.Column="3" Content="×" Width="40" Height="34"
+                            FontSize="14" FontWeight="Bold" Foreground="{DynamicResource ASMainText}"
+                            Background="Transparent" BorderThickness="0" Cursor="Hand"/>
+                </Grid>
+            </Border>
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="220"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Border Grid.Column="0" Background="{DynamicResource ASSidebarBg}"
+                        BorderBrush="{DynamicResource ASBorder}" BorderThickness="0,0,1,0" CornerRadius="0,0,0,10">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel x:Name="stackCategories" Margin="12,16,12,16"/>
+                    </ScrollViewer>
+                </Border>
+                <Grid Grid.Column="1">
+                    <ScrollViewer x:Name="scrollApps" VerticalScrollBarVisibility="Auto" Padding="20">
+                        <StackPanel>
+                            <TextBlock x:Name="lblResults" FontSize="12" Foreground="{DynamicResource ASMuted}" Margin="0,0,0,14"/>
+                            <WrapPanel x:Name="panelApps" Orientation="Horizontal"/>
+                        </StackPanel>
+                    </ScrollViewer>
+                    <Border x:Name="panelDetail" Visibility="Collapsed" Background="{DynamicResource ASPanelBg}">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="30">
+                            <StackPanel>
+                                <Button x:Name="btnBack" Content="@@T:Back@@" HorizontalAlignment="Left"
+                                        Background="Transparent" Foreground="{DynamicResource ASAccent}"
+                                        BorderThickness="0" Cursor="Hand" FontSize="13" FontWeight="Bold" Margin="0,0,0,20"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Border Grid.Column="0" Width="140" Height="140" CornerRadius="16"
+                                            Background="{DynamicResource ASCardBg}"
+                                            BorderBrush="{DynamicResource ASBorder}" BorderThickness="1" Margin="0,0,24,0">
+                                        <Image x:Name="lblDetailIcon" Stretch="Uniform" Width="100" Height="100" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Top">
+                                        <TextBlock x:Name="lblDetailName" FontSize="28" FontWeight="Bold"
+                                                   Foreground="{DynamicResource ASMainText}" TextWrapping="Wrap"/>
+                                        <TextBlock x:Name="lblDetailPublisher" FontSize="13"
+                                                   Foreground="{DynamicResource ASMuted}" Margin="0,4,0,12"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                            <TextBlock x:Name="lblDetailRating" FontSize="12" Foreground="{DynamicResource ASAccent}" Margin="0,0,16,0"/>
+                                            <TextBlock x:Name="lblDetailSize" FontSize="12" Foreground="{DynamicResource ASMuted}" Margin="0,0,16,0"/>
+                                            <TextBlock x:Name="lblDetailCategory" FontSize="12" Foreground="{DynamicResource ASMuted}"/>
+                                        </StackPanel>
+                                        <StackPanel Orientation="Horizontal" Margin="0,20,0,0">
+                                            <Button x:Name="btnDetailInstall" Content="@@T:Install@@" Width="160" Height="44"
+                                                    FontSize="14" FontWeight="Bold" Foreground="#000"
+                                                    Background="{DynamicResource ASAccent}" BorderThickness="0"
+                                                    Cursor="Hand" Margin="0,0,10,0"/>
+                                            <Button x:Name="btnDetailOpen" Content="@@T:Open@@" Width="130" Height="44"
+                                                    FontSize="14" FontWeight="Bold" Foreground="{DynamicResource ASMainText}"
+                                                    Background="{DynamicResource ASCardBg}"
+                                                    BorderBrush="{DynamicResource ASBorder}" BorderThickness="1"
+                                                    Cursor="Hand" Margin="0,0,10,0" Visibility="Collapsed"/>
+                                            <Button x:Name="btnDetailUninstall" Content="@@T:Uninstall@@" Width="160" Height="44"
+                                                    FontSize="14" FontWeight="Bold" Foreground="#FFFFFF"
+                                                    Background="#8B1F1F" BorderThickness="0" Cursor="Hand" Visibility="Collapsed"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Grid>
+                                <Border Margin="0,24,0,0" Padding="16" Background="{DynamicResource ASCardBg}"
+                                        BorderBrush="{DynamicResource ASBorder}" BorderThickness="1" CornerRadius="12">
+                                    <StackPanel>
+                                        <TextBlock Text="Captura en vivo" FontSize="14" FontWeight="Bold"
+                                                   Foreground="{DynamicResource ASAccent}" Margin="0,0,0,10"/>
+                                        <Border CornerRadius="8" ClipToBounds="True" Height="240"
+                                                Background="{DynamicResource ASInputBg}"
+                                                BorderBrush="{DynamicResource ASBorder}" BorderThickness="1">
+                                            <Image x:Name="imgAppPreview" Stretch="UniformToFill"/>
+                                        </Border>
+                                        <TextBlock Text="Si la imagen no carga, revisa tu conexión a Internet."
+                                                   FontSize="10" Foreground="{DynamicResource ASMuted}" Margin="0,8,0,0"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Margin="0,24,0,0" Padding="16" Background="{DynamicResource ASCardBg}"
+                                        BorderBrush="{DynamicResource ASBorder}" BorderThickness="1" CornerRadius="12">
+                                    <StackPanel>
+                                        <TextBlock Text="Cómo usar esta app" FontSize="14" FontWeight="Bold"
+                                                   Foreground="{DynamicResource ASAccent}" Margin="0,0,0,10"/>
+                                        <TextBlock x:Name="txtAppHowTo" FontSize="12" LineHeight="20"
+                                                   Foreground="{DynamicResource ASMainText}" TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Margin="0,32,0,0" Padding="20" Background="{DynamicResource ASCardBg}"
+                                        BorderBrush="{DynamicResource ASBorder}" BorderThickness="1" CornerRadius="12">
+                                    <StackPanel>
+                                        <TextBlock Text="@@T:About@@" FontSize="14" FontWeight="Bold"
+                                                   Foreground="{DynamicResource ASAccent}" Margin="0,0,0,12"/>
+                                        <TextBlock x:Name="lblDetailDesc" FontSize="13" LineHeight="22"
+                                                   Foreground="{DynamicResource ASMainText}" TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </Border>
+                </Grid>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>
