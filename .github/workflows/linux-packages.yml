@@ -38,8 +38,10 @@ jobs:
           dpkg-deb --build debpkg omega-solver_5.1.0_amd64.deb
       - name: RPM
         run: |
-          sudo apt-get install -y rpm rpmdevtools
-          rpmdev-setuptree
+          sudo apt-get update -qq
+          sudo apt-get install -y rpm
+          mkdir -p ~/rpmbuild/RPMS/x86_64
+          echo "%_topdir $HOME/rpmbuild" > ~/.rpmmacros
           mkdir -p ~/rpmbuild/SOURCES/pkg/packaging/linux
           cp out/* ~/rpmbuild/SOURCES/pkg/
           cp packaging/linux/omega-solver.desktop ~/rpmbuild/SOURCES/pkg/packaging/linux/
@@ -47,6 +49,7 @@ jobs:
           rpmbuild -bb packaging/rpm/omegasolver.spec
           cp ~/rpmbuild/RPMS/x86_64/*.rpm .
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: paquetes-linux
           path: |
