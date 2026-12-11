@@ -17,6 +17,8 @@ jobs:
         run: |
           CSPROJ=$(find . -name '*.csproj' | head -1)
           dotnet publish "$CSPROJ" -c Release -r linux-x64 --self-contained true -p:PublishSingleFile=true -o out
+          BIN=$(find out -maxdepth 1 -type f -executable | head -1)
+          [ -f out/OmegaSolverLinux ] || mv "$BIN" out/OmegaSolverLinux
           tar czf omega-solver-5.1.0-linux-x64.tar.gz -C out .
           cp packaging/linux/omega-solver.desktop omega-solver.desktop
       - name: AppImage
