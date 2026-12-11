@@ -39,7 +39,7 @@ OmegaSolver/
 ├── packaging/            # deb, rpm, AppImage, AUR (PKGBUILD), Flatpak, Homebrew
 ├── Formula/              # Fórmula Homebrew instalable por URL
 ├── .github/workflows/    # CI: compila y publica los 4 paquetes Linux
-├── docs/                 # Guías de publicación (AUR, Flathub, Copr, PPA, MacPorts)
+├── guias/                # Guías de publicación (AUR, Flathub, Copr, PPA, MacPorts)
 └── web/                  # Web oficial (GitHub Pages)
 ```
 

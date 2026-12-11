@@ -23,7 +23,7 @@ Todas las versiones de todas las plataformas se registran aquí. El formato sigu
 - `Formula/omega-solver.rb` — fórmula Homebrew instalable directamente por URL
   desde este repositorio (sustituye al tap `homebrew-omegasolver`, eliminado).
 - `packaging/` — recetas listas para AUR (PKGBUILD), Flatpak, Debian y RPM.
-- `docs/PUBLICACION-CUENTAS.md` — guía paso a paso para publicar en AUR,
+- `guias/PUBLICACION-CUENTAS.md` — guía paso a paso para publicar en AUR,
   Flathub, Copr, PPA/Launchpad, MacPorts y Homebrew-core.
 - **Web oficial optimizada** (`web/`, servida en GitHub Pages): carga diferida
   de imágenes (`loading="lazy"` + `decoding="async"`), metadatos SEO completos
