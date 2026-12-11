@@ -21,5 +21,5 @@ install -m 644 packaging/linux/omega-solver.desktop %{buildroot}%{_datadir}/appl
 %{_bindir}/omegasolver
 %{_datadir}/applications/omega-solver.desktop
 %changelog
-* Wed Dec 11 2026 OMEGA_ALPHA <omegasolver@users.noreply.github.com> - 5.1.0-1
+* Fri Dec 11 2026 OMEGA_ALPHA <omegasolver@users.noreply.github.com> - 5.1.0-1
 - Primera version empaquetada (5.1.0 unificada multiplataforma)
