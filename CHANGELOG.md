@@ -1,54 +1,200 @@
-# Changelog — OmegaSolver
+# Historial de Cambios - OmegaSolver
 
-Todas las versiones de todas las plataformas se registran aquí. El formato sigue
-[Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/) y el versionado es
-[SemVer](https://semver.org/lang/es/).
+## [5.0.0] - 2026-11-21
 
-> Nota de versionado: desde 5.1.1, todas las plataformas (Windows / Linux / macOS)
-> comparten **la misma versión**, porque comparten el mismo motor. Un cambio de SO
-> no es una mejora de producto: no se crean versiones separadas por plataforma.
-
-## [5.1.1] — 2026-12-11
+### Añadido
+- **Aplicación nativa en C#**: OmegaSolver deja de ser un script de PowerShell y pasa a una aplicación WPF sobre **.NET 10**, publicada como **un único `OmegaSolver.exe` autocontenido**. No requiere instalar PowerShell ni .NET: el runtime viaja dentro del ejecutable.
+- **Instalador con dos modos** (Inno Setup 6): **instalación completa** (accesos directos, desinstalador, tareas de Windows y datos en `%ProgramData%\OmegaSolver`) o **versión portátil** (sin iconos ni tareas; datos en `OmegaSolver-data` junto al `.exe`). También se puede forzar con `/PORTABLE=1`.
+- **Herramientas de uso rápido**: menú por secciones con ajustes ON/OFF y **manual propio integrado**, disponible tanto en **modo básico** como en **modo avanzado**, con **punto de restauración** antes de aplicar cambios.
+- **Reporte de limpieza emergente**: tras cada limpieza se muestra qué se eliminó, cuánto espacio se liberó y en qué rutas.
+- **Modos de consola para usuarios avanzados**: `--version`, `--selftest`, `--uicheck`, `--datacheck`, `--clean-safe`, `--restore-point` y `--cleanup-targets`.
+- **Manifiestos de winget** (esquema 1.10.0) para `OmegaAlpha10.OmegaSolver`, con instalador Inno y hash del setup; validados localmente con `winget validate`.
+- **ZIP de código fuente** adjunto a la release (`OmegaSolver-5.0.0-source.zip`) para cumplir con la GPLv3.
+- **Firma digital del `.exe` y del instalador** (`CN=OMEGA_ALPHA`, SHA-256 con timestamp de DigiCert), junto con `SHA256SUMS.txt` y el certificado público `.cer`.
 
 ### Cambiado
-- **Repositorio unificado**: Windows, Linux y macOS viven ahora en `OmegaSolver`
-  (este repo) en carpetas `Windows-5.1.1/`, `Linux-5.1.1/` y `MacOS-5.1.1/`.
-  Ya no existen repos separados ni taps externos de Homebrew.
-- Renumeración de las carpetas 5.1.0 → **5.1.1** (mismo motor, mismo número en
-  todas las plataformas).
+- **Arquitectura**: de un árbol de 170 archivos PowerShell con lanzador PS12EXE a **un único `.exe` nativo de 59,8 MB**. El XAML y las traducciones se conservan como **recursos incrustados**, con los mismos marcadores `@@clave@@` de la versión scripted.
+- **Interfaz**: idéntica a la V4.4.4 —mismos paneles, botones, textos, temas y animaciones—, con los ajustes mínimos que exige la nueva arquitectura.
+- **Distribución**: ya no se descarga un ZIP modular ni hace falta mantener `App.ps1` junto al ejecutable. La **V4.4.4 se conserva** como release histórica.
+- **Autolimpieza ampliada**: por intervalo, **diaria a una hora fija** o **al iniciar Windows**, con cierre opcional de navegadores.
+- **Panel de Ajustes reorganizado**: comportamiento, perfil, autolimpieza, rutas, botones personalizados y opciones avanzadas en un solo lugar; idioma y tema permanecen en la barra principal.
+- **Idiomas y temas**: **738 claves por idioma** (ES / EN / PT) y **18 temas + 6 subpaletas**, verificados con `--datacheck`.
+- **Datos**: instalada usa `%ProgramData%\OmegaSolver`; portátil usa `OmegaSolver-data` junto al `.exe`. Los ajustes de la V4 **no se migran automáticamente**.
+
+### Rendimiento
+Medido en la misma PC (Celeron N3350, 4 GB de RAM, disco mecánico, Defender activo), ejecutando el `.exe` oficial de cada versión con permisos de administrador y usando la mediana de las ejecuciones válidas:
+
+- **Arranque hasta la ventana**: ~27,4 s (V4.4.4) → **~12,9 s** (V5.0.0). **2,1× más rápido** (−53 %).
+- **CPU hasta la ventana**: ~9,8 s → **~3,6 s**. **≈2,6× menos**.
+- **RAM en reposo**: ~216 MB → **~271 MB** (+25 %, +55 MB) por el runtime nativo de WPF. Coste fijo y estable.
+- **Distribución**: 170 archivos (~1,5 MB) → **1 `.exe` (59,8 MB)**. Menos fricción con antivirus/SmartScreen: un solo binario firmado en lugar de 170 scripts.
+
+### Corregido
+- **Script de firma** (`scripts\sign-release.ps1`): detección de la raíz del proyecto sin depender del directorio actual, carga del PFX con fallback de flags (`EphemeralKeySet` → `Exportable` → `DefaultKeySet`), servidores de timestamp alternativos y aceptación de certificados autofirmados (`UnknownError` / `NotTrusted`) verificando el cambio de hash y la huella del firmante.
+- **Etiqueta duplicada en modo básico**: el encabezado y el botón de "Herramientas de uso rápido" mostraban el mismo texto; el botón ahora dice **"Abrir herramientas"** en ES / EN / PT.
+- **Proporción del botón Guardar** en Ajustes: corregido el tamaño del pie (Guardar / Cancelar / Logs).
+- **Sección "Apariencia" duplicada** en Ajustes: eliminada; los controles de terminal y fondo quedaron dentro de **Comportamiento**.
+
+### Documentación
+- **README reescrito para la V5**: arquitectura nativa, instalación (instalador / portátil / winget), rendimiento medido, firma, requisitos, datos generados, compilación y solución de problemas.
+- **Notas de la release V5.0.0** con destacados, tabla de rendimiento y contenido de la release.
+- **Código fuente publicado** en el repositorio y como ZIP en la release, con instrucciones de compilación, firma y validación de winget.
+
+### Licencia
+- Distribuido bajo la licencia GNU General Public License v3.0 (GPL-3.0).
+
+---
+
+## [4.4.4] - 2026-10-25
 
 ### Añadido
-- **Release v5.1.1 multiplataforma** con paquetes Linux generados por CI:
-  AppImage, `.deb` (Debian/Ubuntu), `.rpm` (Fedora/RHEL), `tar.gz` universal.
-- `Formula/omega-solver.rb` — fórmula Homebrew instalable directamente por URL
-  desde este repositorio (sustituye al tap `homebrew-omegasolver`, eliminado).
-- `packaging/` — recetas listas para AUR (PKGBUILD), Flatpak, Debian y RPM.
-- `guias/PUBLICACION-CUENTAS.md` — guía paso a paso para publicar en AUR,
-  Flathub, Copr, PPA/Launchpad, MacPorts y Homebrew-core.
-- **Web oficial optimizada** (`web/`, servida en GitHub Pages): carga diferida
-  de imágenes (`loading="lazy"` + `decoding="async"`), metadatos SEO completos
-  (canonical, OpenGraph, theme-color, preconnect), `robots.txt`, `sitemap.xml`
-  y clave **IndexNow** para indexación inmediata en buscadores.
-- Estructura documentada de PE (OmegaUtility) en el README raíz.
+- **Instalador de Office (modo avanzado)**: descarga e instala Microsoft Office con la **Office Deployment Tool oficial**, directo desde los servidores de Microsoft.
+  - Suites disponibles: **Microsoft 365, Office LTSC 2024, Office 2021, Office 2019 y Office 2016**.
+  - En **Windows 7 / 8.x** solo se ofrece Office 2016 (la última compatible con ese sistema).
+  - **Aplicaciones individuales**: elige una a una entre Word, Excel, PowerPoint, Outlook, OneNote, Publisher, Access, OneDrive y Teams — las no elegidas se excluyen de la instalación.
+  - Arquitectura **x64 / x86**, canal de actualización (365) e idioma (es-es / en-us / pt-br).
+  - La activación de Office requiere la **licencia propia** del usuario (cuenta o clave de Microsoft).
+- **Panel de Ajustes** (botón ⚙ junto a "Analizar PC"):
+  - **Botones personalizados**: crea botones con el nombre que quieras que ejecutan tus scripts `.ps1`, `.cmd` o `.bat`.
+  - **Rutas de limpieza personalizadas**: carpetas del usuario que se limpian con cualquier botón de limpieza existente.
+  - **Autolimpieza programada**: cada X minutos (a elección del usuario), con opción de ejecución en **segundo plano** sin ventanas.
+  - **Log a disco** con botón para abrir la carpeta de logs.
+- **Perfil del equipo al primer inicio**: elige entre equipo **EMPRESARIAL** o **DE HOGAR**. Con perfil empresarial se desactivan las acciones que pueden chocar con las políticas de dominio (GPO): restablecer red, QoS, plan de energía, limpiezas profundas, CHKDSK /f y DISM /ResetBase. La elección se recuerda.
+  - **Cambiar el perfil desde Ajustes**: nuevo botón **"Cambiar perfil..."** que vuelve a mostrar el diálogo EMPRESARIAL / HOGAR en caliente y re-aplica el gating GPO al instante, sin reiniciar la app.
+  - **Volver a preguntar al iniciar**: botón **"Preguntar al iniciar"** en la misma tarjeta. Borra la elección guardada para que el diálogo inicial EMPRESARIAL / HOGAR vuelva a aparecer en el próximo arranque.
+- **Barra de basura real**: el panel principal muestra la cantidad real de basura detectada (medida, no estimada) y se refresca tras cada limpieza.
+- **Acciones rápidas** junto a la barra de basura: *Limpieza en 1-Clic*, *Reparar todo* y **Todo-en-1-Clic** (limpieza + DNS + papelera + SFC + DISM + Winsock + re-análisis en una sola acción).
+- **Sub-diálogos de opciones para DISM y CHKDSK** (modo avanzado): elige exactamente qué hará cada herramienta antes de ejecutarla.
+- **`OmegaSolver.exe`**: nuevo ejecutable compilado con PS12EXE que actúa como lanzador de la versión modular. Solicita UAC al abrir y requiere los archivos del `.zip` extraídos junto a él.
 
-## [5.1.0] — 2026-12-10
+### Cambiado
+- **Código fuente 100% modular**: el script monolítico se reorganizó en un árbol de **170 archivos** (`App.ps1` + `Core/`, `UI/`, `Modules/`, `Workers/`, `Features/`) cargados por dot-sourcing en el orden exacto del original. La app se distribuye como `.zip` con el árbol completo y su ejecutable.
+- Versión actualizada a **4.4.4** en toda la interfaz, títulos de ventana y punto de restauración.
+
+### Corregido
+- **Icono de PowerShell en la barra de tareas**: al ejecutarse dentro de `powershell.exe`, Windows mostraba el icono genérico de PowerShell. La ventana ahora declara un **AppUserModelID propio** (`OMEGA_ALPHA.OmegaSolver`) y asigna `Window.Icon` al **logo embebido de OmegaSolver**, por lo que la barra de tareas muestra el logo de la app.
+- **`OmegaSolver.exe` no abría / mostraba error de script**: el lanzador usaba `[System.Windows.MessageBox]` sin cargar WPF, tipo que no existe en el runspace interno de PS12EXE — el aviso de error fallaba y el `.exe` se cerraba con una excepción en lugar de mostrar la app. Ahora el lanzador carga `PresentationFramework` antes de cualquier diálogo y arranca `powershell.exe` con ruta absoluta, `-STA` y **sin consola negra** (`CreateNoWindow`).
+- **Exe suelto fuera del zip**: `_release\OmegaSolver.exe` es sólo una copia para revisar propiedades; **no funciona solo** porque necesita `App.ps1` y las carpetas `Core/ UI/ Modules/ Workers/ Features/` a su lado. Ahora, si falta `App.ps1`, el exe muestra un aviso claro en vez de fallar.
+- **Advertencia de locale en la compilación** (`Failed to load locale data C`): se compila con `-Locale en`, eliminando el aviso y el riesgo de errores de parseo en sistemas con locale no-inglés.
+
+### Documentación
+- **README con la arquitectura modular explicada**: nueva sección especial que detalla por qué se pasó del `.ps1` único al árbol de 170 archivos, por qué ahora es **obligatorio descargar el `.zip` completo** y por qué el `.exe` debe estar **junto a `App.ps1`**.
+- **Benchmark real V4.4.1 vs V4.4.4**: se ejecutaron los **`.exe` oficiales** de ambas versiones en frío, en el mismo equipo y sesión elevada. Bajo la misma carga, la V4.4.4 abrió en **346,9 s** frente a **1120,0 s** del `.exe` final de V4.4.1 (−69,0 %; el otro build de V4.4.1 midió **754,5 s**). Con el equipo descargado, la V4.4.4 arrancó en **27,75 s y 57,2 s**. Metodología, intentos fallidos y limitaciones quedan documentados en el README.
+
+### Licencia
+- Distribuido bajo la licencia GNU General Public License v3.0 (GPL-3.0).
+
+---
+
+## [4.4.1] - 2026-10-12
 
 ### Añadido
-- Primera versión modular con GUI: WPF (Windows) y Avalonia (Linux).
-- Motor de diagnóstico compartido: CPU, RAM, discos (SMART), red, batería.
-- Optimizador: limpieza de temporales, tweaks de privacidad y rendimiento con
-  revert por lotes ( backups JSON/registro).
-- Módulo de red: diagnóstico DNS/puertos/ping/traceroute.
-- Windows PE: OmegaUtility — 15 herramientas para WinPE offline + builder ISO.
-- Primer release Linux beta (AppImage + deb + rpm, CI en GitHub Actions).
+- **Motor asíncrono (`Invoke-OmegaAsync`)**: todas las operaciones pesadas (diagnóstico, unidades, update check, detección de ECM, limpieza, restore point, startup manager, informe de hotfixes, tienda winget) corren en **runspaces de fondo**. La UI nunca se congela.
+- **Overlay de carga no bloqueante (`Invoke-OmegaTaskAsync`)**: los pasos del overlay rotan de verdad mientras el trabajo pesado se ejecuta en segundo plano, con reloj en vivo y mensaje real leído desde archivo de progreso.
+- **Errores visibles (`Show-OmegaTaskError`)**: cuando una tarea de botón falla (sync o async), ahora se muestra un diálogo con tipo de excepción, código HResult y detalle — además del registro en el log.
+- **Limpieza detallada con reporte por ubicación**: cada limpieza indica exactamente qué eliminó — por cada path: número de archivos y MB liberados + total general.
+- **`Invoke-OmegaHiddenCmd`**: helper para lanzar comandos nativos (`ipconfig`, `netsh`, `powercfg`, `takeown`, `icacls`) sin ventanas de consola. Compatible con `ps12exe -noConsole`.
+- **Modo Watchdog**: si una tarea asíncrona excede su límite de tiempo, el overlay se cierra forzosamente y se libera la UI.
 
-## [5.0.0] — 2026-12-09
+### Cambiado
+- **CPU idle**: reducido de 66-75 % a **menos del 10 %** en gráficos modestos. Las 5 ventanas WPF (principal, carga, tienda, compartir, manual) ahora usan `AllowsTransparency="False"` — sin layered window = sin coste de composición.
+- **Cold start**: reducido **casi a la mitad** en hardware modesto. Medido en Celeron N3350: **61.35 s → 33.61 s (-45.2 %)**.
+- **Consistencia de arranque**: la varianza bajó **-74 %** (σ ±22.03 s → ±5.74 s). El arranque ahora es predecible.
+- **`Get-HotFix` → registro CBS** para el informe de actualizaciones. De 8-11 s (medido en N3350) a **<0.5 s**.
+- **`SystemProfile`** por `Test-Path` a System32 en vez de `Get-Command` — **10× más rápido** (~0.6 s ahorrado).
+- **`Win32_OperatingSystem` eliminado** del perfil inicial — el registro ya provee `ProductName`, `DisplayVersion`, `Build` y `UBR`.
+- **Favicons de la tienda** a 44/96 px (`DecodePixelWidth`) en vez de 128/256 px — menos RAM y menos CPU de decodificación.
+- **Logo de carga** decodificado una sola vez y cacheado con `Freeze()`.
+- **Brushes con `Freeze()`** y `GC.Collect()` tras diagnóstico/limpieza para liberar memoria.
+
+### Corregido
+- **🛒 Winget Live — panel de detalle**: el bug crítico de V4.4 está **resuelto**. Al hacer clic en una tarjeta de resultado de la búsqueda en vivo, el panel de detalle ahora se abre correctamente. El fallo estaba en el fallback del icono, que escribía `.Text` sobre un control `<Image>`.
+  - Fallback de icono ahora distingue entre `TextBlock` e `Image`.
+  - `Show-OmegaAppDetailFn` blindada con try/catch + error visible.
+  - Soporte completo para `PSCustomObject` **y** `hashtable` en el panel de detalle.
+  - Los resultados live heredan la descripción del catálogo curado.
+  - `winget list` ya no bloquea la apertura de la tienda: la caché se calienta en segundo plano y se re-renderiza al terminar.
+- **Bug de Limpieza 1-Clic**: en V4.4 reportaba como "eliminados" los GB de basura **restante** (medidos después de borrar). Ahora mide **antes** de borrar y reporta los GB realmente liberados.
+- **Runspaces de fondo cancelados al cerrar la ventana** — sin hangs al salir de la app.
+- **Hilos y handles residuales** liberados tras cada tarea asíncrona.
+
+### Licencia
+- Distribuido bajo la licencia GNU General Public License v3.0 (GPL-3.0).
+
+---
+
+## [4.4] - 2026-10-03
 
 ### Añadido
-- Rediseño completo del motor (v5): arquitectura modular por dominios.
-- Consola interactiva multiplataforma.
+- **Logo embebido** en pantalla de carga (Base64 PNG transparente, sin dependencias externas).
+- **Emblema OmegaSolver** en el encabezado del manual de usuario.
+- **Emojis contextuales** en los ítems del manual según su función: 🔧 reparación, 🔍 escaneo/diagnóstico, 🗑️ limpieza, 🌐 red, 🛡️ seguridad, 💾 disco, ⚡ rendimiento, 🧹 mantenimiento, 📁 compartir, 🔄 actualizar, 🔒 bloqueados, ⚙️ controladores.
+- **Botones de actualización** con icono refresh (🔄) en lugar de la flecha ASCII `<-`.
+- **Flecha Unicode ↔** en las descripciones de métodos de transferencia (Robocopy / FTP) para evitar corrupción de caracteres.
+- **Tema Gradiente (Uzi Post-Cyn)** reparado con símbolo Unicode limpio (`⚪`) consistente con el resto de sub-paletas.
 
-## [2.x – 4.x] — versiones monolíticas (archivadas)
+### Cambiado
+- **Compilador migrado de PS2EXE a PS12EXE** (v0.6.9+). Ahora el proyecto requiere **PowerShell 7.x** como entorno de compilación.
+- **Firma digital con SHA256 + Timestamp DigiCert** aplicada después de la compilación, evitando bugs del sub-intérprete de ps12exe con `SecureString`.
+- **Codificación estricta UTF-8 con BOM** en todos los archivos `.ps1` para preservar acentos, eñes y caracteres especiales al compilar.
+- **Función `Get-OmegaString`** reescrita con acceso seguro por índice en lugar de `.ContainsKey()`, evitando crashes por conversión de hashtables a `PSCustomObject` durante el empaquetado.
+- **Funciones de idioma** (`Get-OmegaLanguage`, `Save-OmegaLanguage`, `Apply-OmegaLanguage`) restauradas tras haber sido eliminadas por scripts de procesamiento agresivos.
 
-Versiones históricas monolíticas, conservadas en el archivo local
-`OmegaSolver-monoliticas-V2-V5.rar` y en los tags antiguos de este repositorio.
+### Corregido
+- **Crashes al abrir** causados por funciones de idioma faltantes en el script principal.
+- **Mojibake** en el manual de usuario (tildes corruptas → caracteres Unicode válidos).
+- **XML malformado** en la ventana de Compartir Archivos por Red (caracteres `<` y `>` sin escapar).
+- **Placeholders residuales** (`Search`, `Web`, `Cart`, `Dev`) eliminados de las cadenas i18n ES/EN/PT.
+- **Asteriscos flotantes** en títulos de manual, badges y prefijos de ítems reemplazados por símbolos ASCII/Unicode limpios.
+
+### Conocido (resuelto en 4.4.1)
+- ~~**Winget Live**: al hacer clic en una tarjeta de resultado de la búsqueda en vivo, no se abre el panel de detalle.~~ **Corregido en 4.4.1.**
+
+### Licencia
+- Distribuido bajo la licencia GNU General Public License v3.0 (GPL-3.0).
+
+---
+
+## [4.3] - 2026
+
+### Añadido
+- Firma digital integrada con certificado público `.cer` disponible en el repositorio.
+- Compilado optimizado mediante PS2EXE.
+- Reparación automatizada para fallos de Windows Update en Windows 10 y 11.
+- Limpieza profunda del almacén de componentes `WinSxS`.
+
+### Mejoras
+- Optimización del procesamiento de archivos temporales del sistema y de usuario.
+- Mejoras de rendimiento en la ejecución de scripts PowerShell base.
+
+### Licencia
+- Distribuido bajo la licencia GNU General Public License v3.0 (GPL-3.0).
+
+---
+
+## [4.2] - 2026
+
+### Añadido
+- Tema visual "OMEGASOLVER style" con 6 sub-paletas neón.
+- Custom Chrome (barra de título personalizada sin decoración nativa).
+- Layout balanceado en Modo Básico (2 columnas).
+- Instancia única (Mutex).
+
+### Mejoras
+- Enumeración rápida de archivos (10-50x más rápido).
+- Detección DPI con triple fallback.
+
+---
+
+## [4.0] - 2026
+
+### Añadido
+- Interfaz WPF completa con 17 temas visuales.
+- Manual de usuario bilingüe adaptativo.
+- Protección SSD (bloqueo de desfragmentación en discos sólidos).
+- Sistema de reversión de cambios.
+
+---
+
+## [3.9] y anteriores
+Ver releases previas en el repositorio.

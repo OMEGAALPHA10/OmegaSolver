@@ -1,1 +1,0 @@
-{ "id": "minimal", "nombre": { "es": "Minimal", "en": "Minimal", "pt": "Minimo" }, "tweaks": [ "perf.menudelay", "ui.transparency", "perf.animations", "privacy.tips", "ui.archivosvisibles" ] }

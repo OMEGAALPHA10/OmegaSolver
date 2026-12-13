@@ -1,0 +1,83 @@
+=====================================================
+ OMEGASOLVER v5.2.0-BETA [PRIVATE MACOS BUILD]
+ INSTRUCCIONES DE INSTALACION PARA BETATESTERS
+=====================================================
+
+Acceso: SOLO personas autorizadas por el desarrollador.
+La CLAVE DE ACCESO te la envio Fabian (OMEGA_ALPHA) por mensaje
+privado. No esta incluida en este repositorio a proposito.
+La beta EXPIRA SOLO el 1 de enero de 2027.
+
+-----------------------------------------------------
+ PASO 0 - Elige tu version
+-----------------------------------------------------
+Abre: Menu Apple () > "Acerca de este Mac"
+
+- Si dice "Chip: Apple M1 / M2 / M3 / M4" ...
+      -> OmegaSolver_Beta_MAC_AppleSilicon.zip
+- Si dice "Procesador: Intel ..." ...
+      -> OmegaSolver_Beta_MAC_Intel.zip
+
+-----------------------------------------------------
+ PASO 1 - Descarga y descomprime
+-----------------------------------------------------
+Descarga tu .zip y descomprimelo con doble clic.
+Veras una carpeta ...  .app  (la aplicacion).
+
+IMPORTANTE: deja el .app DENTRO de la carpeta que sale
+al descomprimir, o pasalo a Aplicaciones si quieres.
+
+-----------------------------------------------------
+ PASO 2 - Quita la cuarentena de macOS (una sola vez)
+-----------------------------------------------------
+La beta no tiene firma de Apple (es privada), asi que macOS
+la bloquea la primera vez. Se arregla en 10 segundos:
+
+1. Abre Terminal (Aplicaciones > Utilidades > Terminal).
+2. Copia y pega estas dos lineas (Enter despues de cada una):
+
+   cd ~/Downloads
+   xattr -cr OmegaSolver_Beta_20261202_*.app
+   chmod +x OmegaSolver_Beta_20261202_*.app/Contents/MacOS/OmegaSolver
+
+   (si descargaste el .app en otra carpeta, usa esa carpeta
+    en el comando "cd")
+
+-----------------------------------------------------
+ PASO 3 - Abre la app y pon tu clave
+-----------------------------------------------------
+Doble clic al .app. Aparecera la ventana:
+
+   OMEGASOLVER BETA PRIVADA
+   [ clave de acceso ]
+
+Escribe la clave que te envio Fabian y pulsa ENTRAR.
+Solo la pide la primera vez; despues la app recuerda tu sesion.
+
+Si macOS aun se niega a abrir ("no se puede verificar el
+desarrollador"): clic derecho sobre el .app > "Abrir", o ve a
+Ajustes del Sistema > Privacidad y seguridad > "Abrir de todas
+formas".
+
+-----------------------------------------------------
+ QUE ESPERAR
+-----------------------------------------------------
+- Es una PRIMERA beta: puede tener bugs. Ese es el objetivo
+  de que la pruebes.
+- La app puede pedirte permiso de administrador (dialogo nativo
+  de macOS) SOLO para acciones que lo necesitan: reparar volumen,
+  purgar /Library, ajustes de energia o reiniciar DNS.
+- Nada sale de tu Mac: todo queda en tu equipo.
+
+-----------------------------------------------------
+ SI ALGO FALLA
+-----------------------------------------------------
+1. En la app, pulsa el boton "Exportar Reporte Beta"
+   (arriba a la derecha).
+2. Se genera un .log en:
+   ~/Library/Application Support/OmegaSolver/beta_logs/
+3. Enviase ese .log a Fabian por Discord/WhatsApp y lo
+   revisamos.
+
+Gracias por testear
+-- Fabian (OMEGA_ALPHA)
