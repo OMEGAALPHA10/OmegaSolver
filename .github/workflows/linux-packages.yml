@@ -69,9 +69,9 @@ jobs:
             convert -size 256x256 xc:'#0B1E3A' -fill '#FFB000' -font DejaVu-Sans-Bold -pointsize 160 -gravity center -draw 'text 0,0 "O"' AppDir/omega-solver.png
           fi
           cp AppDir/omega-solver.png AppDir/usr/share/icons/hicolor/256x256/apps/omega-solver.png
-          wget -q https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage
-          chmod +x appimagetool-x86_64.AppImage
-          ./appimagetool-x86_64.AppImage --appimage-extract-and-run AppDir "OmegaSolver-${VERSION}-x86_64.AppImage"
+          wget -q -O /tmp/appimagetool-x86_64.AppImage https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage
+          chmod +x /tmp/appimagetool-x86_64.AppImage
+          /tmp/appimagetool-x86_64.AppImage --appimage-extract-and-run AppDir "OmegaSolver-${VERSION}-x86_64.AppImage"
 
       - name: Construir DEB
         run: |
