@@ -1,0 +1,84 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="OmegaSolver.UI.MainWindow"
+        Title="OmegaSolver"
+        Width="1180" Height="760"
+        WindowStartupLocation="CenterScreen"
+        ExtendClientAreaToDecorationsHint="True"
+        Background="{DynamicResource ThemeWindowBackground}">
+    <Grid RowDefinitions="Auto,Auto,*,Auto">
+
+        <!-- Barra superior: logo + badge + idioma + tema + low mode -->
+        <Border Grid.Row="0" Background="{DynamicResource ThemePanelBackground}"
+                BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="0,0,0,1" Padding="16,10">
+            <Grid ColumnDefinitions="Auto,Auto,*,Auto,Auto,Auto,Auto,Auto">
+                <Image x:Name="imgLogo" Grid.Column="0" Width="30" Height="30" VerticalAlignment="Center"/>
+                <StackPanel Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center">
+                    <TextBlock x:Name="txtBadge" FontSize="11" FontWeight="Bold"
+                               Foreground="{DynamicResource ThemeAccent}"/>
+                </StackPanel>
+                <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                    <TextBlock x:Name="lblLang" Text="Idioma" FontSize="12" VerticalAlignment="Center"
+                               Foreground="{DynamicResource ThemeMutedText}"/>
+                    <ComboBox x:Name="cbLang" Width="82" FontSize="12"
+                              Background="{DynamicResource ThemeInputBackground}"
+                              Foreground="{DynamicResource ThemeMainText}"/>
+                </StackPanel>
+                <StackPanel Grid.Column="4" Orientation="Horizontal" Spacing="6" Margin="14,0,0,0" VerticalAlignment="Center">
+                    <TextBlock x:Name="lblTheme" Text="Tema" FontSize="12" VerticalAlignment="Center"
+                               Foreground="{DynamicResource ThemeMutedText}"/>
+                    <ComboBox x:Name="cbTheme" Width="170" FontSize="12"
+                              Background="{DynamicResource ThemeInputBackground}"
+                              Foreground="{DynamicResource ThemeMainText}"/>
+                    <ComboBox x:Name="cbSub" Width="160" FontSize="12" IsVisible="False"
+                              Background="{DynamicResource ThemeInputBackground}"
+                              Foreground="{DynamicResource ThemeMainText}"/>
+                </StackPanel>
+                <CheckBox x:Name="chkLow" Grid.Column="5" Margin="14,0,0,0" VerticalAlignment="Center"
+                          Foreground="{DynamicResource ThemeSecondaryText}" FontSize="12"/>
+                <Button x:Name="btnExport" Grid.Column="6" Margin="14,0,0,0" Padding="10,4" FontSize="12"
+                        Background="{DynamicResource ThemeRevertBackground}"
+                        BorderBrush="{DynamicResource ThemeRevertBorder}"
+                        Foreground="{DynamicResource ThemeSecondaryText}"/>
+            </Grid>
+        </Border>
+
+        <!-- Selector de modo -->
+        <Border Grid.Row="1" Background="{DynamicResource ThemePanelBackground}" Padding="16,8"
+                BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="0,0,0,1">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <Button x:Name="btnModeBasic" Padding="16,7" FontWeight="Bold"
+                        Background="{DynamicResource ThemeButtonBackground}"
+                        BorderBrush="{DynamicResource ThemeBorderStrong}"
+                        Foreground="{DynamicResource ThemeMainText}"/>
+                <Button x:Name="btnModeAdvanced" Padding="16,7" FontWeight="Bold"
+                        Background="{DynamicResource ThemeButtonBackground}"
+                        BorderBrush="{DynamicResource ThemeBorderStrong}"
+                        Foreground="{DynamicResource ThemeMainText}"/>
+                <TextBlock x:Name="txtModeHint" VerticalAlignment="Center" Margin="10,0,0,0"
+                           FontSize="12" Foreground="{DynamicResource ThemeMutedText}"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Contenido de acciones -->
+        <ScrollViewer Grid.Row="2" x:Name="scrollContent" Padding="16,12">
+            <StackPanel x:Name="panelContent" Spacing="14"/>
+        </ScrollViewer>
+
+        <!-- Panel de log -->
+        <Border Grid.Row="3" Background="{DynamicResource ThemePanelBackground}"
+                BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="0,1,0,0" Padding="12,8">
+            <Grid RowDefinitions="Auto,Auto,86">
+                <TextBlock Grid.Row="0" x:Name="txtLogTitle" FontSize="11" FontWeight="Bold"
+                           Foreground="{DynamicResource ThemeMutedText}"/>
+                <TextBlock Grid.Row="1" x:Name="txtStatus" FontSize="12" Margin="0,2,0,4"
+                           Foreground="{DynamicResource ThemeSecondaryText}" TextWrapping="Wrap"/>
+                <TextBox Grid.Row="2" x:Name="txtLog" IsReadOnly="True" FontSize="11"
+                         Background="{DynamicResource ThemeInputBackground}"
+                         Foreground="{DynamicResource ThemeLogForeground}"
+                         BorderBrush="{DynamicResource ThemeBorder}"
+                         TextWrapping="NoWrap" AcceptsReturn="False"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

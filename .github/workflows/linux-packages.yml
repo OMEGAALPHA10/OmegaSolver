@@ -1,0 +1,123 @@
+name: Paquetes Linux
+permissions:
+  contents: write
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Tag de release existente donde adjuntar los paquetes Linux (ej. v5.1.0). Vacio = solo compilar artefactos."
+        required: false
+        default: ""
+        type: string
+  push:
+    branches: [main]
+    paths:
+      - 'linux/**'
+      - 'packaging/**'
+      - '.github/workflows/linux-packages.yml'
+  pull_request:
+    paths:
+      - 'linux/**'
+      - 'packaging/**'
+      - '.github/workflows/linux-packages.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Resolver version de compilacion
+        id: ver
+        run: |
+          TAG="${{ inputs.release_tag }}"
+          if [ -n "$TAG" ]; then
+            VERSION="${TAG#v}"
+          else
+            VERSION="5.1.0"
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "release_tag=$TAG" >> "$GITHUB_OUTPUT"
+
+      - name: Publicar binario linux-x64 autocontenido
+        run: |
+          VERSION="${{ steps.ver.outputs.version }}"
+          CSPROJ=linux/OmegaSolverLinux/OmegaSolverLinux.csproj
+          dotnet publish "$CSPROJ" -c Release -r linux-x64 --self-contained true -p:PublishSingleFile=true -p:Version="$VERSION" -o out
+          BIN=$(find out -maxdepth 1 -type f -executable | head -1)
+          [ -f out/OmegaSolverLinux ] || mv "$BIN" out/OmegaSolverLinux
+          chmod 755 out/OmegaSolverLinux
+          tar czf "omega-solver-${VERSION}-linux-x64.tar.gz" -C out .
+
+      - name: Construir AppImage
+        run: |
+          VERSION="${{ steps.ver.outputs.version }}"
+          mkdir -p AppDir/usr/bin AppDir/usr/share/applications AppDir/usr/share/icons/hicolor/256x256/apps
+          cp out/OmegaSolverLinux AppDir/usr/bin/omegasolver
+          cp packaging/linux/omega-solver.desktop AppDir/usr/share/applications/omega-solver.desktop
+          cp packaging/linux/omega-solver.desktop AppDir/omega-solver.desktop
+          cp packaging/appimage/AppRun AppDir/AppRun
+          chmod +x AppDir/AppRun
+          if [ -f docs/screenshots/logo.png ]; then
+            convert docs/screenshots/logo.png -resize 256x256 AppDir/omega-solver.png
+          else
+            convert -size 256x256 xc:'#0B1E3A' -fill '#FFB000' -font DejaVu-Sans-Bold -pointsize 160 -gravity center -draw 'text 0,0 "O"' AppDir/omega-solver.png
+          fi
+          cp AppDir/omega-solver.png AppDir/usr/share/icons/hicolor/256x256/apps/omega-solver.png
+          wget -q https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage
+          chmod +x appimagetool-x86_64.AppImage
+          ./appimagetool-x86_64.AppImage --appimage-extract-and-run AppDir "OmegaSolver-${VERSION}-x86_64.AppImage"
+
+      - name: Construir DEB
+        run: |
+          VERSION="${{ steps.ver.outputs.version }}"
+          mkdir -p debpkg/DEBIAN debpkg/usr/bin debpkg/usr/share/applications
+          cp out/OmegaSolverLinux debpkg/usr/bin/omegasolver
+          chmod 755 debpkg/usr/bin/omegasolver
+          sed "s/^Version:.*/Version: ${VERSION}/" packaging/debian/control > debpkg/DEBIAN/control
+          cp packaging/linux/omega-solver.desktop debpkg/usr/share/applications/omega-solver.desktop
+          dpkg-deb --build debpkg "omega-solver_${VERSION}_amd64.deb"
+
+      - name: Construir RPM
+        run: |
+          VERSION="${{ steps.ver.outputs.version }}"
+          sudo apt-get update -qq
+          sudo apt-get install -y rpm
+          mkdir -p ~/rpmbuild/RPMS/x86_64 ~/rpmbuild/SPECS
+          echo "%_topdir $HOME/rpmbuild" > ~/.rpmmacros
+          mkdir -p "$HOME/rpmbuild/SOURCES/omega-solver-${VERSION}/packaging/linux"
+          cp out/OmegaSolverLinux "$HOME/rpmbuild/SOURCES/omega-solver-${VERSION}/OmegaSolverLinux"
+          cp packaging/linux/omega-solver.desktop "$HOME/rpmbuild/SOURCES/omega-solver-${VERSION}/packaging/linux/"
+          tar czf "$HOME/rpmbuild/SOURCES/omega-solver-${VERSION}-linux-x64.tar.gz" -C "$HOME/rpmbuild/SOURCES" "omega-solver-${VERSION}"
+          sed "s/^Version:.*/Version:        ${VERSION}/" packaging/rpm/omegasolver.spec > "$HOME/rpmbuild/SPECS/omegasolver.spec"
+          rpmbuild -bb "$HOME/rpmbuild/SPECS/omegasolver.spec"
+          cp ~/rpmbuild/RPMS/x86_64/*.rpm .
+
+      - name: Generar checksums Linux
+        run: |
+          sha256sum *.AppImage *.deb *.rpm omega-solver-*-linux-x64.tar.gz > SHA256SUMS-linux.txt
+          cat SHA256SUMS-linux.txt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: paquetes-linux
+          path: |
+            *.AppImage
+            *.deb
+            *.rpm
+            omega-solver-*-linux-x64.tar.gz
+            SHA256SUMS-linux.txt
+
+      - name: Adjuntar paquetes Linux a release existente (manual)
+        if: github.event_name == 'workflow_dispatch' && steps.ver.outputs.release_tag != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload "${{ steps.ver.outputs.release_tag }}" \
+            *.AppImage *.deb *.rpm omega-solver-*-linux-x64.tar.gz SHA256SUMS-linux.txt \
+            --clobber
