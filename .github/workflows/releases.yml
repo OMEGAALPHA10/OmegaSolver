@@ -1,0 +1,184 @@
+name: Build and Release OmegaSolver
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version para nombrar los paquetes (ej. 5.1.1)'
+        required: true
+        default: '5.1.1'
+
+permissions:
+  contents: write
+
+env:
+  DOTNET_VERSION: '10.0.x'
+  # Ajusta estas rutas si tus proyectos estan en otra carpeta dentro del repo
+  WIN_CSPROJ: 'OmegaSolver.csproj'
+  LINUX_CSPROJ: 'OmegaSolverLinux/OmegaSolverLinux.csproj'
+  MAC_CSPROJ: 'OmegaSolverMac/OmegaSolverMac.csproj'
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      - name: Version
+        id: ver
+        shell: pwsh
+        run: |
+          $v = if ("${{ github.ref_type }}" -eq "tag") { "${{ github.ref_name }}".TrimStart('v') } else { "${{ inputs.version }}" }
+          "VERSION=$v" >> $env:GITHUB_OUTPUT
+
+      - name: Publish Windows (win-x64)
+        shell: pwsh
+        run: |
+          dotnet publish "${{ env.WIN_CSPROJ }}" -c Release -r win-x64 --self-contained true `
+            -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true `
+            -p:DebugType=none -p:DebugSymbols=false -o dist_win
+          $exe = Get-ChildItem dist_win -Filter *.exe | Select-Object -First 1
+          $out = "OmegaSolver-v${{ steps.ver.outputs.VERSION }}-win-x64.exe"
+          Move-Item $exe.FullName $out
+          $hash = (Get-FileHash $out -Algorithm SHA256).Hash.ToLower()
+          "$hash  $out" | Out-File -Encoding ascii "$out.sha256"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist-windows
+          path: |
+            OmegaSolver-v*-win-x64.exe
+            OmegaSolver-v*-win-x64.exe.sha256
+
+  build-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      - name: Version
+        id: ver
+        run: |
+          if [ "${{ github.ref_type }}" = "tag" ]; then
+            echo "VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+          else
+            echo "VERSION=${{ inputs.version }}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Publish Linux (linux-x64)
+        run: |
+          dotnet publish "${{ env.LINUX_CSPROJ }}" -c Release -r linux-x64 --self-contained true \
+            -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true \
+            -p:DebugType=none -p:DebugSymbols=false -o dist_linux/linux-x64
+          BIN=$(find dist_linux/linux-x64 -maxdepth 1 -type f ! -name "*.pdb" | head -n 1)
+          chmod +x "$BIN"
+          OUT="OmegaSolver-v${{ steps.ver.outputs.VERSION }}-linux-x64.tar.gz"
+          tar --exclude='*.pdb' -C dist_linux/linux-x64 -czf "$OUT" .
+          sha256sum "$OUT" > "$OUT.sha256"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist-linux
+          path: |
+            OmegaSolver-v*-linux-x64.tar.gz
+            OmegaSolver-v*-linux-x64.tar.gz.sha256
+
+  build-macos:
+    runs-on: macos-latest
+    strategy:
+      matrix:
+        rid: [osx-arm64, osx-x64]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      - name: Version
+        id: ver
+        run: |
+          if [ "${{ github.ref_type }}" = "tag" ]; then
+            echo "VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+          else
+            echo "VERSION=${{ inputs.version }}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Publish and Package macOS (.app + .dmg)
+        run: |
+          RID="${{ matrix.rid }}"
+          VER="${{ steps.ver.outputs.VERSION }}"
+          dotnet publish "${{ env.MAC_CSPROJ }}" -c Release -r "$RID" --self-contained true \
+            -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true \
+            -p:DebugType=none -p:DebugSymbols=false -o "dist_mac/$RID"
+
+          APP="OmegaSolver.app"
+          rm -rf "$APP"
+          mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
+
+          BIN=$(find "dist_mac/$RID" -maxdepth 1 -type f ! -name "*.pdb" | head -n 1)
+          BIN_NAME=$(basename "$BIN")
+          cp "$BIN" "$APP/Contents/MacOS/$BIN_NAME"
+          chmod +x "$APP/Contents/MacOS/$BIN_NAME"
+
+          if [ -f "icon.icns" ]; then
+            cp "icon.icns" "$APP/Contents/Resources/icon.icns"
+          fi
+
+          cat << EOF > "$APP/Contents/Info.plist"
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>CFBundleName</key><string>OmegaSolver</string>
+            <key>CFBundleDisplayName</key><string>OmegaSolver</string>
+            <key>CFBundleIdentifier</key><string>com.omegaalpha.omegasolver</string>
+            <key>CFBundleVersion</key><string>$VER</string>
+            <key>CFBundleShortVersionString</key><string>$VER</string>
+            <key>CFBundleExecutable</key><string>$BIN_NAME</string>
+            <key>CFBundleIconFile</key><string>icon.icns</string>
+            <key>CFBundlePackageType</key><string>APPL</string>
+            <key>NSHighResolutionCapable</key><true/>
+          </dict>
+          </plist>
+          EOF
+
+          DMG="OmegaSolver-v$VER-$RID.dmg"
+          hdiutil create -volname "OmegaSolver" -srcfolder "$APP" -ov -format UDZO "$DMG"
+          shasum -a 256 "$DMG" > "$DMG.sha256"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist-macos-${{ matrix.rid }}
+          path: |
+            OmegaSolver-v*.dmg
+            OmegaSolver-v*.dmg.sha256
+
+  release:
+    needs: [build-windows, build-linux, build-macos]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: artifacts/*
