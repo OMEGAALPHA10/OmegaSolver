@@ -79,7 +79,7 @@ curl -L -o OmegaSolver-Setup.exe https://github.com/OMEGAALPHA10/OmegaSolver/rel
 
 *(el enlace `latest/download` siempre apunta al último release estable)*
 
-### Chocolatey *(en revisión por moderación de Chocolatey.org)*
+### Chocolatey *Ahora disponible la 5.1.0, actualizacion 5.1.1 en revision*
 
 El paquete `omegasolver 5.1.1` está preparado para el catálogo comunitario. Cuando se apruebe, la instalación será:
 
