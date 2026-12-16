@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="google-site-verification" content="D50Ch1ai4Fd0G7ceTKMvtbM5TzCa_SUjEt91FZXrPFM" />
-<title>OmegaSolver V5.1.0 | Limpiador y optimizador para Windows</title>
-<meta name="description" content="OmegaSolver V5.1.0: limpiador y optimizador para Windows, nativo en C# (.NET 10 + WPF). Centro de descargas global, tienda con detección real de apps instaladas, catálogo de sistemas operativos con guías de uso y un solo .exe autocontenido. GPLv3.">
+<title>OmegaSolver V5.1.1 | Limpiador y optimizador multiplataforma</title>
+<meta name="description" content="OmegaSolver V5.1.1: limpiador y optimizador multiplataforma en C# (.NET 10). Repositorio unificado (Windows, Linux y macOS beta), paquetes .deb/.rpm/AppImage, Homebrew, extensión OmegaUtility (beta) y un solo .exe autocontenido. GPLv3.">
 
 <meta name="author" content="Fabian — OMEGA_ALPHA">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -17,24 +17,24 @@
 <link rel="canonical" href="https://omegaalpha10.github.io/OmegaSolver/">
 <link rel="license" href="https://www.gnu.org/licenses/gpl-3.0.html">
 
-<meta property="og:title" content="OmegaSolver V5.1.0 — Suite de Optimización para Windows">
-<meta property="og:description" content="Suite nativa en C# (.NET 10 + WPF): centro de descargas global, tienda con detección real de apps instaladas, catálogo de SO con guías y un solo .exe autocontenido. Open source bajo GPLv3.">
+<meta property="og:title" content="OmegaSolver V5.1.1 — Suite de Optimización Multiplataforma">
+<meta property="og:description" content="Repositorio unificado en C# (.NET 10): Windows, Linux (.deb/.rpm/AppImage), macOS (beta), Homebrew, extensión OmegaUtility (beta), centro de descargas y un solo .exe autocontenido. GPLv3.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://omegaalpha10.github.io/OmegaSolver/">
 <meta property="og:image" content="https://omegaalpha10.github.io/OmegaSolver/screenshots/banner-cyn.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="OmegaSolver V5.1.0 — Suite de Optimización para Windows">
+<meta property="og:image:alt" content="OmegaSolver V5.1.1 — Suite de Optimización Multiplataforma">
 <meta property="og:site_name" content="OmegaSolver">
 <meta property="og:locale" content="es_ES">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:locale:alternate" content="pt_BR">
 
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="OmegaSolver V5.1.0 — Suite de Optimización para Windows">
-<meta name="twitter:description" content="Nativo en C# (.NET 10): centro de descargas, tienda inteligente, más sistemas operativos y un solo .exe autocontenido. Open source GPLv3.">
+<meta name="twitter:title" content="OmegaSolver V5.1.1 — Suite de Optimización Multiplataforma">
+<meta name="twitter:description" content="Nativo en C# (.NET 10): Windows, Linux, macOS (beta), Homebrew, OmegaUtility (beta) y un solo .exe autocontenido. GPLv3.">
 <meta name="twitter:image" content="https://omegaalpha10.github.io/OmegaSolver/screenshots/banner-cyn.jpg">
-<meta name="twitter:image:alt" content="OmegaSolver V5.1.0">
+<meta name="twitter:image:alt" content="OmegaSolver V5.1.1">
 
 <meta name="theme-color" content="#FFD400">
 <link rel="icon" type="image/png" href="./screenshots/logo.png">
@@ -49,14 +49,14 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "OmegaSolver",
-  "alternateName": "OmegaSolver V5.1.0",
-  "softwareVersion": "5.1.0",
-  "operatingSystem": "Windows 10, Windows 11",
+  "alternateName": "OmegaSolver V5.1.1",
+  "softwareVersion": "5.1.1",
+  "operatingSystem": "Windows 10, Windows 11, Linux (Beta), macOS (Beta)",
   "applicationCategory": "UtilitiesApplication",
   "applicationSubCategory": "System Optimization",
   "description": "Suite gráfica de diagnóstico, mantenimiento y optimización para Windows, nativa en C# (.NET 10 + WPF). Un único .exe autocontenido. Open source bajo GPLv3.",
   "url": "https://omegaalpha10.github.io/OmegaSolver/",
-  "downloadUrl": "https://github.com/OMEGAALPHA10/OmegaSolver/releases/download/v5.1.0/OmegaSolver-Setup-5.1.0.exe",
+  "downloadUrl": "https://github.com/OMEGAALPHA10/OmegaSolver/releases/download/v5.1.1/OmegaSolver-Setup-5.1.1.exe",
   "installUrl": "https://github.com/OMEGAALPHA10/OmegaSolver/releases/latest",
   "softwareHelp": "https://omegaalpha10.github.io/OmegaSolver/",
   "license": "https://www.gnu.org/licenses/gpl-3.0.html",
@@ -102,7 +102,7 @@
     },
     {
       "@type": "Question",
-      "name": "¿Qué cambió de la V4.4.4 a la V5.1.0?",
+      "name": "¿Qué cambió de la V4.4.4 a la V5.1.1?",
       "acceptedAnswer": { "@type": "Answer", "text": "La V5 es una reescritura nativa en C# (.NET 10 + WPF): un único OmegaSolver.exe autocontenido en lugar de 170 scripts de PowerShell. Renueva por completo la interfaz y añade tienda de apps, centro de descargas y catálogo de SO; arranca 2,5× más rápido y añade instalador dual (completo o portátil)." }
     },
     {
@@ -2426,15 +2426,44 @@
     [data-theme="gradient"] .ambient-orb.o3 { background: radial-gradient(circle, rgba(192,38,211,0.14) 0%, transparent 70%); }
 
     body[data-umode="bas"] [data-umode="tec"] { display: none; }
-    body.low-mode::after { display: none; }
-    body.low-mode .cursor-glow { display: none; }
-    body.low-mode #ambient { display: none; }
-    body.low-mode .hero-aurora { animation: none !important; opacity: 0.5; }
-    body.low-mode .hero-watermark { animation: none !important; }
-    body.low-mode .hero-ribbon { animation: none !important; }
-    body.low-mode .badge .dot { animation: none !important; }
-    body.low-mode .stat-value.loading::after { animation: none !important; }
-    body.low-mode .bento-card.new::after { animation: none !important; }
+    body.low-mode::after,
+    body.low-mode::before { display: none !important; }
+    body.low-mode .cursor-glow,
+    body.low-mode #ambient,
+    body.low-mode .hero-aurora,
+    body.low-mode .hero-watermark,
+    body.low-mode .hero-grid,
+    body.low-mode .glyph-layer,
+    body.low-mode .uzi-blueprint,
+    body.low-mode .sol-strip,
+    body.low-mode .card-shine,
+    body.low-mode .card-spark { display: none !important; }
+    body.low-mode *,
+    body.low-mode *::before,
+    body.low-mode *::after {
+        animation: none !important;
+        transition: none !important;
+        will-change: auto !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+    }
+    body.low-mode nav { background: rgba(6, 5, 0, 0.98) !important; }
+    body.low-mode .holo,
+    body.low-mode .holo:hover,
+    body.low-mode .btn,
+    body.low-mode .btn:hover,
+    body.low-mode .badge,
+    body.low-mode .carousel-card,
+    body.low-mode .scroll-top,
+    body.low-mode .toast,
+    body.low-mode details {
+        box-shadow: none !important;
+        filter: none !important;
+        transform: none !important;
+    }
+    body.low-mode .holo::before,
+    body.low-mode .holo::after { display: none !important; }
+    body.low-mode .fade-in { opacity: 1 !important; transform: none !important; }
 
     #ambient, .ambient-orb, .hero-grid { transition: opacity 0.7s ease, filter 0.7s ease; }
     body[data-umode="bas"] .ambient-orb { opacity: 0.4; filter: blur(110px); animation-duration: 70s; }
@@ -2886,7 +2915,7 @@
         <a href="#" class="nav-logo" aria-label="OmegaSolver — Inicio">
             <img src="./screenshots/logo.png" alt="OmegaSolver" width="34" height="34">
             <span class="nav-logo-text">OMEGASOLVER</span>
-            <span class="nav-version">V5.1.0</span>
+            <span class="nav-version">V5.1.1</span>
         </a>
         <div class="nav-links">
             <a href="#story" data-i18n="nav_story">Historia</a>
@@ -2932,8 +2961,8 @@
     <div class="hero-inner">
 
         <div class="hero-banner-wrap fade-in" id="heroBannerWrap">
-            <span class="hero-ribbon">✨ V5.1</span>
-            <img id="heroBanner" src="./screenshots/banner-cyn.jpg" alt="OmegaSolver V5.1.0" class="hero-banner-img" width="1584" height="672" fetchpriority="high" decoding="async">
+            <span class="hero-ribbon">✨ V5.1.1</span>
+            <img id="heroBanner" src="./screenshots/banner-cyn.jpg" alt="OmegaSolver V5.1.1" class="hero-banner-img" width="1584" height="672" fetchpriority="high" decoding="async">
         </div>
 
         <div class="badges-row">
@@ -2969,7 +2998,7 @@
 
       <div class="stats-bar holo">
             <div class="stat-item">
-                <div class="stat-value">5.1</div>
+                <div class="stat-value">5.1.1</div>
                 <div class="stat-label" data-i18n="stat_version">Versión</div>
             </div>
             <div class="stat-item">
@@ -3005,7 +3034,7 @@
             <div class="spec-row"><span class="k">net.transfer</span><span class="v">robocopy + ftp</span></div>
             <div class="spec-row"><span class="k">async.engine</span><span class="v">async / await</span></div>
             <div class="spec-row"><span class="k">cold.start</span><span class="v">11,0 s (vs 27,4 s V4.4.4)</span></div>
-            <div class="spec-row"><span class="k">pkg</span><span class="v">OmegaAlpha10.OmegaSolver — en revisión</span></div>
+            <div class="spec-row"><span class="k">pkg</span><span class="v">choco ✅ · scoop ✅ · winget ⏳ · brew ✅</span></div>
             <div class="spec-row"><span class="k">stats.live</span><span class="v">GET api.github.com</span></div>
         </div>
         <div class="tech-strip fade-in holo" data-umode="tec">
@@ -3195,6 +3224,16 @@
 
     <div class="bento">
         <div class="bento-card bento-3 new highlight holo fade-in">
+            <span class="bento-icon">🗂️</span>
+            <h3 data-i18n="bento_uni_t">Repositorio unificado multiplataforma</h3>
+            <p data-i18n="bento_uni_d">Windows, Linux (AppImage, .deb, .rpm, tar.gz) y macOS (beta arm64/x64) comparten repositorio, motor y versión 5.1.1, con fórmula Homebrew directa sin tap externo.</p>
+        </div>
+        <div class="bento-card bento-3 new highlight holo fade-in">
+            <span class="bento-icon">🧩</span>
+            <h3 data-i18n="bento_ext_t">OmegaUtility (beta) · Extensiones</h3>
+            <p data-i18n="bento_ext_d">Sistema .omegaext con manifiesto, permisos, catálogo declarativo firmado y SHA-256. Cada tweak guarda snapshot previo, verifica el resultado y es 100 % reversible.</p>
+        </div>
+        <div class="bento-card bento-3 new highlight holo fade-in">
             <span class="bento-icon">🚀</span>
             <h3 data-i18n="bento_f0_t">Arquitectura asíncrona</h3>
             <p data-i18n="bento_f0_d">Toda operación pesada corre con async/await fuera del hilo de la interfaz. La ventana responde al instante incluso mientras el diagnóstico, la limpieza o winget trabajan por debajo.</p>
@@ -3307,32 +3346,27 @@
         <div class="install-card holo fade-in">
             <h3>📦 GitHub Releases <span class="tag" data-i18n="tag_recommended">Recomendado</span></h3>
             <p data-i18n="install_github_desc">Instalador firmado con modo completo o portátil, y el .exe portable. Incluye SHA256SUMS.txt y el ZIP de código fuente (GPLv3).</p>
-            <a href="https://github.com/OMEGAALPHA10/OmegaSolver/releases/download/v5.1.0/OmegaSolver-Setup-5.1.0.exe" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%; justify-content:center; margin-bottom:10px;" data-i18n="install_setup_btn">⬇️ Descargar Setup 5.1.0</a>
-            <a href="https://github.com/OMEGAALPHA10/OmegaSolver/releases/download/v5.1.0/OmegaSolver.exe" target="_blank" rel="noopener" class="btn btn-outline" style="width:100%; justify-content:center;" data-i18n="install_portable_btn">OmegaSolver.exe portable</a>
-            <span class="code-label" data-i18n="install_checksum">SHA-256 del setup</span>
+            <a href="https://github.com/OMEGAALPHA10/OmegaSolver/releases/download/v5.1.1/OmegaSolver-Setup-5.1.1.exe" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%; justify-content:center; margin-bottom:10px;" data-i18n="install_setup_btn">⬇️ Descargar Setup 5.1.1</a>
+            <a href="https://github.com/OMEGAALPHA10/OmegaSolver/releases/download/v5.1.1/OmegaSolver.exe" target="_blank" rel="noopener" class="btn btn-outline" style="width:100%; justify-content:center;" data-i18n="install_portable_btn">OmegaSolver.exe portable</a>
+            <span class="code-label" data-i18n="install_checksum">Verificar SHA-256 (PowerShell)</span>
             <div class="code-block">
-                <code>F7D378C73691E72E3201E4AF6B8876ED9BF5B4321C9DD5C8BF4090E327AE4A5A</code>
-                <button class="copy-btn" data-copy="F7D378C73691E72E3201E4AF6B8876ED9BF5B4321C9DD5C8BF4090E327AE4A5A" data-i18n="copy">Copiar</button>
+                <code>Get-FileHash .\OmegaSolver-Setup-5.1.1.exe -Algorithm SHA256</code>
+                <button class="copy-btn" data-copy="Get-FileHash .\OmegaSolver-Setup-5.1.1.exe -Algorithm SHA256" data-i18n="copy">Copiar</button>
             </div>
         </div>
         <div class="install-card holo fade-in">
-            <h3>⚡ Winget & Chocolatey <span class="tag" data-i18n="tag_pending">En revisión</span></h3>
+            <h3>🍫 Chocolatey &amp; Winget <span class="tag" data-i18n="tag_choco_active">Choco Activo</span></h3>
             <p data-i18n="install_winget_desc">Instala OmegaSolver con un solo comando desde la terminal.</p>
-            <p class="winget-note" data-i18n="winget_pending">⏳ El paquete nativo en C# está en revisión oficial en winget-pkgs. Si el comando aún no funciona, usa el instalador de GitHub Releases.</p>
-            <span class="code-label" data-i18n="install_new">Instalación limpia</span>
-            <div class="code-block">
-                <code>winget install OmegaAlpha10.OmegaSolver</code>
-                <button class="copy-btn" data-copy="winget install OmegaAlpha10.OmegaSolver" data-i18n="copy">Copiar</button>
-            </div>
-            <span class="code-label" data-i18n="install_update">Actualizar a V5.1.0</span>
-            <div class="code-block">
-                <code>winget upgrade OmegaAlpha10.OmegaSolver</code>
-                <button class="copy-btn" data-copy="winget upgrade OmegaAlpha10.OmegaSolver" data-i18n="copy">Copiar</button>
-            </div>
-            <span class="code-label" data-i18n="install_choco_label">Chocolatey (en moderación)</span>
+            <p class="winget-note" data-i18n="winget_pending">✅ Chocolatey ya está disponible. ⏳ El paquete nativo en winget-pkgs sigue en revisión oficial.</p>
+            <span class="code-label" data-i18n="install_choco_label">Chocolatey ✅ (Disponible)</span>
             <div class="code-block">
                 <code>choco install omegasolver -y</code>
                 <button class="copy-btn" data-copy="choco install omegasolver -y" data-i18n="copy">Copiar</button>
+            </div>
+            <span class="code-label" data-i18n="install_new">Winget (en revisión)</span>
+            <div class="code-block">
+                <code>winget install OmegaAlpha10.OmegaSolver</code>
+                <button class="copy-btn" data-copy="winget install OmegaAlpha10.OmegaSolver" data-i18n="copy">Copiar</button>
             </div>
         </div>
         <div class="install-card holo fade-in">
@@ -3357,8 +3391,36 @@
             </div>
             <span class="code-label">curl</span>
             <div class="code-block">
-                <code>curl -L -o OmegaSolver-Setup.exe https://github.com/OmegaAlpha10/OmegaSolver/releases/latest/download/OmegaSolver-Setup-5.1.0.exe</code>
-                <button class="copy-btn" data-copy="curl -L -o OmegaSolver-Setup.exe https://github.com/OmegaAlpha10/OmegaSolver/releases/latest/download/OmegaSolver-Setup-5.1.0.exe" data-i18n="copy">Copiar</button>
+                <code>curl -L -o OmegaSolver-Setup.exe https://github.com/OmegaAlpha10/OmegaSolver/releases/latest/download/OmegaSolver-Setup-5.1.1.exe</code>
+                <button class="copy-btn" data-copy="curl -L -o OmegaSolver-Setup.exe https://github.com/OmegaAlpha10/OmegaSolver/releases/latest/download/OmegaSolver-Setup-5.1.1.exe" data-i18n="copy">Copiar</button>
+            </div>
+        </div>
+        <div class="install-card holo fade-in">
+            <h3>🐧 Linux (x86_64) <span class="tag">Beta</span></h3>
+            <p data-i18n="install_linux_desc">Paquetes nativos AppImage, .deb (Debian/Ubuntu/Mint), .rpm (Fedora/RHEL/openSUSE) y tar.gz disponibles en Releases.</p>
+            <span class="code-label">Debian / Ubuntu (.deb)</span>
+            <div class="code-block">
+                <code>sudo apt install ./omega-solver_5.1.1_amd64.deb</code>
+                <button class="copy-btn" data-copy="sudo apt install ./omega-solver_5.1.1_amd64.deb" data-i18n="copy">Copiar</button>
+            </div>
+            <span class="code-label">AppImage universal</span>
+            <div class="code-block">
+                <code>chmod +x OmegaSolver-5.1.1-x86_64.AppImage &amp;&amp; ./OmegaSolver-5.1.1-x86_64.AppImage</code>
+                <button class="copy-btn" data-copy="chmod +x OmegaSolver-5.1.1-x86_64.AppImage && ./OmegaSolver-5.1.1-x86_64.AppImage" data-i18n="copy">Copiar</button>
+            </div>
+        </div>
+        <div class="install-card holo fade-in">
+            <h3>🍏 macOS (arm64 / x64) <span class="tag">Beta</span></h3>
+            <p data-i18n="install_mac_desc">Fórmula Homebrew directa sin tap externo o descarga del paquete .tar.gz para Apple Silicon e Intel desde Releases.</p>
+            <span class="code-label">Homebrew (sin tap)</span>
+            <div class="code-block">
+                <code>brew install https://raw.githubusercontent.com/OMEGAALPHA10/OmegaSolver/main/Formula/omega-solver.rb</code>
+                <button class="copy-btn" data-copy="brew install https://raw.githubusercontent.com/OMEGAALPHA10/OmegaSolver/main/Formula/omega-solver.rb" data-i18n="copy">Copiar</button>
+            </div>
+            <span class="code-label">.tar.gz (Apple Silicon)</span>
+            <div class="code-block">
+                <code>tar -xzf OmegaSolver-v5.1.1-osx-arm64.tar.gz &amp;&amp; xattr -cr OmegaSolver.app</code>
+                <button class="copy-btn" data-copy="tar -xzf OmegaSolver-v5.1.1-osx-arm64.tar.gz && xattr -cr OmegaSolver.app" data-i18n="copy">Copiar</button>
             </div>
         </div>
     </div>
@@ -3409,7 +3471,12 @@
     </div>
     <div class="changelog">
         <div class="cl-item fade-in">
-            <div class="cl-version">v5.1.0 <span class="cl-latest">LATEST</span></div>
+            <div class="cl-version">v5.1.1 <span class="cl-latest">LATEST</span></div>
+            <div class="cl-date">2026 · Diciembre</div>
+            <div class="cl-desc" data-i18n="cl_511">Repositorio unificado multiplataforma: Windows (Windows-5.1.1/), Linux (Linux-5.1.1/) y macOS (MacOS-5.1.1/) comparten motor y versión. Paquetes Linux (AppImage, .deb, .rpm, tar.gz), builds beta para macOS (arm64/x64), fórmula Homebrew sin tap externo (Formula/omega-solver.rb), web optimizada con SEO + IndexNow, Chocolatey ya disponible y la nueva extensión OmegaUtility (beta) con sistema .omegaext reversible y verificación SHA-256.</div>
+        </div>
+        <div class="cl-item fade-in">
+            <div class="cl-version">v5.1.0</div>
             <div class="cl-date">2026 · Diciembre</div>
             <div class="cl-desc" data-i18n="cl_510">Centro de descargas global: cola en segundo plano para archivos HTTP e instalaciones de winget, con progreso, velocidad y cancelación; la ventana principal nunca se bloquea. La tienda ahora detecta de verdad las apps instaladas (registro de Windows + shims de winget + caché) y el botón «Obtener» pasa a «Abrir/Desinstalar»; las instalaciones ya no se quedan colgadas. Catálogo ampliado: Windows Server 2025, Tails 7, Rocky Linux 10.1, AlmaLinux 10.1, Win32 Disk Imager y UNetbootin, con guías de uso paso a paso para Rufus, Ventoy y compañía. Fuera la línea blanca superior de la ventana y controles de diálogos con el tema oscuro.</div>
         </div>
@@ -3455,7 +3522,7 @@
     <div class="section-header fade-in">
         <span class="section-eyebrow" data-i18n="issues_eyebrow">Transparencia</span>
         <h2 class="section-title"><span data-i18n="issues_title">Limitaciones conocidas</span></h2>
-        <p class="section-sub" data-i18n="issues_sub">Lo que debes saber de la V5.1.0 antes de instalarla. Sin humo.</p>
+        <p class="section-sub" data-i18n="issues_sub">Lo que debes saber de la V5.1.1 antes de instalarla. Sin humo.</p>
     </div>
     <div class="issues-list">
         <div class="issue-item holo fade-in">
@@ -3522,7 +3589,7 @@
             <p data-i18n="faq3_a">Sí. OmegaSolver detecta automáticamente el tipo de disco y bloquea la desfragmentación en SSD para proteger su vida útil. Todo lo demás (SFC, DISM, limpieza) funciona perfectamente.</p>
         </details>
         <details class="fade-in">
-            <summary data-i18n="faq_async_q">¿Qué cambió de la V4.4.4 a la V5.1.0?</summary>
+            <summary data-i18n="faq_async_q">¿Qué cambió de la V4.4.4 a la V5.1.1?</summary>
             <p data-i18n="faq_async_a">La V5 es una reescritura nativa en C# (.NET 10 + WPF). Donde la V4 cargaba 170 archivos de PowerShell, la V5 es un único OmegaSolver.exe autocontenido de 59,8 MB: no requiere PowerShell ni .NET instalado. Renueva la interfaz y añade tienda de apps, centro de descargas y catálogo de SO; arranca 2,5× más rápido, consume ≈1,7× menos CPU y añade instalador dual (completo o portátil).</p>
         </details>
         <details class="fade-in">
@@ -3665,13 +3732,13 @@
             install_eyebrow:"Empezar", install_title:"Instalación", install_sub:"Elige el método que prefieras.",
             tag_pending:"En revisión", tag_recommended:"Recomendado", install_new:"Instalación limpia", install_update:"Actualizar a V5.1.0",
             install_winget_desc:"Instala OmegaSolver con un solo comando desde la terminal.",
-            winget_pending:"⏳ El paquete nativo en C# está en revisión oficial en winget-pkgs. Si el comando aún no funciona, usa el instalador de GitHub Releases.",
+            winget_pending:"✅ Chocolatey ya está disponible. ⏳ El paquete nativo en winget-pkgs sigue en revisión oficial.",
             install_scoop_desc:"Instala desde mi bucket oficial de Scoop, con verificación de hash y actualizaciones automáticas.",
             install_psh_desc:"Descarga el último release estable, verifica su SHA-256 contra SHA256SUMS.txt e instala sin administrador. También disponible con curl.",
-            install_choco_label:"Chocolatey (en moderación)",
+            install_choco_label:"Chocolatey ✅ (Disponible)",
             install_github_desc:"Instalador firmado con modo completo o portátil, y el .exe portable. Incluye SHA256SUMS.txt y el ZIP de código fuente (GPLv3).",
-            install_setup_btn:"⬇️ Descargar Setup 5.1.0", install_portable_btn:"OmegaSolver.exe portable",
-            install_checksum:"SHA-256 del setup",
+            install_setup_btn:"⬇️ Descargar Setup 5.1.1", install_portable_btn:"OmegaSolver.exe portable",
+            install_checksum:"Verificar SHA-256 (PowerShell)",
             install_note:"<strong>Dos modos en un mismo setup:</strong> instalación completa (accesos directos, desinstalador, tareas de Windows y datos en <code>%ProgramData%\\OmegaSolver</code>) o versión portátil (datos en <code>OmegaSolver-data</code> junto al .exe, ideal para USB). Firma válida <code>CN=OMEGA_ALPHA</code>; verifica el SHA-256 antes de ejecutar.",
             req_eyebrow:"Compatibilidad", req_title:"Requisitos", req_sub:"Funciona en cualquier PC con Windows moderno.",
             req_os:"Sistema", req_runtime:".NET", req_runtime_val:"Incluido", req_ram:"RAM", req_disk:"Disco", req_arch:"Arquitectura", req_admin:"Permisos", req_admin_val:"Administrador",
@@ -3684,7 +3751,7 @@
             cl_43:"Compartición de archivos por red con Robocopy y FTP. Integración con Easy Context Menu. Auto-update vía GitHub. Firma digital.",
             cl_421:"i18n completo (ES/EN/PT), temas OMEGASOLVER con 6 sub-paletas, Modo Low.",
             cl_40:"Reescritura completa en WPF. Sistema de cambios reversibles. Detección SSD/HDD.",
-            issues_eyebrow:"Transparencia", issues_title:"Limitaciones conocidas", issues_sub:"Lo que debes saber de la V5.1.0 antes de instalarla. Sin humo.",
+            issues_eyebrow:"Transparencia", issues_title:"Limitaciones conocidas", issues_sub:"Lo que debes saber de la V5.1.1 antes de instalarla. Sin humo.",
             issue_v5_1_title:"SmartScreen — editor desconocido",
             issue_v5_1_desc:"El instalador y el .exe están firmados con un certificado autofirmado (CN=OMEGA_ALPHA). Windows no lo reconoce como una CA pública y puede mostrar el aviso de \"editor desconocido\".",
             issue_v5_1_fix:"compara el SHA-256 con Get-FileHash antes de ejecutar. La firma es válida y verificable; el aviso desaparecería con un certificado de una CA pública (idealmente EV).",
@@ -3701,7 +3768,7 @@
             faq1_q:"¿OmegaSolver es gratis?", faq1_a:"Sí. OmegaSolver es y será siempre gratuito y de código abierto bajo GNU GPLv3.",
             faq2_q:"¿Es seguro usarlo?", faq2_a:"Sí. Las acciones críticas requieren confirmación, y los cambios reversibles se guardan y pueden restaurarse con un clic.",
             faq3_q:"¿Funciona en SSD?", faq3_a:"Sí. Detecta automáticamente el tipo de disco y bloquea la desfragmentación en SSD.",
-            faq_async_q:"¿Qué cambió de la V4.4.4 a la V5.1.0?",
+            faq_async_q:"¿Qué cambió de la V4.4.4 a la V5.1.1?",
             faq_async_a:"La V5 es una reescritura nativa en C# (.NET 10 + WPF). Donde la V4 cargaba 170 archivos de PowerShell, la V5 es un único OmegaSolver.exe autocontenido de 59,8 MB: no requiere PowerShell ni .NET instalado. Renueva la interfaz y añade tienda de apps, centro de descargas y catálogo de SO; arranca 2,5× más rápido, consume ≈1,7× menos CPU y añade instalador dual (completo o portátil).",
             faq_zip_q:"¿Necesito instalar .NET o PowerShell?",
             faq_zip_a:"No. El runtime de .NET 10 viaja dentro del ejecutable: es autocontenido. Solo necesitas Windows 10 build 1809+ o Windows 11 de 64 bits y permisos de administrador para las tareas del sistema.",
@@ -3715,6 +3782,14 @@
             footer_story:"Historia del proyecto", footer_bench:"Benchmark real", footer_howto:"Cómo instalar", footer_faq:"Preguntas y respuestas",
             footer_license_text:"Distribuido libremente bajo GNU GPLv3.",
             footer_made:"Hecho con esfuerzo desde Venezuela",
+            bento_uni_t:"Repositorio unificado multiplataforma",
+            bento_uni_d:"Windows, Linux (AppImage, .deb, .rpm, tar.gz) y macOS (beta arm64/x64) comparten repositorio, motor y versión 5.1.1, con fórmula Homebrew directa sin tap externo.",
+            bento_ext_t:"OmegaUtility (beta) · Extensiones",
+            bento_ext_d:"Sistema .omegaext con manifiesto, permisos, catálogo declarativo firmado y SHA-256. Cada tweak guarda snapshot previo, verifica el resultado y es 100 % reversible.",
+            tag_choco_active:"Choco Activo",
+            install_linux_desc:"Paquetes nativos AppImage, .deb (Debian/Ubuntu/Mint), .rpm (Fedora/RHEL/openSUSE) y tar.gz disponibles en Releases.",
+            install_mac_desc:"Fórmula Homebrew directa sin tap externo o descarga del paquete .tar.gz para Apple Silicon e Intel desde Releases.",
+            cl_511:"Repositorio unificado multiplataforma: Windows, Linux y macOS comparten motor y versión. Paquetes Linux (AppImage, .deb, .rpm, tar.gz), builds beta macOS (arm64/x64), Homebrew sin tap externo, web optimizada con SEO + IndexNow, Chocolatey activo y la extensión OmegaUtility (beta) con sistema .omegaext reversible y SHA-256.",
             copy:"Copiar", copied:"¡Copiado!"
         },
         en: {
@@ -3796,13 +3871,13 @@
             install_eyebrow:"Get started", install_title:"Installation", install_sub:"Choose your preferred method.",
             tag_pending:"In review", tag_recommended:"Recommended", install_new:"Fresh install", install_update:"Upgrade to V5.1.0",
             install_winget_desc:"Install OmegaSolver with a single command from the terminal.",
-            winget_pending:"⏳ The native C# package is under official review in winget-pkgs. If the command doesn't work yet, use the GitHub Releases installer.",
+            winget_pending:"✅ Chocolatey is now live. ⏳ The native winget-pkgs package is still under official review.",
             install_scoop_desc:"Install from my official Scoop bucket, with hash verification and automatic updates.",
             install_psh_desc:"Downloads the latest stable release, verifies its SHA-256 against SHA256SUMS.txt and installs without admin rights. Also available via curl.",
-            install_choco_label:"Chocolatey (under moderation)",
+            install_choco_label:"Chocolatey ✅ (Available)",
             install_github_desc:"Signed installer with full or portable mode, plus the portable .exe. Includes SHA256SUMS.txt and the source code ZIP (GPLv3).",
-            install_setup_btn:"⬇️ Download Setup 5.1.0", install_portable_btn:"Portable OmegaSolver.exe",
-            install_checksum:"Setup SHA-256",
+            install_setup_btn:"⬇️ Download Setup 5.1.1", install_portable_btn:"Portable OmegaSolver.exe",
+            install_checksum:"Verify SHA-256 (PowerShell)",
             install_note:"<strong>Two modes in one setup:</strong> full install (shortcuts, uninstaller, Windows tasks and data in <code>%ProgramData%\\OmegaSolver</code>) or portable version (data in <code>OmegaSolver-data</code> next to the .exe, ideal for USB). Valid signature <code>CN=OMEGA_ALPHA</code>; verify the SHA-256 before running.",
             req_eyebrow:"Compatibility", req_title:"Requirements", req_sub:"Runs on any modern Windows PC.",
             req_os:"System", req_runtime:".NET", req_runtime_val:"Included", req_ram:"RAM", req_disk:"Disk", req_arch:"Architecture", req_admin:"Permissions", req_admin_val:"Administrator",
@@ -3815,7 +3890,7 @@
             cl_43:"Network file sharing with Robocopy and FTP. Easy Context Menu integration. Auto-update via GitHub. Digital signature.",
             cl_421:"Full i18n (ES/EN/PT), OMEGASOLVER themes with 6 sub-palettes, Low Mode.",
             cl_40:"Full rewrite in WPF. Reversible changes system. SSD/HDD detection.",
-            issues_eyebrow:"Transparency", issues_title:"Known limitations", issues_sub:"What you should know about V5.1.0 before installing. No smoke.",
+            issues_eyebrow:"Transparency", issues_title:"Known limitations", issues_sub:"What you should know about V5.1.1 before installing. No smoke.",
             issue_v5_1_title:"SmartScreen — unknown publisher",
             issue_v5_1_desc:"The installer and the .exe are signed with a self-signed certificate (CN=OMEGA_ALPHA). Windows does not recognize it as a public CA and may show the \"unknown publisher\" warning.",
             issue_v5_1_fix:"compare the SHA-256 with Get-FileHash before running. The signature is valid and verifiable; the warning would disappear with a certificate from a public CA (ideally EV).",
@@ -3832,7 +3907,7 @@
             faq1_q:"Is OmegaSolver free?", faq1_a:"Yes. OmegaSolver is and will always be free and open source under GNU GPLv3.",
             faq2_q:"Is it safe?", faq2_a:"Yes. Critical actions require confirmation, and reversible changes are saved and can be restored with one click.",
             faq3_q:"Does it work on SSD?", faq3_a:"Yes. It auto-detects the disk type and blocks defragmentation on SSDs.",
-            faq_async_q:"What changed from V4.4.4 to V5.1.0?",
+            faq_async_q:"What changed from V4.4.4 to V5.1.1?",
             faq_async_a:"V5 is a native rewrite in C# (.NET 10 + WPF). Where V4 loaded 170 PowerShell files, V5 is a single self-contained OmegaSolver.exe of 59.8 MB: it does not require PowerShell or .NET installed. It renews the interface and adds an app store, download center and OS catalog; starts 2.5× faster, uses ≈1.7× less CPU and adds a dual installer (full or portable).",
             faq_zip_q:"Do I need to install .NET or PowerShell?",
             faq_zip_a:"No. The .NET 10 runtime travels inside the executable: it is self-contained. You only need Windows 10 build 1809+ or 64-bit Windows 11 and administrator permissions for system tasks.",
@@ -3846,6 +3921,14 @@
             footer_story:"Project story", footer_bench:"Real benchmark", footer_howto:"How to install", footer_faq:"Questions and answers",
             footer_license_text:"Freely distributed under GNU GPLv3.",
             footer_made:"Made with effort from Venezuela",
+            bento_uni_t:"Unified multiplatform repository",
+            bento_uni_d:"Windows, Linux (AppImage, .deb, .rpm, tar.gz) and macOS (beta arm64/x64) share one repo, engine and version 5.1.1, with a direct Homebrew formula and no external tap.",
+            bento_ext_t:"OmegaUtility (beta) · Extensions",
+            bento_ext_d:".omegaext system with manifest, permissions, signed declarative tweak catalog and SHA-256 check. Every tweak takes a prior snapshot, verifies and is reversible.",
+            tag_choco_active:"Choco Live",
+            install_linux_desc:"Native AppImage, .deb (Debian/Ubuntu/Mint), .rpm (Fedora/RHEL/openSUSE) and tar.gz packages available in Releases.",
+            install_mac_desc:"Direct Homebrew formula without external tap or .tar.gz download for Apple Silicon and Intel Macs from Releases.",
+            cl_511:"Unified multiplatform repository: Windows, Linux and macOS share engine and version. Linux packages (AppImage, .deb, .rpm, tar.gz), macOS beta builds (arm64/x64), tapless Homebrew formula, SEO + IndexNow web optimization, Chocolatey live and OmegaUtility (beta) .omegaext extension with reversible SHA-256 tweaks.",
             copy:"Copy", copied:"Copied!"
         },
         pt: {
@@ -3927,13 +4010,13 @@
             install_eyebrow:"Começar", install_title:"Instalação", install_sub:"Escolha o método que preferir.",
             tag_pending:"Em revisão", tag_recommended:"Recomendado", install_new:"Instalação limpa", install_update:"Atualizar para V5.1.0",
             install_winget_desc:"Instale o OmegaSolver com um único comando no terminal.",
-            winget_pending:"⏳ O pacote nativo em C# está em revisão oficial no winget-pkgs. Se o comando ainda não funcionar, use o instalador do GitHub Releases.",
+            winget_pending:"✅ Chocolatey já está disponível. ⏳ O pacote nativo no winget-pkgs segue em revisão oficial.",
             install_scoop_desc:"Instale pelo meu bucket oficial do Scoop, com verificação de hash e atualizações automáticas.",
             install_psh_desc:"Baixa o lançamento estável mais recente, verifica o SHA-256 contra o SHA256SUMS.txt e instala sem administrador. Também disponível via curl.",
-            install_choco_label:"Chocolatey (em moderação)",
+            install_choco_label:"Chocolatey ✅ (Disponível)",
             install_github_desc:"Instalador assinado com modo completo ou portátil, e o .exe portátil. Inclui SHA256SUMS.txt e o ZIP do código-fonte (GPLv3).",
-            install_setup_btn:"⬇️ Baixar Setup 5.1.0", install_portable_btn:"OmegaSolver.exe portátil",
-            install_checksum:"SHA-256 do setup",
+            install_setup_btn:"⬇️ Baixar Setup 5.1.1", install_portable_btn:"OmegaSolver.exe portátil",
+            install_checksum:"Verificar SHA-256 (PowerShell)",
             install_note:"<strong>Dois modos no mesmo setup:</strong> instalação completa (atalhos, desinstalador, tarefas do Windows e dados em <code>%ProgramData%\\OmegaSolver</code>) ou versão portátil (dados em <code>OmegaSolver-data</code> junto ao .exe, ideal para USB). Assinatura válida <code>CN=OMEGA_ALPHA</code>; verifique o SHA-256 antes de executar.",
             req_eyebrow:"Compatibilidade", req_title:"Requisitos", req_sub:"Funciona em qualquer PC Windows moderno.",
             req_os:"Sistema", req_runtime:".NET", req_runtime_val:"Incluído", req_ram:"RAM", req_disk:"Disco", req_arch:"Arquitetura", req_admin:"Permissões", req_admin_val:"Administrador",
@@ -3946,7 +4029,7 @@
             cl_43:"Compartilhamento de arquivos pela rede com Robocopy e FTP. Integração com Easy Context Menu. Auto-update via GitHub.",
             cl_421:"i18n completo (ES/EN/PT), temas OMEGASOLVER com 6 sub-paletas, Modo Low.",
             cl_40:"Reescrita completa em WPF. Sistema de mudanças reversíveis. Detecção SSD/HDD.",
-            issues_eyebrow:"Transparência", issues_title:"Limitações conhecidas", issues_sub:"O que você deve saber sobre a V5.1.0 antes de instalar. Sem fumaça.",
+            issues_eyebrow:"Transparência", issues_title:"Limitações conhecidas", issues_sub:"O que você deve saber sobre a V5.1.1 antes de instalar. Sem fumaça.",
             issue_v5_1_title:"SmartScreen — editor desconhecido",
             issue_v5_1_desc:"O instalador e o .exe são assinados com um certificado autoassinado (CN=OMEGA_ALPHA). O Windows não o reconhece como uma CA pública e pode mostrar o aviso de \"editor desconhecido\".",
             issue_v5_1_fix:"compare o SHA-256 com Get-FileHash antes de executar. A assinatura é válida e verificável; o aviso desapareceria com um certificado de uma CA pública (idealmente EV).",
@@ -3963,7 +4046,7 @@
             faq1_q:"O OmegaSolver é gratuito?", faq1_a:"Sim. O OmegaSolver é e sempre será gratuito e open source sob GNU GPLv3.",
             faq2_q:"É seguro usá-lo?", faq2_a:"Sim. Ações críticas exigem confirmação, e mudanças reversíveis são salvas e restauráveis com um clique.",
             faq3_q:"Funciona em SSD?", faq3_a:"Sim. Detecta o tipo de disco e bloqueia desfragmentação em SSDs.",
-            faq_async_q:"O que mudou da V4.4.4 para a V5.1.0?",
+            faq_async_q:"O que mudou da V4.4.4 para a V5.1.1?",
             faq_async_a:"A V5 é uma reescrita nativa em C# (.NET 10 + WPF). Onde a V4 carregava 170 arquivos PowerShell, a V5 é um único OmegaSolver.exe autocontido de 59,8 MB: não exige PowerShell nem .NET instalado. Renova a interface e adiciona loja de apps, central de downloads e catálogo de SO; abre 2,5× mais rápido, consome ≈1,7× menos CPU e adiciona instalador dual (completo ou portátil).",
             faq_zip_q:"Preciso instalar .NET ou PowerShell?",
             faq_zip_a:"Não. O runtime do .NET 10 viaja dentro do executável: é autocontido. Você só precisa de Windows 10 build 1809+ ou Windows 11 de 64 bits e permissões de administrador para as tarefas do sistema.",
@@ -3977,6 +4060,14 @@
             footer_story:"História do projeto", footer_bench:"Benchmark real", footer_howto:"Como instalar", footer_faq:"Perguntas e respostas",
             footer_license_text:"Distribuído livremente sob GNU GPLv3.",
             footer_made:"Feito com esforço da Venezuela",
+            bento_uni_t:"Repositório unificado multiplataforma",
+            bento_uni_d:"Windows, Linux (AppImage, .deb, .rpm, tar.gz) e macOS (beta arm64/x64) compartilham repositório, motor e versão 5.1.1, com fórmula Homebrew direta sem tap externo.",
+            bento_ext_t:"OmegaUtility (beta) · Extensões",
+            bento_ext_d:"Sistema .omegaext com manifesto, permissões, catálogo declarativo assinado e SHA-256. Cada tweak salva snapshot prévio, verifica o resultado e é reversível.",
+            tag_choco_active:"Choco Ativo",
+            install_linux_desc:"Pacotes nativos AppImage, .deb (Debian/Ubuntu/Mint), .rpm (Fedora/RHEL/openSUSE) e tar.gz disponíveis em Releases.",
+            install_mac_desc:"Fórmula Homebrew direta sem tap externo ou download do pacote .tar.gz para Apple Silicon e Intel em Releases.",
+            cl_511:"Repositório unificado multiplataforma: Windows, Linux e macOS compartilham motor e versão. Pacotes Linux (AppImage, .deb, .rpm, tar.gz), builds beta macOS (arm64/x64), Homebrew sem tap externo, site otimizado com SEO + IndexNow, Chocolatey ativo e a extensão OmegaUtility (beta) com sistema .omegaext reversível e SHA-256.",
             copy:"Copiar", copied:"Copiado!"
         }
     };
@@ -4110,6 +4201,7 @@
         cursorGlow.style.transform = `translate3d(${pointerX}px, ${pointerY}px, 0) translate(-50%, -50%)`;
     }
     document.addEventListener('mousemove', e => {
+        if (document.body.classList.contains('low-mode')) return;
         pointerX = e.clientX;
         pointerY = e.clientY;
         if (!glowQueued) { glowQueued = true; requestAnimationFrame(paintGlow); }
@@ -4318,7 +4410,7 @@
     function scheduleAutoplay() {
         clearInterval(autoplayTimer);
         autoplayTimer = null;
-        if (!autoplayOn || autoplayHover || !showcaseInView || pageHidden) return;
+        if (!autoplayOn || autoplayHover || !showcaseInView || pageHidden || document.body.classList.contains('low-mode')) return;
         autoplayTimer = setInterval(nextSlide, 6500);
     }
 
@@ -4507,19 +4599,19 @@
                 mode_bas_title: 'Modo Básico — como en la app', mode_tec_title: 'Modo Técnico — secciones avanzadas',
                 eco_title: 'Modo Eco: desactiva efectos pesados',
                 toast_bas: 'Modo Básico activado', toast_tec: 'Modo Técnico activado — secciones avanzadas visibles',
-                toast_eco_on: '🌱 Modo Eco activado — animaciones reducidas', toast_eco_off: 'Modo Eco desactivado'
+                toast_eco_on: '🌱 Modo Eco extremo activado — máximo ahorro de recursos', toast_eco_off: 'Modo Eco desactivado'
             },
             en: {
                 mode_bas_title: 'Basic Mode — just like the app', mode_tec_title: 'Technical Mode — advanced sections',
                 eco_title: 'Eco Mode: disables heavy effects',
                 toast_bas: 'Basic Mode enabled', toast_tec: 'Technical Mode enabled — advanced sections visible',
-                toast_eco_on: '🌱 Eco Mode on — reduced animations', toast_eco_off: 'Eco Mode off'
+                toast_eco_on: '🌱 Extreme Eco Mode on — maximum resource saving', toast_eco_off: 'Eco Mode off'
             },
             pt: {
                 mode_bas_title: 'Modo Básico — como no app', mode_tec_title: 'Modo Técnico — seções avançadas',
                 eco_title: 'Modo Eco: desativa efeitos pesados',
                 toast_bas: 'Modo Básico ativado', toast_tec: 'Modo Técnico ativado — seções avançadas visíveis',
-                toast_eco_on: '🌱 Modo Eco ativado — animações reduzidas', toast_eco_off: 'Modo Eco desativado'
+                toast_eco_on: '🌱 Modo Eco extremo ativado — economia máxima de recursos', toast_eco_off: 'Modo Eco desativado'
             }
         };
         Object.keys(EXTRA).forEach(function (l) {
@@ -4566,6 +4658,7 @@
         var ecoBtn = document.getElementById('ecoBtn');
         function setEco(on, announce) {
             document.body.classList.toggle('low-mode', on);
+            if (typeof scheduleAutoplay === 'function') scheduleAutoplay();
             if (ecoBtn) {
                 ecoBtn.classList.toggle('on', on);
                 ecoBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
