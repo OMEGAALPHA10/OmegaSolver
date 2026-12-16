@@ -2923,6 +2923,7 @@
             <a href="#features" data-i18n="nav_features">Features</a>
             <a href="#install" data-i18n="nav_install">Instalar</a>
             <a href="#faq" data-i18n="nav_faq">FAQ</a>
+            <a href="#extensions" data-i18n="nav_ext">Extensiones</a>
             <a href="https://github.com/OMEGAALPHA10/OmegaSolver" target="_blank" rel="noopener">GitHub</a>
             <div class="lang-switch" role="group" aria-label="Language">
                 <button data-lang="es" class="active">ES</button>
@@ -2985,6 +2986,7 @@
         <div class="hero-cta">
             <a href="#install" class="btn btn-primary" data-i18n="hero_cta_install">📥 Instalar ahora</a>
             <a href="#performance" class="btn btn-outline" data-i18n="hero_cta_perf" data-text="⚡ Ver benchmarks">⚡ Ver benchmarks</a>
+            <a href="./extensions.html" target="_blank" rel="noopener" class="btn btn-outline" data-i18n="hero_cta_ext" data-text="🧩 Extensiones (.omegaext)">🧩 Extensiones (.omegaext)</a>
             <a href="https://github.com/OMEGAALPHA10/OmegaSolver" target="_blank" rel="noopener" class="btn btn-outline" data-i18n="hero_cta_github" data-text="Ver en GitHub">Ver en GitHub</a>
       </div>
 
@@ -3303,6 +3305,40 @@
             <h3 data-i18n="bento_f10_t">Reporte de limpieza</h3>
             <p data-i18n="bento_f10_d">Tras cada limpieza: qué se eliminó, cuánto espacio se liberó y en qué rutas.</p>
         </div>
+    </div>
+</section>
+
+<section id="extensions">
+    <div class="section-header fade-in">
+        <span class="section-eyebrow" data-i18n="ext_sec_eyebrow">Ecosistema .omegaext</span>
+        <h2 class="section-title"><span data-i18n="ext_sec_title">Extensiones</span> <span class="highlight" data-i18n="ext_sec_title_b">modulares y auditables</span></h2>
+        <p class="section-sub" data-i18n="ext_sec_sub">Amplía OmegaSolver con paquetes .omegaext declarativos, firmados por SHA-256 y 100 % reversibles, o envía tus propias propuestas para revisión oficial.</p>
+    </div>
+    <div class="dual-ux">
+        <div class="ux-card basic fade-in holo">
+            <span class="ux-tag" data-i18n="ext_c1_tag">Catálogo e instalación</span>
+            <h3 data-i18n="ext_c1_t">OmegaUtility y paquetes .omegaext</h3>
+            <p data-i18n="ext_c1_d">Incluye OmegaUtility (v0.2.0-beta) como extensión de referencia. Cada paquete declara sus permisos y tweaks sin ejecutar binarios opacos.</p>
+            <ul>
+                <li data-i18n="ext_c1_l1">Instalación directa desde la app o en la carpeta extensions/</li>
+                <li data-i18n="ext_c1_l2">Verificación de integridad SHA-256 del catálogo</li>
+                <li data-i18n="ext_c1_l3">Snapshot previo y reversión automática por cada ajuste</li>
+            </ul>
+        </div>
+        <div class="ux-card advanced fade-in holo">
+            <span class="ux-tag" data-i18n="ext_c2_tag">Desarrollo y comunidad</span>
+            <h3 data-i18n="ext_c2_t">Crea y envía tu extensión</h3>
+            <p data-i18n="ext_c2_d">Empaqueta tu propio .omegaext con manifiesto extension.json y catálogo declarativo, y envíalo para auditoría e integración en OmegaSolver.</p>
+            <ul>
+                <li data-i18n="ext_c2_l1">Guía paso a paso y estructura oficial basada en OmegaUtility</li>
+                <li data-i18n="ext_c2_l2">Envío público vía GitHub Issues con plantilla lista</li>
+                <li data-i18n="ext_c2_l3">Envío privado vía GitHub Security Advisories para código sensible</li>
+            </ul>
+        </div>
+    </div>
+    <div class="fade-in" style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:28px;">
+        <a href="./extensions.html" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="ext_sec_cta">🧩 Abrir Portal de Extensiones (.omegaext)</a>
+        <a href="./extensions.html#submit" target="_blank" rel="noopener" class="btn btn-outline" data-i18n="ext_sec_cta2">📤 Enviar extensión o idea</a>
     </div>
 </section>
 
@@ -3790,6 +3826,26 @@
             install_linux_desc:"Paquetes nativos AppImage, .deb (Debian/Ubuntu/Mint), .rpm (Fedora/RHEL/openSUSE) y tar.gz disponibles en Releases.",
             install_mac_desc:"Fórmula Homebrew directa sin tap externo o descarga del paquete .tar.gz para Apple Silicon e Intel desde Releases.",
             cl_511:"Repositorio unificado multiplataforma: Windows, Linux y macOS comparten motor y versión. Paquetes Linux (AppImage, .deb, .rpm, tar.gz), builds beta macOS (arm64/x64), Homebrew sin tap externo, web optimizada con SEO + IndexNow, Chocolatey activo y la extensión OmegaUtility (beta) con sistema .omegaext reversible y SHA-256.",
+                        ext_sec_eyebrow:"Ecosistema .omegaext",
+            ext_sec_title:"Extensiones",
+            ext_sec_title_b:"modulares y auditables",
+            ext_sec_sub:"Amplía OmegaSolver con paquetes .omegaext declarativos, firmados por SHA-256 y 100 % reversibles, o envía tus propias propuestas para revisión oficial.",
+            ext_c1_tag:"Catálogo e instalación",
+            ext_c1_t:"OmegaUtility y paquetes .omegaext",
+            ext_c1_d:"Incluye OmegaUtility (v0.2.0-beta) como extensión de referencia. Cada paquete declara sus permisos y tweaks sin ejecutar binarios opacos.",
+            ext_c1_l1:"Instalación directa desde la app o en la carpeta extensions/",
+            ext_c1_l2:"Verificación de integridad SHA-256 del catálogo",
+            ext_c1_l3:"Snapshot previo y reversión automática por cada ajuste",
+            ext_c2_tag:"Desarrollo y comunidad",
+            ext_c2_t:"Crea y envía tu extensión",
+            ext_c2_d:"Empaqueta tu propio .omegaext con manifiesto extension.json y catálogo declarativo, y envíalo para auditoría e integración en OmegaSolver.",
+            ext_c2_l1:"Guía paso a paso y estructura oficial basada en OmegaUtility",
+            ext_c2_l2:"Envío público vía GitHub Issues con plantilla lista",
+            ext_c2_l3:"Envío privado vía GitHub Security Advisories para código sensible",
+            ext_sec_cta:"🧩 Abrir Portal de Extensiones (.omegaext)",
+            ext_sec_cta2:"📤 Enviar extensión o idea",
+            nav_ext:"Extensiones",
+            hero_cta_ext:"🧩 Extensiones (.omegaext)",
             copy:"Copiar", copied:"¡Copiado!"
         },
         en: {
@@ -3929,6 +3985,26 @@
             install_linux_desc:"Native AppImage, .deb (Debian/Ubuntu/Mint), .rpm (Fedora/RHEL/openSUSE) and tar.gz packages available in Releases.",
             install_mac_desc:"Direct Homebrew formula without external tap or .tar.gz download for Apple Silicon and Intel Macs from Releases.",
             cl_511:"Unified multiplatform repository: Windows, Linux and macOS share engine and version. Linux packages (AppImage, .deb, .rpm, tar.gz), macOS beta builds (arm64/x64), tapless Homebrew formula, SEO + IndexNow web optimization, Chocolatey live and OmegaUtility (beta) .omegaext extension with reversible SHA-256 tweaks.",
+                        ext_sec_eyebrow:".omegaext Ecosystem",
+            ext_sec_title:"Modular & auditable",
+            ext_sec_title_b:"extensions",
+            ext_sec_sub:"Extend OmegaSolver with declarative, SHA-256 verified, 100% reversible .omegaext packages, or submit your own for official review.",
+            ext_c1_tag:"Catalog & installation",
+            ext_c1_t:"OmegaUtility & .omegaext packages",
+            ext_c1_d:"Includes OmegaUtility (v0.2.0-beta) as the reference extension. Every package declares its permissions and tweaks without opaque binaries.",
+            ext_c1_l1:"Direct install from the app or via the extensions/ folder",
+            ext_c1_l2:"Catalog SHA-256 integrity verification",
+            ext_c1_l3:"Pre-change snapshot and automatic rollback per tweak",
+            ext_c2_tag:"Build & community",
+            ext_c2_t:"Build and submit your extension",
+            ext_c2_d:"Package your own .omegaext with an extension.json manifest and declarative catalog, then submit it for audit and inclusion.",
+            ext_c2_l1:"Step-by-step guide and official OmegaUtility-based structure",
+            ext_c2_l2:"Public submission via GitHub Issues with ready-to-copy template",
+            ext_c2_l3:"Private submission via GitHub Security Advisories",
+            ext_sec_cta:"🧩 Open Extensions Portal (.omegaext)",
+            ext_sec_cta2:"📤 Submit extension or idea",
+            nav_ext:"Extensions",
+            hero_cta_ext:"🧩 Extensions (.omegaext)",
             copy:"Copy", copied:"Copied!"
         },
         pt: {
@@ -4068,6 +4144,26 @@
             install_linux_desc:"Pacotes nativos AppImage, .deb (Debian/Ubuntu/Mint), .rpm (Fedora/RHEL/openSUSE) e tar.gz disponíveis em Releases.",
             install_mac_desc:"Fórmula Homebrew direta sem tap externo ou download do pacote .tar.gz para Apple Silicon e Intel em Releases.",
             cl_511:"Repositório unificado multiplataforma: Windows, Linux e macOS compartilham motor e versão. Pacotes Linux (AppImage, .deb, .rpm, tar.gz), builds beta macOS (arm64/x64), Homebrew sem tap externo, site otimizado com SEO + IndexNow, Chocolatey ativo e a extensão OmegaUtility (beta) com sistema .omegaext reversível e SHA-256.",
+                        ext_sec_eyebrow:"Ecossistema .omegaext",
+            ext_sec_title:"Extensões",
+            ext_sec_title_b:"modulares e auditáveis",
+            ext_sec_sub:"Expanda o OmegaSolver com pacotes .omegaext declarativos, verificados por SHA-256 e 100% reversíveis, ou envie suas propostas para revisão oficial.",
+            ext_c1_tag:"Catálogo e instalação",
+            ext_c1_t:"OmegaUtility e pacotes .omegaext",
+            ext_c1_d:"Inclui o OmegaUtility (v0.2.0-beta) como extensão de referência. Cada pacote declara permissões e tweaks sem binários opacos.",
+            ext_c1_l1:"Instalação direta pelo app ou na pasta extensions/",
+            ext_c1_l2:"Verificação de integridade SHA-256 do catálogo",
+            ext_c1_l3:"Snapshot prévio e reversão automática por ajuste",
+            ext_c2_tag:"Desenvolvimento e comunidade",
+            ext_c2_t:"Crie e envie sua extensão",
+            ext_c2_d:"Empacote seu próprio .omegaext com manifesto extension.json e catálogo declarativo e envie para auditoria e integração.",
+            ext_c2_l1:"Guia passo a passo e estrutura oficial baseada no OmegaUtility",
+            ext_c2_l2:"Envio público via GitHub Issues com modelo pronto",
+            ext_c2_l3:"Envio privado via GitHub Security Advisories",
+            ext_sec_cta:"🧩 Abrir Portal de Extensões (.omegaext)",
+            ext_sec_cta2:"📤 Enviar extensão ou ideia",
+            nav_ext:"Extensões",
+            hero_cta_ext:"🧩 Extensões (.omegaext)",
             copy:"Copiar", copied:"Copiado!"
         }
     };
