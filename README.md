@@ -79,7 +79,7 @@ curl -L -o OmegaSolver-Setup.exe https://github.com/OMEGAALPHA10/OmegaSolver/rel
 
 *(el enlace `latest/download` siempre apunta al último release estable)*
 
-### Chocolatey *Ahora disponible la 5.1.0, actualizacion 5.1.1 en revision*
+### Chocolatey *(en revisión por moderación de Chocolatey.org)*
 
 El paquete `omegasolver 5.1.1` está preparado para el catálogo comunitario. Cuando se apruebe, la instalación será:
 
@@ -163,6 +163,40 @@ ARRANQUE HASTA LA VENTANA — misma PC (menor = mejor)
                               │
                       −60 % · 2,5× más rápida  ✅
 ```
+
+### 🆕 Comparativa reciente: V5.1.0 vs V5.1.1 *(diciembre 2026)*
+
+> **En el mismo equipo ya liberado (8,5 GB libres en `C:`, misma metodología de 3 corridas), la V5.1.1 arranca un 15,2 % más rápido (`4,17 s` vs `4,92 s`), reduce ligeramente la CPU (`−3,5 %` mediana / `−6,0 %` promedio) y ofrece una estabilidad 12× superior (rango de apenas `0,15 s` frente a `1,98 s` en la V5.1.0).**
+
+<div align="center">
+  <img src="docs/screenshots/benchmark-v510-v511.png" alt="Comparativa de rendimiento OmegaSolver V5.1.0 vs V5.1.1" width="100%">
+</div>
+
+| Métrica (mediana de 3 corridas) | V5.1.0 | **V5.1.1** | Cambio |
+|---|---:|---:|---:|
+| **Arranque hasta la ventana** | 4,92 s | **4,17 s** | 🟢 **−15,2 % (−0,75 s)** |
+| **Estabilidad (rango mín–máx)** | 3,81–5,79 s (1,98 s) | **4,14–4,29 s (0,15 s)** | 🟢 **12× menos dispersión** |
+| **CPU hasta la ventana** | 3,97 s | **3,83 s** | 🟢 **−3,5 % (−0,14 s)** |
+| **RAM Working Set (3 s reposo)** | **312,6 MB** | 323,7 MB | 🟡 +3,6 % (+11,0 MB) |
+| **RAM Privada (3 s reposo)** | **200,1 MB** | 209,8 MB | 🟡 +4,8 % (+9,7 MB) |
+| **Tamaño del `.exe`** | 59,86 MB | 59,91 MB | ⚪ +0,1 % (+0,05 MB) |
+
+<details>
+<summary>Ver las 3 corridas individuales (datos sin procesar)</summary>
+
+| Versión | Corrida | Arranque (s) | CPU (s) | RAM WS (MB) | RAM Privada (MB) |
+|---|---:|---:|---:|---:|---:|
+| V5.1.0 | 1 | 5,787 | 4,594 | 303,89 | 189,75 |
+| V5.1.0 | 2 | 3,811 | 3,516 | 312,63 | 200,12 |
+| V5.1.0 | 3 | 4,916 | 3,969 | 313,57 | 200,13 |
+| **V5.1.1** | 1 | 4,292 | 3,672 | 311,86 | 199,52 |
+| **V5.1.1** | 2 | 4,143 | 3,828 | 323,66 | 209,77 |
+| **V5.1.1** | 3 | 4,169 | 3,859 | 324,40 | 209,89 |
+
+</details>
+
+> [!NOTE]
+> Estas cifras no se mezclan directamente con la tabla anterior (`V4.4.4 ~27,4 s vs V5.1.0 ~11,0 s`) porque se midieron con menos carga de disco y **8,5 GB libres en `C:`**. El incremento de **~10–11 MB** de RAM en la V5.1.1 responde a la integración del ecosistema de extensiones `.omegaext`.
 
 ### 🧠 ¿Por qué arranca más rápido?
 
