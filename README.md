@@ -10,6 +10,7 @@
 [![Licencia](https://img.shields.io/badge/license-GPLv3-22C55E?style=for-the-badge&logo=gnu&logoColor=white)](https://www.gnu.org/licenses/gpl-3.0)
 [![Plataforma](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011%20%7C%20Linux%20%7C%20macOS%20%28Beta%29-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/OMEGAALPHA10/OmegaSolver)
 [![.NET](https://img.shields.io/badge/.NET-10%20%7C%20C%23-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
+[![Discord](https://img.shields.io/badge/Discord-Comunidad%20%26%20Soporte-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/pHA2rC2Q9w)
 
 [![Stars](https://img.shields.io/github/stars/OMEGAALPHA10/OmegaSolver?style=flat-square&color=FFD400)](https://github.com/OMEGAALPHA10/OmegaSolver/stargazers)
 [![Forks](https://img.shields.io/github/forks/OMEGAALPHA10/OmegaSolver?style=flat-square&color=FFD400)](https://github.com/OMEGAALPHA10/OmegaSolver/forks)
@@ -18,7 +19,7 @@
 
 **🇻🇪 Proyecto personal de código abierto desarrollado desde Venezuela**
 
-[📥 Instalar](#-instalación) · [⚡ Rendimiento](#-rendimiento-verificado) · [🔁 Arquitectura](#-de-powershell-a-c-qué-cambió-en-la-v5) · [✨ Características](#-última-versión-v511) · [🔐 Firma](#-verificación-de-firma) · [🛠️ Compilar](#-código-abierto-y-compilación) · [🤝 Contribuir](#-contribuciones)
+[📥 Instalar](#-instalación) · [⚡ Rendimiento](#-rendimiento-verificado) · [🔁 Arquitectura](#-de-powershell-a-c-qué-cambió-en-la-v5) · [✨ Características](#-última-versión-v511) · [🔐 Firma](#-verificación-de-firma) · [🛠️ Compilar](#-código-abierto-y-compilación) · [💬 Discord](#-comunidad-y-soporte-discord) · [🤝 Contribuir](#-contribuciones)
 
 </div>
 
@@ -34,11 +35,15 @@
 
 ---
 
-## 🌐 Página Web Oficial
+## 🌐 Página Web Oficial + Discord
 
 Toda la información del proyecto está disponible en el sitio web oficial: capturas interactivas, historia, changelog, roadmap público, FAQ, guías de instalación, SEO/IndexNow y disponibilidad en 3 idiomas (ES / EN / PT).
 
 ### 👉 **[https://omegaalpha10.github.io/OmegaSolver/](https://omegaalpha10.github.io/OmegaSolver/)**
+
+se a creeado yb byevo SERVER DE DISCROD para ayudar al soporte, comunicacion y crear una comunidad, UNETE con este enlace ya!:
+
+### 👉 **[Unirse al servidor de Discord](https://discord.gg/pHA2rC2Q9w)**
 
 ---
 
@@ -621,6 +626,23 @@ Las versiones anteriores se conservan en [Releases](https://github.com/OMEGAALPH
 
 ---
 
+## 💬 Comunidad y soporte (Discord)
+
+Únete al servidor oficial de **OmegaSolver** para recibir ayuda directa, seguir los lanzamientos automáticos y compartir tus extensiones `.omegaext`:
+
+### 👉 **[Unirse al servidor de Discord](https://discord.gg/pHA2rC2Q9w)**
+
+- **🛠️ Soporte en foros:** `#soporte-windows`, `#soporte-linux-macos` y `#reporte-de-bugs` con plantillas y etiquetas organizadas.
+- **🚀 Lanzamientos en tiempo real:** `#releases` conectado directamente a GitHub Releases y `#enlaces-oficiales` con comandos verificados.
+- **🧩 Ecosistema `.omegaext`:** `#catalogo-omegaext` y `#desarrollo-extensiones` para `OmegaUtility` y nuevas creaciones.
+- **💡 Sugerencias y comunidad:** `#sugerencias` con votación, `#general-es` y `#general-en-pt`.
+- **🛡️ Seguridad privada:** `#reporte-seguridad` enlazado al canal privado de [GitHub Security Advisories](https://github.com/OMEGAALPHA10/OmegaSolver/security/advisories/new).
+
+> [!TIP]
+> ¿Tienes dudas con un error? Pásate por el foro correspondiente con tu **versión**, **sistema operativo** y el archivo `logs\crash.txt` si existe. Nunca compartas contraseñas, API keys ni certificados `.pfx`.
+
+---
+
 ## 🤝 Contribuciones
 
 - 🐞 **Errores:** abre un [Issue](https://github.com/OMEGAALPHA10/OmegaSolver/issues) con la versión, el idioma, los pasos y, si puedes, `logs\crash.txt`.
@@ -659,8 +681,10 @@ Si distribuyes una versión modificada, **debes publicar también el código fue
 
 **Si OmegaSolver te resulta útil, deja una ⭐ en el repositorio.**
 
-[⬆ Volver arriba](#-omegasolver-v511) · [📥 Releases](https://github.com/OMEGAALPHA10/OmegaSolver/releases) · [🌐 Sitio web](https://omegaalpha10.github.io/OmegaSolver/)
+[⬆ Volver arriba](#-omegasolver-v511) · [📥 Releases](https://github.com/OMEGAALPHA10/OmegaSolver/releases) · [🌐 Sitio web](https://omegaalpha10.github.io/OmegaSolver/) · [💬 Discord](https://discord.gg/pHA2rC2Q9w)
 
 Hecho con 🇻🇪 por OmegaAlpha10
 
 </div>
+
+
